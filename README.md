@@ -39,10 +39,18 @@ For both LMU and RaceRoom:
 3. Select your wheel under FFB Device.
 4. Choose LMU or RaceRoom using the Game selector at the top of the app.
 5. Run the game in Borderless Mode or VR (you can run the game before or after the app, it does not make any difference). 
-6. In RaceRoom, turn off FFB.
+6. In RaceRoom, turn off FFB. In the app, set Front Axle tab -> Steer Torque Source to **Steering Rack** (recommended): RaceRoom's FFB settings then do not change what you feel. **Game FFB** follows RaceRoom's own FFB settings; with RaceRoom's FFB Strength at 0% the two feel the same.
 7. In LMU, turn off "Use Constant Steering Force Effect" so the game does not tries to send its own FFB to the wheel at the same time. This should avoid FFB losses.
-8. With the default **Shaft Torque** source, LMU's FFB Strength and other FFB settings do not change what you feel. LMU's settings (eg. strength, smoothing, minimum force, sensitivity) change what you feel if you choose Front Axle tab -> **In-Game FFB**; in this case, set LMU's FFB Strength to 100%, and adjust the strength in the app.
-9. Set **Wheelbase Max Torque** to your wheel's real maximum torque, choose a profile (see "Choosing a profile" below) and adjust **Master Gain**.
+8. With the default **Shaft Torque** source, LMU's FFB Strength and other FFB settings do not change what you feel. LMU's settings (eg. strength, smoothing, minimum force, sensitivity) change what you feel if you choose Front Axle tab -> **In-Game FFB**; in this case, set LMU's FFB Strength to 100%, and adjust the strength in the app. Shaft Torque (the default) is not affected by LMU in-game settings, while In-Game FFB is the same as Shaft Torque with LMU settings added to it, like smoothing, sensitivity, minimum force, etc.
+9. **Enable LMU's 400 Hz telemetry (recommended).** By default LMU sends its data 100 times per second. With 400 Hz telemetry, FFB-HUB gets each update sooner and the force feels cleaner. To enable it:
+    1. Close LMU.
+    2. Open the `UserData\player` folder inside LMU's install folder. FFB-HUB's notice has a button that opens it.
+    3. Open **Settings.JSON** in a text editor.
+    4. Search for **Plugin Mask** and set it to **1** (by default it is **4**).
+    5. Save the file and start LMU again.
+
+    The status line then shows "Connected to LMU (400 Hz)". While LMU runs at 100 Hz, FFB-HUB shows a notice with these steps; you can dismiss it and reopen it with the yellow button next to the status.
+10. Set **Wheelbase Max Torque** to your wheel's real maximum torque, choose a profile (see "Choosing a profile" below) and adjust **Master Gain**.
 
 When not in VR, make sure the game **Display Mode** is **Borderless** (prevents crashes and minimizing, and lets FFB-HUB's on-screen messages appear over the game).
 
@@ -63,6 +71,7 @@ When not in VR, make sure the game **Display Mode** is **Borderless** (prevents 
 | **Clean Steering + Lock-Up** | • The braking profile<br>• The only one with **Lock-up Vibration** and **ABS Pulse** on<br>• Strong **Cornering Feel** (slightly smoothed)<br>• The strongest **SoP Self-Aligning Torque**, **Braking Kick** and **Cornering Weight**<br>• Some **Brake Feel** and a clear **Understeer Effect**<br>• Off: **Power Kick**<br>• Slightly lower Steering Scale and Master Gain than the others | Steering-led, with clear feedback when you brake hard or lock a tyre. |
 | **Clean Steering** | • Mostly the car's own steering force<br>• Light **Cornering Feel**, **SoP Self-Aligning Torque**, **Understeer Effect** and **Brake Feel**<br>• A small **Power Kick**<br>• Off: **Braking Kick** and all added vibrations | Clean and steering-led, with few added effects. |
 | **Minimalist Steering** | • The calmest<br>• The weakest **Cornering Feel**, **SoP Self-Aligning Torque** and **Understeer Effect**<br>• The strongest **Kerb Calming** and the most smoothing<br>• A light **Slide Rumble** and light **Cornering Weight**<br>• Off: **Brake Feel**<br>• Vibrations a little quieter overall | Smooth and calm, with soft kerbs. |
+| **Classic Feel (Shaft Torque)** | • For direct-drive wheels, like early versions of the app<br>• Light steering with strong **Cornering Feel** and **SoP Self-Aligning Torque** |
 
 Other profiles:
 - T300 Default: Thrustmaster T300 and similar belt or gear wheels.
@@ -105,12 +114,12 @@ Whenever you run into a problem or feel something on the wheel you dislike, reco
      <img width="559" height="114" alt="image" src="https://github.com/user-attachments/assets/75a45c35-f15a-47f0-9c6e-c3368ca690ac" />
 
 3. **Find the log and attach it to a GitHub issue:**
-   - Logs are saved inside the **`logs`** folder next to `FFBHUB.exe`.
+   - Logs are saved inside the **`logs`** folder next to `FFBHUB.exe`. If you change car or track while recording, the app starts a new log file.
    - **Keep recordings short:** start recording just before the problem and stop soon after it. A log grows by about 10 MB per minute of driving.
    - If you change car or track while recording, the app starts a new log file, so a single recording can generate multiple logs files. But you can just zip the whole logs folder and share that for convenience
    - [Open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), describe the problem and attach the `.log` files, or zip the whole **`logs`** folder and attach the zip.
-   - GitHub limits single attachments to **25 MB** (about two minutes of driving). For a larger file, upload it to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and post the link in the issue.
-     
+   - GitHub limits single attachments to **25 MB** (about two minutes of driving). For a larger file, or if you have any other issues uploading the file to GitHub, upload it to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and post the link in the issue.
+
 ## Troubleshooting (LMU)
 
 -   **The wheel oscillates on straights or jerks on corner exits**:
