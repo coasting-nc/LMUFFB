@@ -24,7 +24,7 @@ Some of the advantages of this app (with the right settings and a direct drive w
 
 For example, in RaceRoom’s GT3 cars at Bathurst, in turn T3/T4 you can feel the load shifts as you go up and down on the track undulations, and you can tell if it is the front or the rear of the car that is washing out.
 
-![lmuFFB GUI](docs/screenshots/ffbhub_main_window_raceroom.png)
+![lmuFFB GUI](docs/screenshots/v0.8.200.png)
 
 ## 📥 Download
 
