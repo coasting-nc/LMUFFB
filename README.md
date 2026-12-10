@@ -192,6 +192,7 @@ The app allows everybody to have the option of having additional telemetry-based
 
 For feedback, questions, or support:
 *   **GitHub Issues (Recommended for Bugs)**: [Report bugs or request features](https://github.com/coasting-nc/LMUFFB/issues). GitHub issues are easier for us to track and are periodically tackled by AI development agents.
+*   **Official Discord** for the App: https://discord.gg/k7NfDhQv
 *   **LMU Forum Thread**: [lmuFFB App](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/). Best for general discussion and sharing settings.
 
 ## Licensing & Project Status
