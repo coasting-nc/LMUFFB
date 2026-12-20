@@ -1,4 +1,4 @@
-# The Physics of Feel: LMUFFB Driver's Guide
+# The Physics of Feel: FFB-HUB Driver's Guide
 
 > Updated November 2026 (app 0.8.007).
 
@@ -47,13 +47,13 @@ This guide explains what you should feel through the wheel in specific driving s
 
 ---
 
-### 5. Slide texture (lateral scrubbing)
+### 5. Slide Rumble (lateral scrubbing)
 
 **The situation:** hard cornering; the car is not spinning, but the tyres are scrubbing sideways.
 
 **What you feel:** a granular, **sandpaper-like texture** through the rim, as if the tyre is tearing at the road.
 
-**Control:** **Slide Texture**.
+**Control:** **Slide Rumble**.
 
 ---
 

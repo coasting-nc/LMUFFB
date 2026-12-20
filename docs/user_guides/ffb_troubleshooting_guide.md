@@ -1,226 +1,314 @@
-# FFB troubleshooting guide
+# FFB-HUB troubleshooting: questions and answers
 
-Use this guide when you already have a profile you mostly like, but one thing feels wrong. Find what you feel, then see which controls to try. To build a profile from scratch, use the [step-by-step tuning guide](step_by_step_tuning_guide.md).
+> Updated December 2026 (FFB-HUB 0.8.302). Written mostly for Le Mans Ultimate (LMU); RaceRoom answers are marked, and [RaceRoom](#raceroom) collects the differences. RaceRoom's built-in profiles are still being improved.
 
-This is a first version, so treat its advice as what to try first. Your wheel, car and taste may need something different. Control names are the Le Mans Ultimate ones; see [RaceRoom](#raceroom) for differences.
+Find your question below and try the answer. Each answer says what to change first and what to try next. To see what a control does in detail, look it up in the [guide to every effect](ffb_effects.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
 
-## How to use this guide
+**Tip:** you can paste the link to this page and the link to the [guide to every effect](ffb_effects.md) into an AI chat assistant. Then describe what you feel, your wheel, the car and your profile, and ask it what to change. Ask it to answer from these two pages only.
 
-1. **Save a copy of your profile first.** Use Duplicate, so you can always go back.
-2. **Change one control at a time.** Suggested step sizes are in [the control reference](#control-reference).
-3. **Test the same way each time:** the same car, track and corner, with your wheel's own settings unchanged.
-4. **If it gets worse or nothing changes, put it back** before you try the next control.
-5. **Lower your wheel's strength** before trying anything that could make forces stronger, especially on a Direct Drive wheel.
-6. **Avoid pushing one effect very high.** It tends to dull the others, so several small changes usually beat one big one.
+## Before you change anything
 
-Where a tip mentions Dalking, it comes from his setup video. He uses an 18 Nm wheel and likes a heavy feel, so go by the direction of the change and not the exact number.
+1. **Save a copy of your profile** (Duplicate), so you can always go back.
+2. **Change one control at a time**, test on the same car, track and corner, and put it back if it does not help.
+3. **Start from a built-in profile.** Most problems are easier to fix from a built-in than from a profile with many changes. **e-Sports (smooth)** is the default.
+4. **Lower your wheel's strength** before trying anything that could make forces stronger, especially on a direct-drive wheel.
 
 ## Quick finder
 
-| What you feel | Go to |
+| Topic | Questions |
 | --- | --- |
-| Too heavy, too light, tiring, differs by car | [Overall strength](#overall-strength) |
-| Vague, numb, muddled, delayed | [Detail and response](#detail-and-response) |
-| False understeer, no warning before the front goes | [Front grip](#front-grip) |
-| Heavy under braking, a spike or dip into a corner | [Braking and turn-in](#braking-and-turn-in) |
-| Too little or too much load through the corner | [Mid-corner load](#mid-corner-load) |
-| Rear catches you out, kicks too strong, wheel fights you | [Rear of the car](#rear-of-the-car) |
-| Wheel pulled around on kerbs, or kerbs numb | [Kerbs and bumps](#kerbs-and-bumps) |
-| Wobble, shaking, grain, notchiness | [Wobble, shaking and grain](#wobble-shaking-and-grain) |
-| Buzzing, too much or too little vibration | [Vibrations](#vibrations) |
-| Jolts, pulling to one side, no force at all | [Jolts and no force](#jolts-and-no-force) |
-| A slider does nothing | [A control seems to do nothing](#a-control-seems-to-do-nothing) |
+| [Setting up](#setting-up) | In-game settings, no force at all, settings folder, Smart App Control, two forces fighting |
+| [Strength](#strength) | Too heavy, too light, strong or weak wheel, one car feels different |
+| [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
+| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights or corner exits, high-speed shake |
+| [Braking](#braking) | Too much vibration under braking, ABS shake, heavy at turn-in |
+| [Grip and slides](#grip-and-slides) | No understeer warning, rear steps out without warning, numb turn-in |
+| [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel |
+| [Messages from the app](#messages-from-the-app) | "LMU steering signal is not changing", "Windows offers no force feedback", 100 Hz notice |
+| [The app window](#the-app-window) | Too many options, overlays flicker, window too small or too large |
+| [Profiles, updates and logs](#profiles-updates-and-logs) | Sharing profiles, updating, recording a log |
+| [RaceRoom](#raceroom) | RaceRoom setup and differences |
 
-## Overall strength
+## Setting up
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Too heavy everywhere; tiring | Lower **Master Gain** | Lower **Steering Scale** for steering/cues relative to vibrations | Master Gain also lowers damping. Strength Margin leaves damping unchanged |
-| Too light everywhere | Check wheel torque/source and raise **Master Gain** gradually | Review **Steering Scale** and **Strength Margin** | The game's steering force is capped; raising Steering Scale past that cap only strengthens car-motion cues. Watch clipping |
-| Everything, including vibrations, too strong | Lower **Master Gain** | | This changes everything at once |
-| Heavy mid-corner, but too light at first turn-in | Lower **Cornering Feel** | Raise **Steering Shaft Gain** | Dalking also lowers **Strength Margin** and **Steering Scale** together. We haven't confirmed that this helps, so test it |
-| Details vanish at peak load; a flat "ceiling" | Raise **Strength Margin** or lower **Steering Scale** | Lower the added effects, then **Master Gain** | This is clipping: the force has hit its limit. Check the clipping graph |
-| Steering is strong but the added effects are faint | Lower **Steering Shaft Gain** | Raise the effect you miss | |
-| Added effects drown out the steering | Raise **Steering Shaft Gain** or **In-Game FFB Gain** | Lower the strongest effect | |
-| With Shaft Torque, everything is weak or washy | Try different **Car Strength** values | **Steering Scale** | Dalking found 25 too washy and used about 55-65. Lower values normally feel stronger, so test it on your wheel |
-| Different weight from car to car | Keep a profile per car or class | **Master Gain** per car | A known limit: in our tests, a GT3 needed 63% where an LMP2 needed 85% |
-| Strength feels wrong whatever you set | Check your wheel's own software | | A strength limit there changes everything here |
+### Which in-game FFB settings should I use in LMU?
 
-## Detail and response
+**Short answer: whatever you like.** With the default **Shaft Torque** source (Front Axle tab, Steer Torque Source), LMU's own FFB settings do not change what you feel through FFB-HUB, so you can keep the settings you use when you drive without the app. You do not need to change them each time you switch between FFB-HUB and LMU's own force feedback. You also do not need to turn LMU's force feedback off or set its Strength to 0 %; older guides and videos said so, but that advice is out of date.
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Vague or numb overall | Lower **Cornering Feel** if it is high | Lower **Center Feel**; lower **Global Vibrations Strength** | One very high setting can dull the others |
-| Muddled, too much going on | Lower the setting you raised last | **Rotation Kick**, then the other kicks | One kick can hide another |
-| Feedback feels late | Set **Steering Smoothing** low | **Cornering Feel Smoothing**, **Brake Feel Smoothing** and **Road Smoothing** at 0 | Smoothing controls show the delay they add. Also reduce damper and filters in your wheel's software |
-| Rubbery; slow to respond | Lower damper or inertia in your wheel's software | **Smart Hands-off Protection** and **Hands-off Smoothing** to minimum | Dalking keeps both at minimum, since they add delay |
-| No feel around center on straights | Raise **Center Feel** | Raise **Min Force** only if your wheel has a real deadzone | Too much can hide Cornering Feel near center |
-| Center feels notchy or artificial | Lower **Center Feel** | Lower **Min Force** | |
-| The overall feel is not what you want | Compare **Shaft Torque** with **In-Game FFB** | | Dalking prefers Shaft Torque. Try both, since they feel different |
+| LMU setting | Do you need to change it? | What it changes with FFB-HUB |
+| --- | --- | --- |
+| **Strength, Steering Torque Sensitivity, Minimum Steering Torque, Smoothing** | **No**, with Shaft Torque | Nothing you feel. One small extra: when you drive a car FFB-HUB does not know yet, it learns that car's strength while LMU's Sensitivity is 100 % and Minimum Steering Torque is 0 % (any Strength above 0 % works). With other values it uses a typical strength for the car's class, and you can set **Car Steering Strength** yourself if that car feels too heavy or too light. |
+| The same settings, with the **In-Game FFB** source | **Your choice** | With In-Game FFB, LMU's settings shape the force you feel, as they do without the app. For LMU's plain force, use Strength 100 %, Sensitivity 100 %, Minimum Steering Torque 0 % and Smoothing 0, and set the strength in FFB-HUB. |
+| **Use Constant Steering Force Effect** | **No.** Turning it off is optional | While you drive, FFB-HUB controls the wheel. LMU can take it back for a moment when you leave or enter the car, or when a menu takes focus, and FFB-HUB takes it back within a few thousandths of a second. Turning this off may avoid a short bump at those moments; we have not seen a difference you can feel. |
+| **TRUEFORCE** (Logitech wheels) | **Optional:** turn it off if the wheel feels odd | It can add LMU's own vibrations next to FFB-HUB's forces. Try turning it off if you feel a second force, for example after a pit visit. |
+| **400 Hz telemetry** (Plugin Mask = 1 in LMU's Settings.JSON) | **Optional, recommended** | A cleaner, quicker force. The [README](../../README.md#installation--configuration) has the steps, and the app shows a notice while LMU runs at 100 Hz. 100 Hz works fine too. |
+| **Borderless display mode** (or VR) | **Recommended** | It avoids the game minimising, and lets FFB-HUB's on-screen messages show over the game. It does not change the force. |
 
-## Front grip
+If you feel two forces fighting, or the wheel feels odd after a pit visit, see [the wheel feels like two forces are fighting](#the-wheel-feels-like-two-forces-are-fighting).
+### The wheel has no force at all
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Wheel goes light too early; feels like understeer that isn't there | Lower **Understeer Effect** | Lower **Brake Feel** if it happens under braking | |
-| No warning before the front washes out; you turn too much and wear out the front tires | Raise **Understeer Effect** | Raise **Cornering Feel** a little | Dalking stays at 7-15% and warns against going lower |
-| Understeer shows late, then suddenly | **Understeer Curve** below 1 | Raise **Understeer Effect** | This effect is still being improved |
-| Very different understeer in another class | Keep a separate profile per class | | This effect can feel different between car classes |
-| Wheel goes light under hard braking in a straight line | Lower **Understeer Effect** | Check whether you are locking up | |
-| Understeer Effect changes nothing | Turn off **Game Force Only** | | |
+1. Check that **FFB Device** (General tab, Game and Wheel) is your real wheel, not a pedal set or button box.
+2. Check that the status line says **Connected to LMU** (or RaceRoom), and that the game is on track, not in a menu.
+3. Check **Master Gain** and your wheel software's own strength: neither should be very low.
+4. If the app says **"Windows offers no force feedback for this wheel"**, see [that question](#windows-offers-no-force-feedback-for-this-wheel).
+5. Close other programs that may take over the wheel.
 
-## Braking and turn-in
+### The app says it cannot set up or save its settings folder
 
-Brake Feel and Cornering Feel work as a pair here, because the weight hands over from one to the other as you release the brake and turn. Tune them together using one whole corner.
+The FFB-HUB folder is somewhere Windows does not let it write, for example inside `C:\Program Files`, or in a folder that a cloud service keeps in sync. **Move the whole FFB-HUB folder to a normal folder**, such as Documents or Downloads, and start it again.
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Very heavy when braking and starting to turn | Lower **Brake Feel** | Lower **Cornering Feel** | They add up on turn-in, especially at slow corners. Dalking uses 5-6%, where the default is 17% |
-| Spike of weight at turn-in | Lower **Brake Feel** | **Brake Feel Smoothing** up slightly | Smoothing adds delay |
-| Weight drops as you release the brake | Raise **Cornering Feel** | Lower **Brake Feel** or **Understeer Effect** | |
-| Hard to rotate the car on entry; wheel feels stuck | Lower **Brake Feel** | Lower **Cornering Feel** | |
-| Nothing changes when braking | Raise **Brake Feel** | Try it while turning | You feel it mostly with some steering applied, not in a dead straight line |
-| Wheel feels too light while accelerating out | Set **Wheelspin Force Reduction** to **0%** in LMU | Check **Brake Feel** separately | Since 0.7.914, Spin Strength changes rumble only. Older versions coupled rumble and lightening |
-| Weight comes on in a notchy way | **Brake Feel Curve** | **Brake Feel Smoothing** | Changing the curve also changes the strength, so recheck it |
+### Windows (Smart App Control) blocks the app from starting
 
-## Mid-corner load
+Smart App Control only lets apps run that carry a signature it trusts, and it has no list of exceptions. We are working on this. Until then, the only way to run the app on that PC is to turn Smart App Control off (Windows Security > App & browser control > Smart App Control settings). On older Windows 11 versions it cannot be turned back on without resetting Windows; recent versions allow it. Decide for yourself whether you want that.
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Not enough feeling of load in the corner; cold tires feel vague | Raise **Cornering Feel** | Add **Cornering Weight** | This was Dalking's biggest improvement. He used 100-110%, and up to 130% at some tracks |
-| Too much weight in long corners | Lower **Cornering Feel** | Lower **Cornering Weight**, then **Steering Scale** | |
-| Feel goes muddy with high Cornering Feel | Lower **Cornering Feel** | | |
-| Load feels notchy | **Cornering Weight Curve** | **Cornering Feel Smoothing** up slightly | Smoothing adds delay |
-| Weight jumps when changing direction | Lower **Cornering Feel** | **Cornering Feel Smoothing** up slightly | |
+### The wheel feels like two forces are fighting
 
-## Rear of the car
+Something else is probably sending forces to the wheel too. Try these in order:
+1. In LMU, turn off **Use Constant Steering Force Effect** and, on Logitech wheels, **TRUEFORCE**.
+2. In RaceRoom, turn off RaceRoom's force feedback, or set its FFB Strength to 0 %.
+3. Close any other program that sends forces to the wheel.
+4. If it started after a pit visit, go to the menu and back on track.
+5. If it still happens, set LMU's FFB Strength to 0 % as a test, with the Shaft Torque source. If that cures it, tell us with a log, because it helps us find the cause.
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Rear goes on throttle before you feel it | Raise **Power Kick: Gain** | Lower **Threshold** or **TC Slip Target** | Lower values react earlier. Adjust together with Self-Aligning Torque, because you feel both at once |
-| Rear goes on fast corner entry before you feel it | Raise **Braking Kick: Gain** | Lower **Threshold** | |
-| Wheel doesn't help you catch a slide | Raise **SoP Self-Aligning Torque** | | Dalking uses about 120% and calls it massive |
-| Wheel fights you through normal corners | Lower **SoP Self-Aligning Torque** | | |
-| Kicks too violent | Lower that kick's **Gain** | **Snap** to 0, then raise **Threshold** | |
-| Kicks fire in ordinary driving or on bumps | Raise that kick's **Threshold** | Lower **Rotation Kick** | |
-| Kicks feel dull or late | **Kick Response** low | **Snap** up slightly, **Curve** below 1 | |
-| A kick never happens | Lower **Threshold** a little, as well as raising **Gain** | Try with TC lower | With TC stopping the slide, there may be nothing to feel |
-| You feel weight during a slide but not its direction | **SoP Self-Aligning Torque** | **Cornering Feel Boost (Slide)** | Dalking felt no difference from the boost |
-| Steering goes light when the wheels spin | LMU: set **Wheelspin Force Reduction** to **0%** | For 0.7.913 or older, turn off **Spin Vibration** instead | Since 0.7.914 the controls are independent. A migrated reduction can remain active with vibration off |
+### The force goes the wrong way (the wheel pushes away from centre)
 
-## Kerbs and bumps
+Tick **Invert FFB Signal** (General tab, or the Easy view) while parked, and check at low speed before driving. Invert either in the app or in the game, never both.
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Wheel pulled left and right on kerbs, or while braking on them | Raise **Kerb Calming** | Lower **SoP Self-Aligning Torque** | Dalking uses 35-40%. A higher Self-Aligning Torque needs more calming |
-| Still pulled with Kerb Calming high | Lower **Steering Shaft Gain** or **Cornering Weight** | Compare Shaft Torque with In-Game FFB | Kerb Calming doesn't remove every kerb force |
-| Kerbs feel numb or missing | Lower **Kerb Calming** | Raise **Road Gain** | You still want to know they are there |
-| Rear cue disappears over kerbs | Lower **Kerb Calming** | | |
-| Harsh hit on big kerbs | Lower **Road Gain** | Lower **Vibration Load Limit**; turn **Bottoming** off | |
-| Too many small bumps | Lower **Road Gain** | **Global Vibrations Strength** down, **Road Smoothing** up | Smoothing delays the feel |
-| Hits when the car bottoms out are too strong | Turn off **Bottoming Effect** | | This effect is still being improved, so leave it off for now |
+### Should I turn off my wheelbase software's effects?
 
-## Wobble, shaking and grain
+**Yes, mostly.** Turn off or set low your wheelbase software's own extras: detail or texture boost, damper, friction, inertia, and its smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. If the wheel feels grainy with everything off, add a little damper in the wheel's software.
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Wheel wobble at speed | Lower **Cornering Feel** | Raise **Braking Kick: Threshold**; raise **TC Slip Target** | Dalking or a friend saw wobble from each of these |
-| Wobble began after lowering a threshold | Put that threshold back | | |
-| Wobble on a soft car over bumps | Lower or turn off **Road Details** | | |
-| Oscillation when you let go of the wheel | Raise **Smart Hands-off Protection** in small steps | Add damper in your wheel's software | Adds some delay. Keep your hands on the wheel, and don't test hands-off at speed |
-| Wheel shakes while stopped or at very low speed | Raise **Stationary Damping** | | |
-| Grainy feel | Add a little damper in your wheel's software | **Hands-off Smoothing** up if Hands-off is in use | Dalking went from 15 down to about 2 on his wheel's damper with this app |
-| Grain only with a certain effect on | Lower that effect | **Global Vibrations Strength** | |
+## Strength
 
-## Vibrations
+### Everything is too heavy, or too light
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Every grain of sand comes through | Lower **Global Vibrations Strength** | Lower **Road Gain** | Dalking uses 50% |
-| Vibrations overpower the steering feel | Lower **Global Vibrations Strength** | Lower **Lockup Strength**, **Spin Strength** | |
-| Buzz all through hard braking | Lower **Lockup Strength**, or raise **Start Slip %** | Turn it off if you use pedal haptics | A known limit, and it is being improved |
-| Lock-up vibration too strong | Lower **Lockup Strength** | Lower **Rear Boost** | **Global Vibrations Strength** doesn't change this one |
-| Rear lock-ups much stronger than front | Lower **Rear Boost** | | |
-| No lock-up vibration | Turn on **Lockup Vibration** | Raise its strength, and check that you really lock up | Cars with ABS rarely lock |
-| ABS vibration missing | Turn on **ABS Pulse** | Raise **Pulse Gain** | Off by default. It only runs while ABS is working |
-| Spin rumble annoying | Turn off **Spin Vibration** | | |
-| No road feel | Turn on **Road Details** at about 5% | | |
-| Vibration too strong under high downforce | Lower **Vibration Load Limit** | | Only affects Road Details and Slide Rumble |
-| Pitch feels wrong | **Vibration Pitch**, **Spin Pitch**, **Slide Pitch** | | Wheels differ in what they can reproduce |
+Use **Master Gain**. It scales everything together: steering, the added cues and the vibrations. Keep **Wheelbase Max Torque** at your wheel's real rating; do not use it as a strength control, because it also moves the safety limits and every effect set as a share of your wheel.
 
-## Jolts and no force
+### I have a strong wheel (about 20–25 Nm) and the built-ins feel heavy
 
-| What you feel | Try first | Then | Good to know |
-| --- | --- | --- | --- |
-| Jolt when pausing or returning to the menu | Lower your wheel's strength for now | Report it, with a log | A known issue that we are looking into. No setting is known to fix it yet |
-| Wheel pulls steadily to one side | Lower **Rotation Kick** | Check your wheel's center calibration; try the default profile | Report it, with a log |
-| No force at all | Check **FFB Device** and the status line at the top of the app | Check **Master Gain** | |
-| Force goes the wrong way | Toggle **Invert FFB Signal** while parked | | Confirm at low speed before driving |
-| Feels like two forces fighting | LMU with Shaft Torque: turn in-game FFB off. RaceRoom: set FFB Strength to 0% | | The game may be driving the wheel as well |
-| Force stops during a race | Check the status line | Check whether another program took the wheel | |
+Lower **Master Gain** by about 30 %: from 40 % to about 28 % in e-Sports (smooth), Clear Cues All-Round, e-Sports and Immersive; from 44 % to about 31 % in Balanced Feel and Pure Cornering. Drivers on strong wheels settled at about 5 Nm at the heaviest steering. Keep Wheelbase Max Torque at the real rating.
 
-## A control seems to do nothing
+### I have a weak wheel (about 5 Nm, or a belt or gear wheel) and the built-ins feel light
 
-| Control | Why |
-| --- | --- |
-| Missing settings or panels | Settings unsupported by the selected game are hidden. An empty tab explains that no settings apply. Temporarily unavailable controls can still be faded |
-| Car Strength | Only used with Shaft Torque |
-| Understeer Effect, Brake Feel | Turn off Game Force Only |
-| Brake Feel | You feel it mostly with some steering applied |
-| Cornering Feel Boost (Slide) | Needs Cornering Feel above 0, and Grip Limit Detection off |
-| Kerb Calming | Needs SoP Self-Aligning Torque above 0 |
-| Vibration Load Limit | Only affects Road Details and Slide Rumble |
-| Global Vibrations Strength | Doesn't change Lock-up or ABS |
-| Kicks and vibrations | They only act when the event happens: no wheel spin, no Spin Vibration. TC can prevent it |
-| Soft Lock | Temporarily unavailable |
+Raise **Master Gain** to about 80–100 %. Higher values add weight in normal corners, but the hardest corners then go flat at the wheel's limit. If road, lock-up or other vibrations feel too faint, raise **Minimum Vibration Strength** (General tab, Wheelbase Configuration). On a Thrustmaster T300 or similar wheel, also try the **T300 Default** profile.
 
-## Control reference
+### One car feels heavier or lighter than the others
 
-Use these step sizes to start with. Default means the Default LMU profile.
+Each car starts at a similar strength automatically. If one car still feels different, change **Car Steering Strength** for that car (Front Axle tab or the Easy view, also while driving, or with a wheel button). A higher value makes the steering lighter. The app remembers it for that car on your computer, for every profile.
 
-| Control | Tab | Default | Step | What you feel |
-| --- | --- | --- | --- | --- |
-| Master Gain | Presets & General | 85% | 5% | Everything |
-| Steering Scale | Presets & General | 3.6 Nm | 0.5 Nm | Steering weight and added effects |
-| Strength Margin | Presets & General | 100% | 5% | Steering, effects and vibrations; higher is weaker |
-| Min Force | Presets & General | 0 | 0.005 | Very small forces, near center |
-| Stationary Damping | Presets & General | 12% | 2% | Resistance when stopped |
-| Smart Hands-off Protection | Presets & General | 0% | 2% | Resistance to oscillation |
-| Center Feel Strength | Presets & General | 2.0x | 0.25x | Force near center |
-| Steering Shaft Gain | Front Axle | 99% | 5% | Steering force, with Shaft Torque |
-| In-Game FFB Gain | Front Axle | 67% | 5% | Steering force, with In-Game FFB |
-| Car Strength | Front Axle | 22.5 Nm | 5 Nm | Steering and added effects, with Shaft Torque; higher is weaker |
-| Understeer Effect | Front Axle | 25% | 1-2% | Lightening as the front loses grip |
-| Cornering Feel | Cornering | 167% | 10% | Weight from cornering |
-| Cornering Weight | Cornering | 0% | 25% | A little more corner weight |
-| SoP Self-Aligning Torque | Rear Axle | 50% | 10% | Counter-steer as the rear slides |
-| Kerb Calming | Rear Axle | 7% | 5% | Calmer wheel on kerbs |
-| Rotation Kick / Activation Threshold | Rear Axle | 10% / 1.02 | 5% / 0.1 | Early cue that the car is rotating |
-| Power Kick: Gain / Threshold / TC Slip Target | Power Oversteer | 20% / 0.33 / 10% | 5% / 0.05 / 1% | Cue as the rear goes under power |
-| Brake Feel | Braking | 17% | 1% | Weight under braking; lighter under power |
-| Braking Kick: Gain / Threshold | Braking | 5% / 1.0 | 5% / 0.1 | Cue as the rear goes light on entry |
-| Lockup Strength | Braking | 2.0 (200%) | 0.1 | Lock-up vibration |
-| ABS Pulse: Pulse Gain | Braking | Off; 0.17 | 0.05 | ABS vibration |
-| Global Vibrations Strength | Vibrations | 94% | 10% | Road, Slide, Spin and Bottoming |
-| Vibration Load Limit | Vibrations | 1.59x | 0.1x | Limits Road and Slide |
-| Road Gain | Vibrations | Off; 5% | 1% | Road and kerb texture |
-| Spin Strength | Vibrations | 40% | 5% | Spin rumble and lighter steering |
-| Slide Gain | Vibrations | Off; 5% | 1% | Sliding texture |
+### Details disappear in fast corners; the wheel hits a flat "wall"
 
-**Leave these alone unless you know why you are changing them:** the Grip tab, where one change can shift many effects at once, and the Safety tab, which protects you and your wheel.
+The force is reaching its limit. Lower **Master Gain** a little, or lower the strongest added effect (often **Cornering Feel** or **Cornering Weight**, or **Cornering Cues** in the Easy view). The **Force Meter** (General tab; View > Force Meter keeps it on screen) shows how often the limit is reached.
+
+### The steering is strong but the added effects are faint (or the other way round)
+
+Change the balance with **Steering Shaft Gain** (or **In-Game FFB Gain** with the In-Game FFB source): lower it for more effects compared with the steering, raise it for more steering. **Game Force Only** (Front Axle, or the Easy view) lets you feel the game's force alone, to compare.
+
+### The steering got weaker after a visit to the pits, or after the race finished
+
+Some drivers have reported weaker steering after pit stops or after the finish line. If it happens to you, record a log (see [recording a log](#how-do-i-record-a-log-to-report-a-problem)) and report it. Leaving to the menu and going back on track usually restores the force.
+
+### I set Wheelbase Max Torque higher to get more headroom, and the effects became weak
+
+Put **Wheelbase Max Torque** back to your wheel's real rating. Many effects are set as a share of your wheel, so a wrong value (for example 100 Nm on a 12 Nm wheel) makes them many times weaker. For headroom, lower **Master Gain** or raise **Strength Margin** instead.
+
+## Kerbs, road and grain
+
+### Kerbs feel too harsh (sharp jolts)
+
+1. Try **Kerb Softening (Preview)** (Front Axle tab, below Steering Smoothing). It softens the sharp jolts on kerbs, verges and grass and leaves the road as it was. Start at 100 %.
+2. Or set **Steering Force Response** (Front Axle) to **Responsive** instead of Direct: softer kerbs with almost no delay.
+3. For the softest kerbs, choose **Smooth**: the whole steering force then comes about 5 ms later at LMU 400 Hz (7.5 ms at 100 Hz). The delay is shown below the setting.
+4. In the Easy view, move **Steering Smoothness** to the right.
+
+**Kerb Calming** only calms the rear counter-steering cue on kerbs; it does not soften the kerb jolts themselves. Some cars, for example the BMW M4 and the Corvette LMGT3, have stronger kerb jolts of their own in LMU than other GT3 cars.
+
+### The road feels grainy, especially with LMU at 400 Hz
+
+At 400 Hz the game sends finer detail. Try, in this order:
+1. **Steering Force Response** and **Force Response** on **Responsive** instead of Direct.
+2. **Grain Smoothing (Preview)** (Front Axle): calms the fine grain on normal road and keeps kerbs, grass and gravel at full strength. It adds a little delay, shown under the slider.
+3. **Steering Smoothness** to the right in the Easy view.
+
+Going back to LMU's 100 Hz is also fine; the 400 Hz notice is only advice.
+
+### The wheel rattles or clicks, like a coin in a washing machine
+
+Set **Force Response** (Advanced tab) to **Responsive**, add a little **Kerb Softening (Preview)** and **Grain Smoothing (Preview)**. One AccuForce driver said this made the rattle "very, very faint". The built-in profiles already use these settings.
+
+### I feel a rhythmic pulsing when coasting through corners
+
+In LMU, a pulsing that follows the speed of the front wheels comes from the car's own steering force in the game, not from an FFB-HUB effect; it is there even with **Game Force Only**. If it bothers you, lower the bands around 25–30 Hz in your wheelbase software's equalizer, if it has one. The grip, understeer and slide cues sit well below those bands, so you lose none of them.
+
+### Kerbs feel numb, or the wheel feels numb over bumps
+
+Lower **Kerb Softening** and **Kerb Calming** if you raised them, and set **Steering Force Response** to **Direct** for the most detail. Some cars feel numb over kerbs in LMU's own force too; **Road Details** (Vibrations tab) adds a road and kerb texture on top.
+
+## Oscillation and shaking
+
+### The wheel shakes by itself on fast straights, or jerks when leaving fast corners
+
+1. Keep your hands on the wheel at speed: most wheels oscillate when released.
+2. Lower **Rotation Kick** (for example to 10–15 %) and **SoP Self-Aligning Torque**. In the Easy view, lower **Rear Step-out Cue** and **Kick Strength**.
+3. Lower **Cornering Feel** if it is high.
+4. Lower **Direction Change Weight** if the first degrees of turn-in also feel heavy.
+5. Try **Shake Guard** (General tab) or a little **Smart Hands-off Protection**: both calm the wheel only when it starts swinging by itself.
+
+### The wheel shakes in a straight line at very high speed (for example in a Hypercar)
+
+Raise **Activation Threshold** under Rotation Kick (Cornering and Rear Axle tab), or lower **Rotation Kick**. With a threshold of 0 the kick reacts to the smallest movements at high speed.
+
+### The wheel wobbles on banking or fast corners after I changed the Braking Kick
+
+Put **Braking Kick Threshold** and **Unload Sens.** back to 1.0, as in the built-in profiles. A low threshold together with a high Unload Sens. makes the kick switch on and off. Raise **Braking Kick Gain** gently instead.
+
+### Violent shaking or oscillation in general
+
+Lower **Master Gain** a little and check that **Wheelbase Max Torque** matches your wheel. Then lower the kicks and **SoP Self-Aligning Torque**. If it still happens on a built-in profile, record a log and report it.
+
+### The wheel shakes when stopped or at very low speed
+
+Raise **Stationary Damping** (General tab).
+
+## Braking
+
+### Too much vibration while braking
+
+- Lower **Lockup Strength** (Braking tab, or the Easy view), for example to 20 %. On **Lock-up Slip**, move the left marker right so it starts later, and the right marker right so it reaches full strength later.
+- A shake when ABS works comes from the game's own steering force. Move **Steering Smoothness** to the right in the Easy view, or raise **Steering Smoothing** (Front Axle) to about 8 ms.
+- **ABS Pulse** is the app's own ABS vibration; turn it off if you do not want it.
+
+### The steering is very heavy under braking and at turn-in
+
+Lower **Brake Feel**. Brake Feel and Cornering Feel add up as you release the brake and turn in, especially in slow corners, so tune them together on one whole corner. If the steering also feels light when accelerating out, tick **Do not lighten FFB under power**.
+
+### Braking feels stronger in GT3 or LMP2 cars than in other classes
+
+Tick **Even Brake Feel across car classes** (Braking tab). The built-in profiles that use Brake Feel already have it on.
+
+### The wheel goes light under hard braking in a straight line
+
+Lower **Understeer Effect**, and check whether you are locking a front wheel (**Front Wheel Lightening** in the Braking tab lightens the steering when the fronts lock).
+
+## Grip and slides
+
+### I get no warning before the front washes out
+
+Raise **Understeer Effect** a little (Front Axle tab, or the Easy view). Most built-ins keep it off or low, because some drivers feel it as false understeer. If the steering goes light too early, lower it again, or try **Understeer Curve** above 1.0 to make it lighten later.
+
+### The steering goes light when there is no understeer
+
+Lower **Understeer Effect**, then **Brake Feel** if it happens under braking.
+
+### The rear steps out under power before I feel it
+
+Raise **Power Kick Gain** (Power Oversteer tab), or **Kick Strength** in the Easy view. **SoP Self-Aligning Torque** (or **Rear Step-out Cue** in the Easy view) adds the pull toward counter-steer during the slide.
+
+### The rear steps out when lifting off or braking into a corner before I feel it
+
+Raise **Braking Kick Gain** (Braking tab), or **Kick Strength** in the Easy view, and the **Rear Step-out Cue**. Keep its Threshold at 1.0 (see the wobble question above).
+
+### Which Rear Align version should I use, Legacy or New (Preview)?
+
+**Legacy** is the default; drivers told us it warns of a rear slide a little earlier. **New (Preview)** pulls toward counter-steer as soon as the rear steps out, and the pull grows with the slide, but steady corners feel lighter. Try both and keep the one you prefer.
+
+### The wheel feels empty in quick left-right changes, or light at turn-in
+
+Raise **Direction Change Weight** (Cornering and Rear Axle tab), or **Cornering Cues** in the Easy view.
+
+### The centre feels vague on straights
+
+Enable LMU's 400 Hz telemetry first: the small forces around centre come through much more clearly. If you still want more, add a little **Center Feel** (General tab; off in every built-in).
+
+## Vibrations and immersion
+
+### Vibrations overpower the steering
+
+Lower **Global Vibrations Strength**. Lock-up, ABS and the steering cues have their own controls (**Lockup Strength**, **ABS Pulse**).
+
+### I want to feel the engine and the gear shifts
+
+Turn on **Engine Vibration** and **Gear Shift** (Vibrations tab or the Easy view), or load the **Immersive** profile. **Hum When Standing Still** and **Click When Standing Still** let you feel them while stopped. Lower **Shift Strength** if the knocks feel too strong.
+
+### There is no lock-up vibration
+
+Turn on **Lockup Vibration** and check that you really lock a wheel: cars with ABS rarely lock.
+
+### Bottoming hits are too strong
+
+Turn off **Bottoming Effect**.
+
+## Messages from the app
+
+### The app says "LMU steering signal is not changing"
+
+LMU is sending an almost constant steering force while the car's force changes. This message only shows with the **In-Game FFB** source, which follows LMU's own force. Check that LMU's force feedback is on and its **Strength** is not 0 %, or switch the Steer Torque Source (Front Axle tab) to **Shaft Torque**, which does not depend on LMU's settings. Versions before 0.8.278 could show this message at high speed on bumpy straights by mistake; update if you use an older version.
+
+### Windows offers no force feedback for this wheel
+
+The app found your wheel and Windows opened it, but Windows offers no force feedback for it, so no app can send forces to it. This is fixed outside the app, usually in the wheel's own software or driver:
+
+1. **Check:** type `joy.cpl` in the Start menu, select your wheel and press **Properties**. Look for a **Force Feedback** tab and try its test effects.
+2. **If the tab is missing or the test does not move the wheel:** reinstall the wheel's own software (for Logitech wheels: Logitech G HUB). If that does not help, open **Device Manager**, uninstall the wheel, unplug it and plug it back in.
+3. **Keep the wheel's software running**, plug the wheel straight into the PC (not through a USB hub) and close other programs that use the wheel.
+
+The app keeps trying and connects as soon as forces work. If it still does not work, press **Copy details** under the message and paste them into your report, with a log.
+
+### The app shows a notice that LMU runs at 100 Hz
+
+LMU sends its data 100 times a second by default. At 400 Hz the force feels cleaner and quicker. The notice has the steps and a button that opens LMU's settings folder; you can dismiss it.
+
+## The app window
+
+### The app has too many options
+
+Use the **Easy** view (switch at the top of the window): one page with the essential settings, where a few sliders each set several related settings. It opens by itself when you use a built-in profile. Switching views never changes a setting.
+
+### Other programs' overlays (RaceLab, SimHub) flicker while FFB-HUB runs
+
+Since 0.8.288 the window does not redraw while minimised or covered, and redraws only when needed. If overlays still flicker, check **Window Troubleshooting** on the Advanced tab, and tell us, with your version and a log. G-Sync set to full screen only, or turned off, also helped one driver.
+
+### The window is too small or too large for my screen
+
+From version 0.8.310, **View > Interface Size** (Compact, Normal, Large) makes the text and spacing smaller or larger together. In a narrow window each setting name sits above its slider, so names are never cut.
+
+## Profiles, updates and logs
+
+### Which profile should I start with?
+
+**e-Sports (smooth)**, the default, suits most drivers and wheels. The [README](../../README.md#choosing-a-profile-for-lmu-ffb-hub-0840-and-later) compares every LMU built-in. The [tuning recommendations](FFB%20Tuning%20Recommendations.md) suggest an order for trying them.
+
+### Can I keep only the game's own force and add just one effect?
+
+Yes. Load **Game Force Base**: only the game's steering force, with every added effect off. Raise just the effects you want and save the profile under a new name. Leave **Game Force Only** unticked: that checkbox keeps every effect off, which is for comparing, not for adding effects.
+
+### How do I share a profile, or use someone else's?
+
+Use **Export** and **Import** in the profile bar. Profiles are small `.toml` files and keep their balance on any wheel; the app tells you which wheel a profile was made on. After importing a profile made on a much stronger or weaker wheel, adjust **Master Gain**.
+
+### How do I update without losing my settings?
+
+See [Updating to a new version](../../README.md#updating-to-a-new-version-without-losing-your-settings) in the README: copy the **settings-v2** folder next to the new FFBHUB.exe, or extract the new version over the old one.
+
+### How do I record a log to report a problem?
+
+Bind a wheel button to **Start / Stop Logging** (Button Bindings tab), press it when the problem happens and again soon after. Logs are in the `logs` folder next to FFBHUB.exe. [Open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), describe what you felt, the car, track, wheel and profile, and attach the log (or a link to it if it is over 25 MB). The [README](../../README.md#recording-a-log-to-report-a-problem) has the details.
 
 ## RaceRoom
 
-RaceRoom works differently, so some advice changes:
+### Which in-game settings should I use in RaceRoom?
 
-- **In-game setting:** keep FFB Strength at 0% in RaceRoom's controls.
-- **Strength:** use **Master Gain** and the steering gains. Steering Scale, Strength Margin and Car Strength don't apply there, and are hidden.
-- **Values don't carry over:** the same slider can need a very different value. Default RaceRoom uses Cornering Feel 4% and Brake Feel 100%, so start from that profile.
-- **Same ideas:** the same effects cause the same kinds of feel, such as Brake Feel and Cornering Feel adding up on turn-in. So use the tables above to decide which control to try.
-- **Differs by car:** with the same settings, turn-in weight was fine in the Tatuus F4, a bit heavy in a BMW GT3 and very heavy in an Audi. A profile per class helps.
+Turn off RaceRoom's force feedback (or set its FFB Strength to 0 %), and set the app's **Steer Torque Source** (Front Axle tab) to **Steering Rack** (recommended). RaceRoom's FFB settings then do not change what you feel; use **Steering Rack Gain** and **Master Gain** instead. **Game FFB** follows RaceRoom's own FFB settings.
+
+### What is different from LMU?
+
+- **Profiles:** RaceRoom has its own built-ins; new installs start on **Pure Steering (DD Default)**. Values do not carry over from LMU, so start from a RaceRoom built-in. We are still improving them.
+- **Strength:** use **Master Gain** and the steering gains. Steering Scale, Strength Margin and Car Strength are LMU-only and hidden.
+- **The Easy view** shows RaceRoom's own sliders once its profile is loaded: **Steering Smoothing**, **Cornering Cues**, **Rear Step-out Cue**, **Kick Strength**, Brake Feel, lock-up, ABS and TC pulses, road and engine feel.
+- **Cars differ:** RaceRoom has no per-car strength yet. With the same settings, turn-in weight was fine in the Tatuus F4, a bit heavy in a BMW GT3 and very heavy in an Audi GT3. A profile per class helps.
+- **The same ideas apply:** Brake Feel and cornering weight add up at turn-in, the kicks warn of the rear stepping out, and so on. The LMU answers above tell you which kind of control to try.
 
 ## If nothing here helps
 
-1. Go back to your saved copy, or to the default profile.
-2. If the problem remains on the default profile, turn off effects until it stops. The `Test: ...` profiles can help.
-3. Report it with what you felt, the car, track and wheel, your profile and a log (START LOGGING, then reproduce the problem).
+1. Go back to your saved copy, or to **e-Sports (smooth)**.
+2. If the problem remains on a built-in profile, record a log and [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), or post in the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/).

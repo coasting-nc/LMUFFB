@@ -1,5 +1,7 @@
 # Step-by-Step Interactive FFB Tuning Guide
 
+> **Read this first (December 2026):** this guide builds a profile from zero, one effect at a time. That takes many hours and is **not needed for a good feel**. Most drivers should start from a built-in profile (e-Sports (smooth) is the default), adjust a few sliders in the Easy view, and fix what remains with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). See the [tuning recommendations](FFB%20Tuning%20Recommendations.md). Use this guide only if you enjoy tuning and want to learn each effect on its own. It was written for LMU before RaceRoom support was added, and some values are from older versions.
+
 This guide is designed to help you set up and tune the lmuFFB application from scratch. Because the app offers a highly sophisticated, physics-driven force feedback (FFB) engine, tuning too many sliders at once can quickly lead to a muddy, clipped, or confusing wheel feel. 
 
 By adjusting **one setting at a time** while on track, you can isolate exactly what each slider does, understand how interdependent settings interact, and dial in a premium, communicative force feedback signature tailored to your specific wheelbase.
@@ -10,7 +12,7 @@ By adjusting **one setting at a time** while on track, you can isolate exactly w
 
 Before adjusting any sliders, you must clear out all pre-configured effects so you can feel each component in isolation.
 
-1. **Open the lmuFFB GUI** and navigate to the **Presets & General** tab.
+1. **Open the lmuFFB GUI** and navigate to the **General** tab.
 2. We recommend creating a temporary preset named **`Tuning_Baseline`**. 
 3. Set all settings to their baseline "Flat Slate" values:
    * **All Vibrations & Textures** (Road, Slide, Spin, Scrub, Bottoming, ABS, Lockups): `0%` or `Disabled`.
@@ -19,7 +21,7 @@ Before adjusting any sliders, you must clear out all pre-configured effects so y
    * **Smart Hands-off Protection**: `0%` or `0.00`.
    * **Stationary Damping**: `0%` or `0.00`.
 4. In **Le Mans Ultimate (Game Settings)**:
-   * Ensure game FFB strength is set to **`100%`** (1.0). This ensures the game output is not pre-attenuated before reaching lmuFFB.
+   * With the default Shaft Torque source, LMU's own FFB settings do not change what you feel; leave them as you like. See [what each LMU setting changes](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu).
    * Verify your wheel driver (e.g., Simucube, Fanatec, Moza) is set to **`100%`** force and has its own smoothing and damping at a minimum.
 
 ---
@@ -29,14 +31,14 @@ Before adjusting any sliders, you must clear out all pre-configured effects so y
 Before doing any physics tuning, you must tell lmuFFB the exact limits of your physical hardware. 
 
 ### Wheelbase Max Torque
-* **Where to find it:** `Presets & General` -> `Wheelbase Configuration`
+* **Where to find it:** `General` -> `Wheelbase Configuration`
 * **What it does:** Represents the absolute peak physical torque your motor can produce in Newton-meters (Nm).
 * **Tuning action:** 
   * Set this slider to match your wheelbase's manufacturer specifications (e.g., `4.3` for a Thrustmaster T300, `8.0` for a Fanatec CSL DD, `15.0` for a Simagic Alpha, `25.0` for a Simucube 2 Pro).
   * **CRITICAL:** Do **not** inflate or deflate this value to adjust overall steering weight. Keep it physically accurate. 
 
 ### Invert FFB Signal
-* **Where to find it:** `Presets & General` -> `Wheelbase Configuration`
+* **Where to find it:** `General` -> `Wheelbase Configuration`
 * **What it does:** Inverts the direction of the force feedback signal.
 * **Tuning action:** Start driving slowly. If the steering wheel pulls aggressively *away* from center when you turn slightly, check this box. If it naturally resists steering inputs and returns to center, leave it unchecked.
 
@@ -52,29 +54,31 @@ Before doing any physics tuning, you must tell lmuFFB the exact limits of your p
 
 With the **In-Game** source, the game's steering force is capped before Master Gain. Strength Margin and In-Game Gain decide where that cap is reached. Beyond it, more Steering Scale only raises the car-motion cues, so do not keep raising it to seek heavier base steering. With **Shaft Torque**, Scale still directly sets the steering level. The final combined force can clip with either source.
 
-Use the correct Wheelbase Max Torque and LMU's FFB Strength at 100%, and turn off the game's own wheel output separately. Set a comfortable Master Gain first. Change one calibration setting at a time on the same car and corners, watching clipping and the balance of cues. Added effects may need reducing on small wheels even when base steering is well calibrated.
+Use the correct Wheelbase Max Torque. With the In-Game source, LMU's own settings shape the force: use LMU's Strength 100% for its plain force. Set a comfortable Master Gain first. Change one calibration setting at a time on the same car and corners, watching clipping and the balance of cues. Added effects may need reducing on small wheels even when base steering is well calibrated.
 
 For examples and the source-dependent ceiling, see the [Steering Scale guide](Cornering_Steering_Weight_Guide.md).
 
 ---
 
-## Step 3: Center Feel
+## Step 3: Feel around the centre
 
 If you are using a belt-driven or gear-driven wheel, or an older direct-drive unit, you may experience a "dead zone" or a loose, floating feeling when the steering wheel is near 0 degrees (dead center).
 
+**First, set LMU to 400 Hz.** It brings back most of the feel around the centre. The app shows LMU's rate next to "Connected to LMU" and can switch it for you. **Center Feel** is off in every built-in profile. If the centre still feels too light at 400 Hz, add a little of it.
+
 ### Center Feel
-* **Where to find it:** `Presets & General` -> `Center Feel`
+* **Where to find it:** `General` -> `Center Feel`
 * **What it does:** Adds a little weight when the wheel is near center.
 * **Tuning action:** 
   * Drive down a long straight. If the wheel feels disconnected or loose around center (a dead zone of 1-3 degrees), increase **Center Feel** in increments of `0.2` (up to a maximum of `2.0`).
   * **Too High:** You will feel a distinct, artificial "notch" or "spring" at the center point. The wheel may start to oscillate (wagging left and right) rapidly on straights when you let go.
   * **Too Low:** The wheel feels loose, and you cannot sense small tracking adjustments on straightaways.
 
-### Fade Start, Fade End and Range %
+### Fade (start - end) and Range %
 * **What they do:** Control how quickly the Center Feel effect fades out as steering angle and cornering forces build.
 * **Tuning action:** 
   * Set **Range %** to `2.5%` (it follows your car's steering lock).
-  * Set **Fade Start** to `0.5 Nm` and **Fade End** to `2.0 Nm`.
+  * On the **Fade (start - end)** slider, put the left marker at `0.5 Nm` and the right marker at `2.0 Nm`.
   * Make sure that, a few degrees into a corner, Center Feel has faded out completely and you feel only the game's steering.
 
 ---
@@ -87,7 +91,7 @@ This step calibrates how you feel the front tires losing grip when you enter a c
 * **Where to find it:** `Front Axle` -> `Steer Torque Source`
 * **What it does:** Chooses which of the game's steering forces you feel.
 * **Tuning action:** 
-  * Set this to **`In-Game FFB (LMU 1.2+)`**, the game's own force feedback and the most detailed choice.
+  * Keep the default **`Shaft Torque`**: the car's own steering force, which LMU's FFB settings do not change. **`In-Game FFB`** is LMU's own force feedback, after LMU's Strength, Sensitivity, Minimum Steering Torque and Smoothing. Both are equally detailed and quick, apart from LMU's Smoothing.
 
 ### 2. Understeer Effect & Understeer Curve
 * **Where to find it:** `Front Axle` -> `Understeer Feeling`
@@ -144,7 +148,7 @@ Rear Axle Slide
   * **Too Low:** The wheel feels light and limp once the slide has started, making it hard to judge how much steering angle is needed to recover.
 
 ### 4. Rotation Kick
-* **Where to find it:** `Rear Axle` -> `Oversteer Response`
+* **Where to find it:** `Cornering and Rear Axle` -> `Oversteer Response`
 * **What it does:** A sharp, short kick the moment the rear steps out. This is your earliest warning.
 * **Tuning action:**
   * Adjust the **Rotation Kick** strength until you feel a clear, sharp "thump" or "snap" through the wheel the moment the car starts to rotate.
@@ -184,7 +188,7 @@ This step ensures you can feel the deceleration forces and tire status under hea
 * **What it does:** Makes the steering wheel physically heavier under braking. This simulates weight transferring onto the front tires without being affected by aerodynamics.
 * **Tuning action:**
   * Brake in a straight line from high speed. Increase **Brake Feel** until the steering wheel feels significantly heavier during maximum braking deceleration.
-  * Adjust **Brake Feel Smoothing** (recommended: `0.100 s` to `0.200 s`) to simulate the suspension settling under weight transfer.
+  * Keep **Brake Feel Smoothing** at `0` for the earliest cue; raise it only if the braking weight feels notchy (it adds delay).
   * **Too High:** Turning the wheel under braking becomes exhausting and masks all road details.
   * **Too Low:** The steering weight feels identical whether you are cruising or threshold braking.
 
@@ -241,7 +245,7 @@ Now that the core physics, weight, and rotation cues are set up, you can overlay
 The final step is to apply safety damping so the wheel is comfortable to use and does not shake violently when you let go.
 
 ### 1. Smart Hands-off Protection (Gyro Damping)
-* **Where to find it:** `Presets & General` -> `Oscillation Prevention & Safety`
+* **Where to find it:** `General` -> `Oscillation Prevention & Safety`
 * **What it does:** Smartly dampens the wheel when you let go on a straightaway, preventing violent tank-slappers. It automatically fades out during active cornering.
 * **Tuning action:**
   * Drive down a long straight at high speed, then momentarily let go of the wheel.

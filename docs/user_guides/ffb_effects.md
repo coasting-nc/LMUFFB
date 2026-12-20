@@ -1,58 +1,223 @@
-# Force Feedback Effects Guide
+# Guide to every FFB-HUB effect and how to tune it
 
-> Updated November 2026 (app 0.8.007).
+> Updated December 2026 (FFB-HUB 0.8.302). Written for Le Mans Ultimate (LMU); [RaceRoom](#raceroom-only-controls) has its own section. Every control in the app also has a tooltip: hover over it.
 
-This guide describes what each LMUFFB effect makes you feel and which control adjusts it.
+This guide lists the controls in the order of the app's tabs. For each one it says what you feel, which way to move it, and what to watch out for. If you know what you want to fix but not which control to use, start with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
 
-## 1. Understeer (front grip loss)
-* **Goal:** tell you when the front tyres are sliding and the car is pushing wide.
-* **What you feel:** the steering goes light ("hollow") as front grip runs out. Unwind the wheel and the weight returns.
-* **Controls:** **Understeer Effect** (how much lighter) and **Understeer Curve** (how early and how sharply).
+**Tip:** you can paste the link to this page and the link to the [troubleshooting guide](ffb_troubleshooting_guide.md) into an AI chat assistant. Describe what you feel and ask it which controls to change; ask it to answer from these two pages only.
 
-## 2. Oversteer (rear grip loss)
-* **Goal:** tell you when the rear is stepping out, early enough to catch it.
-* **Effects that work together:**
-    1. **Cornering Feel:** the car's weight in your hands through the corner.
-    2. **Cornering Feel Boost (Slide):** extra weight while the car slides.
-    3. **SoP Self-Aligning Torque:** a pull in the counter-steer direction during the slide.
-    4. **Rotation Kick:** a short kick at the moment the rear starts to rotate. Raise its **Activation Threshold** if kerbs trigger it.
+## Contents
 
-## 3. Braking lock-up
-* **Goal:** warn you when the wheels stop turning under braking, so you can find the limit and avoid flat spots.
-* **What you feel:** a vibration that grows as the lock-up gets worse. Its pitch changes with speed: higher at high speed, lower and heavier as the car slows.
-* **Controls:** **Lockup Vibration** on or off, **Lockup Strength**, and the lock-up pitch.
+- [How the effects fit together](#how-the-effects-fit-together)
+- [The Easy view](#the-easy-view)
+- [General tab](#general-tab): strength, wheel, damping, centre
+- [Quick Access tab](#quick-access-tab)
+- [Front Axle tab](#front-axle-tab): steering source, smoothing, kerbs, understeer
+- [Cornering and Rear Axle tab](#cornering-and-rear-axle-tab): corner weight, slide cues, kicks
+- [Power Oversteer tab](#power-oversteer-tab)
+- [Grip tab](#grip-tab)
+- [Braking tab](#braking-tab): Brake Feel, lock-up, Braking Kick, ABS
+- [Vibrations tab](#vibrations-tab): road, slide, wheelspin, engine, gear shift
+- [Advanced tab](#advanced-tab)
+- [Safety tab](#safety-tab)
+- [RaceRoom-only controls](#raceroom-only-controls)
 
-## 4. Wheelspin (traction loss)
-* **Goal:** tell you when the driven wheels spin under power.
-* **What you feel:** **Spin Vibration** adds a hum that rises in pitch as the wheels spin up. It adds rumble only; it does not lighten the steering.
-* **Wheelspin Force Reduction** (optional, off by default) also lightens the steering during wheelspin. It can hide useful information while you catch a slide, so leave it at 0% unless you prefer that feel. Older personal profiles keep the amount they had; reapplying an updated built-in profile sets it back to 0%.
+## How the effects fit together
 
-## 5. Road and slide textures
-* **Slide Texture:** a scrubbing vibration when the tyres slide sideways.
-* **Road Texture:** kerbs, bumps and the road surface.
+What you feel is made of four layers:
 
----
+1. **The car's steering force**, from the game. This is the base of every profile: weight, self-centring, the road.
+2. **Weight cues** added on top: weight that builds in corners (Cornering Feel, Cornering Weight, Direction Change Weight), under braking (Brake Feel), and lightening when the front runs out of grip (Understeer Effect).
+3. **Slide cues and kicks**: short pushes and pulls toward counter-steer when the rear starts to step out (Rotation Kick, Braking Kick, Power Kick, SoP Self-Aligning Torque).
+4. **Vibrations**: lock-up, ABS, wheelspin, road and slide textures, engine and gear shifts.
 
-## Keeping the signals clear
+Three rules of thumb:
+- **One very strong effect hides the others.** Several small changes usually beat one big one.
+- **Everything adds up.** If the strongest corners hit your wheel's limit, detail disappears. Lower **Master Gain** so every cue keeps room.
+- **Smoothing costs time.** Every smoothing control shows the delay it adds. Keep smoothing as low as you can enjoy.
 
-### 1. One effect hiding another
-Strong vibrations (lock-up, road texture) can drown out subtle weight changes (understeer, cornering weight). If you miss the rear stepping out during a heavy lock-up or over kerbs, lower the vibration strengths before raising the forces.
+## The Easy view
 
-### 2. Running out of force
-When everything adds up to more than your wheel can deliver, the force flattens at its maximum and you lose detail. Lower **Master Gain** until the strongest corners no longer hit that ceiling, so the effects still have room.
+The **Easy** view (switch at the top of the window) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.
 
-### 3. Telling lock-up from wheelspin
-Lock-up and wheelspin both vibrate. Context usually tells you which is which (braking or accelerating), and their different pitch helps you react without thinking.
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Invert FFB Signal** | Fixes a wheel that pushes away from centre | Tick only if the force goes the wrong way. Invert in the app or in the game, never both |
+| **Wheelbase Max Torque** | Nothing directly: tells the app your wheel's strength | Set it to your wheel's real rating, once |
+| **Master Gain** | Everything stronger or weaker | Your main strength control. See [strong and weak wheels](ffb_troubleshooting_guide.md#strength) |
+| **Steering Shaft Gain** (or **In-Game FFB Gain**) | The game's steering force compared with the added effects | Raise for more of the car's own feel, lower to let the effects stand out |
+| **Car Steering Strength** | This car only, lighter or heavier | Higher makes this car lighter. Remembered per car |
+| **Steering Smoothness** | Left: every road detail, quickest. Right: calmer road grain, then softer kerbs and a softer ABS shake, a little later | Move right if the road feels grainy or kerbs harsh |
+| **Understeer Effect** | The steering goes light as the front tyres run out of grip | Raise for a clearer warning; lower if it feels like understeer that is not there |
+| **Game Force Only** | Only the game's own force, every effect off | For comparing. Leave it off to use the profile |
+| **Cornering Cues** | Weight at turn-in first, then weight that grows with cornering load | Raise for a heavier, more informative corner; lower if it feels heavy or shakes on fast straights. The "Total cue strength" bar shows the sum |
+| **Rear Step-out Cue** | How strongly the wheel tells you the rear is stepping out | Raise to feel slides earlier; lower if the wheel starts to shake |
+| **Kerb Calming** | Mutes the rear counter-steering cue on kerbs | Raise if kerbs pull the wheel sideways |
+| **Brake Feel** | Heavier steering under braking, lighter under power | Raise for more braking weight; lower if turn-in feels heavy |
+| **Lockup Vibration**, **Lockup Strength** | A vibration as the tyres reach and pass the braking limit | Lower if braking feels too busy |
+| **ABS Pulse** | The app's own ABS pulse | Off in most built-ins. To soften the game's own ABS shake, raise Steering Smoothness instead |
+| **Kick Strength** | The short kicks when the car starts to rotate: under braking, while turning and under power | 100 % is the built-ins' strength for direct-drive wheels. Lower on weak wheels if kicks feel harsh, or if the wheel shakes |
+| **Global Vibrations Strength** | Road, slide, wheelspin and bottoming vibrations together | Lower if vibrations cover the steering |
+| **Engine Vibration**, **Gear Shift** | Engine hum and gear-shift knocks, for immersion | Off by default; turn on and set their strength to taste |
 
-### 4. When the game data drops out
-If the game briefly stops sending usable data, the app keeps the effects sensible instead of letting them go silent or spike, and shows a warning in the troubleshooting window.
+## General tab
 
----
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **FFB Device** | — | Your wheel. Not a pedal set or button box |
+| **Invert FFB Signal** | Force direction | See the Easy view |
+| **Wheelbase Max Torque** | — | Your wheel's real rating. Do not raise it for headroom: use **Strength Margin**. A wrong value makes many effects much weaker or stronger |
+| **Minimum Vibration Strength** | Keeps vibrations noticeable on weak wheels or low strength | Start at 0; raise if vibrations feel too faint. Belongs to your wheel, not the profile |
+| **Master Gain** | Everything | Main strength control |
+| **Steering Scale** | Steering and car-motion cues compared with vibrations and damping | 100 % matches your wheel's torque. Lower for more vibration relative to steering |
+| **Strength Margin** | Steering, cues and vibrations lower, damping unchanged | Use it to make damping relatively stronger, or for headroom. Default 100 % |
+| **Min Force** | Very small forces near centre made stronger | Only for wheels with a real dead zone (some belt and gear wheels). 0 on direct-drive wheels |
+| **Stationary Damping** | Resistance when stopped or slow; fades with speed | Raise if the wheel shakes or flops in the pits |
+| **Smart Hands-off Protection** | Steadies the wheel when it swings back and forth by itself at speed | Start low. It can resist quick corrections a little |
+| **Hands-off Smoothing** | How calmly hands-off protection reacts | Leave at the recommended 15 ms |
+| **Shake Guard**, **Guard Strength** | Calms Cornering Feel and the rear cues only while the wheel shakes by itself | Turn on if the wheel oscillates on fast straights or corner exits. Off by default |
+| **Center Feel**, **Fade**, **Center Feel Smoothing** | A little weight around centre, fading after a few degrees | Off in every built-in. Try LMU's 400 Hz first, then add a little if the centre still feels vague |
+| **Steering lock from the game** | Correct steering lock | Leave on |
+| **Force Meter** | Shows how often the force reaches your wheel's limit | View > Force Meter keeps it on screen. Many hits mean lower Master Gain |
 
-## Comparison with iRFFB and Marvin's AIRA
+## Quick Access tab
 
-| Effect | iRFFB (iRacing) | Marvin's AIRA (iRacing) | LMUFFB (LMU) |
-| :--- | :--- | :--- | :--- |
-| **Oversteer** | Lateral weight plus rotation cues | A separate slip layer | A counter-steer pull plus cornering weight and a rotation kick |
-| **Lock-up** | Not a separate effect | Often sent to pedal haptics | A vibration on the wheel that grows with the lock-up and follows speed |
-| **Wheelspin** | Not a separate effect | Pedal haptics or wheel rumble | A vibration, plus an optional steering lightening (off by default) |
+Shortcuts to the settings people change most (Brake Feel, Understeer Effect, SoP Self-Aligning Torque, Rotation Kick, Braking Kick, Car Steering Strength), plus **Recently Introduced Settings**: new controls from recent versions, so you can find and try them quickly. Every slider here is the same setting as on its own tab.
+
+**Detail Boost** (Cornering Weight, Cornering Feel, Rear Align) makes light and medium corners feel stronger while the hardest corners stay close to their usual force. 1.00× is off. High values also make quick direction changes and kerbs stronger.
+
+## Front Axle tab
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Steer Torque Source** | Where the steering force comes from | **Shaft Torque** (default): the car's own steering force; LMU's FFB settings do not change it. **In-Game FFB**: LMU's own force feedback, after LMU's Strength, Sensitivity, Minimum Steering Torque and Smoothing. Both are equally detailed and quick, apart from LMU's Smoothing |
+| **Steering Shaft Gain** / **In-Game FFB Gain** | The game's steering force | Raise for more of the car's own feel |
+| **Car Strength** | The steering strength for the car | Only with Shaft Torque and Self-adjusting Strength off. Usually leave the built-in value |
+| **Car Steering Strength** | This car only | Higher is lighter. Remembered per car, for every profile |
+| **Keep Game Steering Weight** | The game's steering weight stays as it is | Ticked, Understeer Effect, Brake Feel and Dip Compression Feel no longer change it |
+| **Game Force Only** | Only the game's force | For comparing |
+| **Steering Smoothing** | Smoother steering force, a little later | Keep low. A few ms softens a grainy feel or the game's ABS shake |
+| **Steering Force Response** | How quickly the steering force reaches the wheel | **Direct**: quickest and grainiest. **Responsive**: softer road and kerbs with almost no delay. **Smooth**: softest, about 5 ms later at LMU 400 Hz (7.5 ms at 100 Hz) |
+| **Kerb Softening (Preview)** | Softens sharp jolts on kerbs, verges and grass; the road is unchanged | Start at 100 % if kerbs feel harsh; lower if they feel too muted |
+| **Grain Smoothing (Preview)** | Calms the fine grain on normal road; kerbs, grass and gravel keep full strength | Raise if the road feels grainy, mostly at 400 Hz. The delay is shown |
+| **Understeer Effect** | Steering lightens as the front runs out of grip | Raise for a clearer warning; lower if it lightens when there is no understeer |
+| **Understeer Mode** | Legacy, or **Progressive Understeer (Preview)**: lightening that builds as you approach the limit | Try both |
+| **Understeer Curve** | When the lightening comes | Below 1.0 lightens early and gently; above 1.0 later, with more margin |
+| **Onset Timing**, **Response Delay** | Earlier or later start, quicker or smoother build | Small steps. Lower Response Delay feels crisper |
+| **Adapt to Each Car (Preview)** | Fine-tunes the lightening point for each car after a few corners at the limit | Optional |
+| **Understeer Scrub (Preview)** | A scrubbing texture when the front slides well past its limit | 0 = off |
+| **Dip Compression Feel** | Extra weight and a low thud in dips and compressions | Off by default; immersion |
+
+## Cornering and Rear Axle tab
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Cornering Weight**, **Cornering Weight Curve** | Weight as the car leans into a corner, consistent across car classes | Raise for a steadier sense of how hard you push. High values can reach the wheel's limit on downforce cars |
+| **Cornering Feel** | The car's sideways load in the steering | Small amounts are usually enough. Too much can make the wheel oscillate on fast straights and corner exits, or feel muddy |
+| **Cornering Feel Smoothing**, **Cornering Feel Range** | Calmer Cornering Feel; how far it keeps building in hard corners | Smoothing adds delay |
+| **Direction Change Weight**, **Full Weight Angle** | Weight through quick left-right changes, building gradually off centre | Raise if quick corrections feel empty; raise the angle for a lighter first turn of the wheel |
+| **SoP Self-Aligning Torque** (Rear Align) | A pull toward counter-steer as the rear tyres start to slide | Raise to be guided into the catch. Too much can make the wheel swing on fast corner exits |
+| **Rear Align Version** | **Legacy** (default): warns a little earlier. **New (Preview)**: pulls as soon as the rear steps out and grows with the slide; steady corners feel lighter | Try both |
+| **Slide Pull** | New (Preview) only: how strongly a slide pulls | 1.00× as designed |
+| **Kerb Calming** | Mutes the rear cue on kerbs | Raise if kerbs pull the wheel left and right |
+| **Cornering Feel Boost (Slide)** | Extra weight during a slide, a sense of its size | Very high values feel unnatural |
+| **Rotation Kick** | A short push as the rear starts to rotate: the earliest slide cue. Also steadies the wheel on corner exits | Lower if kerbs, bumps or fast straights feel harsh or shaky |
+| **Activation Threshold**, **Kick Response** | How sharply the car must rotate to trigger it; how sharp the kick is | Raise the threshold if bumps or high speed set it off |
+| **Grip Smoothing** | Calmer grip feel, without delaying a sudden loss | Recommended 30–60 ms |
+
+## Power Oversteer tab
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Power Kick: Gain** | A kick toward counter-steer when the rear snaps under throttle | Raise to catch power slides earlier. Lower on cars you drive sideways on purpose |
+| **Threshold**, **TC Slip Target** | How early it reacts | Lower values react earlier |
+| **Curve**, **Snap** | How it builds; an extra push at the start | Snap 0 for a softer kick |
+
+## Grip tab
+
+These settings change how several effects judge grip at once. **Leave them at the built-in values unless you know why you are changing them.**
+
+| Control | What you feel |
+| --- | --- |
+| **Enable Load-aware Grip** | Grip that depends on each tyre's load. More realistic, can feel grainy on some direct-drive wheels |
+| **Grip Signal Smoothing** | Calmer grip feel over bumps and kerbs, for Understeer Effect and the rear cue |
+| **Cornering Grip Peak** | How far the car corners before the steering lightens. Raise it if the wheel feels too light at the limit |
+| **Braking Grip Peak** | The braking or power slip with the most grip |
+| **Enable Grip Limit Detection** and its sliders | Lets the app find the grip limit by itself as tyres and track change. While on, the two Grip Peak settings are not used |
+
+## Braking tab
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Brake Feel** | Heavier steering under braking, lighter under power | Raise for a clearer sense of braking load. Lower if turn-in feels heavy: it adds up with Cornering Feel as you release the brake |
+| **Do not lighten FFB under power** | Brake Feel only adds weight | Tick if the wheel feels light when accelerating out |
+| **Even Brake Feel across car classes** | Braking weight about equally strong in every class | On in the built-ins that use Brake Feel |
+| **Brake Feel Smoothing**, **Onset**, **Curve** | Smoother, later or differently shaped braking weight | 0 for the earliest cue |
+| **Lockup Vibration**, **Lockup Strength** | A vibration as the tyres reach and pass the braking limit | Lower if braking feels busy. Global Vibrations Strength does not change it |
+| **Lock-up Mode** | Legacy, or **Progressive Lock-up Cues (Preview)** | Try both |
+| **Feedback Style** | **Warning Only**: quiet until you over-brake. **Threshold + Warning**: calm at peak braking, stronger past it. **Full Progressive**: also a subtle build-up before the limit | Pick the one that helps you brake at the limit |
+| **Approach**, **At-the-Limit**, **Over-Braking**, **Lock-Up Alarm Balance** | The strength of each stage | Lower a stage you find too busy |
+| **Lock-up Slip (start – full)** | When the warning starts and when it is at full strength | Move the markers right for later warnings |
+| **Warning Timing** | Earlier or later warnings | Small steps |
+| **Texture Feel / Tone**, **Vibration Pitch** | Deeper thud or finer buzz | Match your wheel |
+| **Rear Lock-up Emphasis** / **Rear Boost** | Rear lock-ups stronger than front | Lower if rear locks feel too strong |
+| **Front Wheel Lightening** | Lighter steering when the fronts lock while turning | Optional |
+| **Lock-Onset Kick** | A crisp pulse as a wheel starts to lock | Optional |
+| **Kerb Calming** (lock-up) | Bumps and kerbs do not set off the light warning | Raise if kerbs trigger it |
+| **Brake Load Cap** | Lets the lock-up vibration grow under heavy braking load | 1.0 = the same at any load |
+| **Braking Kick: Gain** | A kick toward counter-steer when the rear goes light under braking or lift-off | Raise to catch entry slides. Keep **Threshold** and **Unload Sens.** at 1.0: a low threshold with a high sensitivity can make the wheel wobble |
+| **ABS Pulse**, **Pulse Gain**, **Pulse Frequency** | The app's own ABS vibration | Off by default |
+
+## Vibrations tab
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Global Vibrations Strength** | Road, slide, wheelspin and bottoming together | Lower if vibrations cover the steering |
+| **Vibration Load Limit** | Stops Road Details and Slide Rumble getting violent under downforce | Lower if they shake hard at high speed |
+| **Enable Self-adjusting Tyre Feel** | Road, slide and lock-up vibrations equally strong on every car | Leave on |
+| **Slide Rumble**, **Gain**, **Damping**, **Pitch** | A rumble as the tyres slide or scrub | Raise to feel slides as texture |
+| **Road Details**, **Road Gain**, **Road Smoothing** | Road cracks and bumps | About half strength gives a sense of the road; full can feel grainy |
+| **Spin Vibration**, **Spin Strength**, **Spin Pitch** | A hum as the driven wheels spin | Turn off if it annoys you |
+| **Wheelspin Force Reduction** | Lighter steering during wheelspin | 0 % (off) recommended: it can hide information while you catch a slide |
+| **Engine Vibration**, **Strength**, **Pitch**, **Rev Limiter Kick**, **Load Feel**, **Style**, **Hum When Standing Still** | The engine through the wheel | Immersion only; off by default |
+| **Gear Shift**, **Strength**, **Style**, **Downshift Feel**, **Click When Standing Still** | A knock when shifting | Immersion only; off by default |
+| **Bottoming Effect**, **Strength**, **Style** | Scrapes or hits when the car bottoms out | Turn off if the hits are too strong |
+
+## Advanced tab
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Force Response** | How quickly every force reaches the wheel | **Direct**: no delay, a little grainier. **Responsive**: about 2.5 ms later, smoother. **Smooth**: about 6 ms later, softest |
+| **Texture Response** | How quickly the vibrations follow the car | Responsive recommended |
+| **Car Motion Response** | How quickly Cornering Feel, Cornering Weight and Brake Feel follow the car | **Direct** (default) is quickest; the smoother choices are calmer and later |
+| **Speed (mute – full)** | Vibrations muted at very low speed | Leave as is |
+| **Window Troubleshooting** | How the window redraws | Only if other programs' overlays flicker. Your forces are not affected |
+
+## Safety tab
+
+These protect you and your wheel from jolts, for example when the game stutters. **Leave them at the recommended values** unless you are asked to change them in a report.
+
+| Control | What it does |
+| --- | --- |
+| **Safety Duration**, **Gain Reduction**, **Safety Smoothing**, **Recovery Ramp Time** | How long and how strongly the force is softened after a jolt, and how gently it comes back |
+| **Safety on Stuttering**, **Stutter Threshold** | Softens the force when the game stutters |
+| **Jolt Guard**, **Instant Jolt Guard** | How abrupt a jolt must be before the force is softened |
+
+## RaceRoom-only controls
+
+RaceRoom has its own built-in profiles (new installs start on **Pure Steering (DD Default)**); we are still improving them. Values do not carry over from LMU. Most effects have the same names and feel the same way; these differ:
+
+| Control | What you feel | How to tune |
+| --- | --- | --- |
+| **Steer Torque Source** | **Steering Rack** (recommended): the car's own steering force; RaceRoom's FFB settings do not change it. **Game FFB**: RaceRoom's own force feedback | Turn RaceRoom's own force feedback off |
+| **Master Gain**, **Steering Rack Gain**, **Game FFB Gain** | Strength | Steering Scale, Strength Margin and Car Strength are LMU-only |
+| **Steering Smoothing** | Smooths a grainy feel in RaceRoom's force | Off keeps it raw; the delay is shown |
+| **Understeer Smoothing**, **Understeer Release** | Smoother lightening as grip goes and as it returns | Lower is quicker |
+| **Cornering Cues** (Easy) | Weight that follows cornering and tyre load | 100 % is the strongest built-in for direct-drive wheels |
+| **Rear Step-out Cue** (Easy) | The rear starting to slide, also early under power | As above |
+| **Kick Strength** (Easy) | The kicks while turning, under braking and under power | As above |
+| **Slide Onset Kick** | A kick toward counter-steer as the car starts to slide while coasting | |
+| **Power Slide Early Cue** | An early push when power breaks the rear loose in a corner | |
+| **Power Kick**, **Braking Kick** | Kicks under power and under braking | |
+| **TC Pulse** | A vibration while traction control cuts power | A low setting is enough |
+| **Stationary Damping** | Resistance when stopped | |

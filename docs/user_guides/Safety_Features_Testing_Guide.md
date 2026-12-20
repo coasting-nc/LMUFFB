@@ -3,7 +3,7 @@
 This guide explains how to use the debug log to verify the new safety features implemented in version 0.7.157. These features are designed to detect and mitigate FFB spikes, jolts, and unexpected behaviors caused by game stutters or state transitions.
 
 ## 1. Monitoring the Debug Log
-All safety events are recorded in `lmuffb_debug.log`. You can find this file in the same directory as the LMUFFB executable.
+All safety events are recorded in the debug log (`lmuffb_debug_<date>_<time>.log`) in the `logs` folder next to FFBHUB.exe.
 
 ## 2. Expected Log Entries for Safety Scenarios
 

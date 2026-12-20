@@ -1,54 +1,21 @@
-# 📢 lmuFFB Update: The New Preset System Explained
+# Profiles: where they live, built-ins and sharing
 
-Welcome to the new and improved preset system! We’ve completely overhauled how lmuFFB saves your settings to make it safer, cleaner, and much easier to share your favorite force feedback profiles with the community.
+> Updated December 2026 (FFB-HUB 0.8.302). This page replaces the earlier "New Preset System" announcement, whose folder layout and preset names applied to older versions.
 
-Here is everything you need to know about the changes.
+## Where your profiles are
 
-### 1. Automatic Migration (Do I need to do anything?)
-**No! The transition is 100% automatic.** 
-The first time you run the new version of lmuFFB, it will automatically detect your old `config.ini` file, safely upgrade all your settings and custom presets to the new format, and create a backup of your old file named `config.ini.bak`. You won't lose a single setting.
+- FFB-HUB keeps your settings and profiles in the **settings-v2** folder next to FFBHUB.exe; your own profiles are in `settings-v2/user_presets`. The folder button next to the profile list opens it.
+- When you update from an older version, your settings and profiles are converted once, and the originals are kept in `settings-v2/legacy-backup`.
+- To update without losing anything, see [Updating to a new version](../../README.md#updating-to-a-new-version-without-losing-your-settings) in the README.
 
-### 2. What Changed? (INI is now TOML)
-We have moved from `.ini` files to `.toml` files. TOML is just a standard text file (you can still open it in Notepad!), but it is much stricter and safer. It prevents bugs where a typo in your config file could crash the app or reset your settings.
-* Your main settings file is now called **`config.toml`**.
+## Built-in profiles and your own
 
-### 3. Your Presets Now Have Their Own Folder!
-In the past, all of your custom presets were stuffed at the very bottom of your main config file. This made them hard to find and hard to share. 
+- **Built-in profiles** ship with the app and cannot be overwritten or deleted. New LMU installs start on **e-Sports (smooth)**; RaceRoom installs start on **Pure Steering (DD Default)**. The [README](../../README.md#choosing-a-profile-for-lmu-ffb-hub-0840-and-later) compares the LMU built-ins.
+- To change a built-in, make your changes and save them as a new profile. Selecting the built-in again brings back its original values.
+- Updates can improve the built-ins; your own profiles stay as you saved them.
 
-Now, every custom preset you create gets its own dedicated file inside a new **`user_presets`** folder located right next to the app.
+## Sharing and importing
 
-**Your lmuFFB folder will now look like this:**
-```text
-lmuFFB/
- ├── lmuFFB.exe
- ├── config.toml             <-- Your main app settings
- └── user_presets/           <-- Your custom profiles live here!
-      ├── My_Custom_Wheel.toml
-      └── Drift_Setup.toml
-```
-
-### 4. Built-in vs. Custom Presets
-To prevent accidental overwrites of the factory defaults, the presets that ship with the app (like the T300, Simagic, or Moza baselines) are now permanently baked into the app. 
-* In the UI dropdown, these will show up with a **`[Default]`** prefix (e.g., `[Default] T300`).
-* You cannot delete or overwrite `[Default]` presets. If you want to tweak one, simply make your changes and click **"Save New"** to create your own custom copy!
-
-### 5. Sharing and Importing Presets
-Sharing your FFB settings with friends is now incredibly easy:
-* **To Share:** Just go into your `user_presets` folder, grab the `.toml` file you want to share, and drop it into Discord!
-* **To Import:** You can either drop a downloaded `.toml` file directly into your `user_presets` folder, or use the **"Import Preset..."** button in the lmuFFB UI.
-
-**"What if I download an old `.ini` preset from an old Discord post?"**
-Don't worry! The "Import Preset" button in the UI is fully backwards-compatible. If you import an old `.ini` preset, lmuFFB will automatically upgrade it to the latest version and save it into your `user_presets` folder as a shiny new `.toml` file.
-
----
-
-### 💡 Quick FAQ
-
-**Q: I opened `config.toml` in Notepad and it looks a bit different?**
-A: Yes! TOML uses slightly different formatting (for example, `true`/`false` instead of `1`/`0`, and text has quotes around it like `"My Wheel"`). If you like manually editing your files, just follow the format you see in the file.
-
-**Q: Can I delete `config.ini.bak`?**
-A: Yes. Once you have run the new version and confirmed all your settings and presets loaded correctly, you can safely delete the `.bak` file.
-
-**Q: I accidentally messed up my settings. How do I start fresh?**
-A: Just select any of the `[Default]` presets from the dropdown menu to instantly restore the factory baseline.
+- **To share:** use **Export** in the profile bar, and send the `.toml` file.
+- **To use someone else's:** use **Import** (from any folder), or copy the file into `settings-v2/user_presets`. Older `.ini` and `.toml` profiles are converted when imported.
+- Profiles keep their balance on any wheel, and the app tells you which wheel a profile was made on. After importing a profile made on a much stronger or weaker wheel, adjust **Master Gain**.

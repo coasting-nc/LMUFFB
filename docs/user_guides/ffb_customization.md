@@ -23,11 +23,11 @@ One advantage of an external force feedback app is that you can shape the feel t
 * **What you feel:** a short, sharp kick the moment the rear starts to rotate. It is your earliest warning.
 * **Activation Threshold:** raise it if kerbs trigger the kick too often.
 
-## 5. Slide Texture
+## 5. Slide Rumble
 * **What you feel:** a gritty, sandpaper-like vibration when the tyres slide sideways.
 * **Tuning:** raise the strength if it is too subtle, lower it if the wheel rattles.
 
-## 6. Road Texture
+## 6. Road Details
 * **What you feel:** kerbs, bumps and the road surface.
 * **Tuning:** useful on wheels that feel numb or heavily damped.
 

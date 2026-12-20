@@ -16,7 +16,7 @@ The game's own steering force cannot be raised beyond the game's strength before
 
 Past the cap, raising Steering Scale strengthens only the car-motion cues; the steering itself does not get heavier. Added effects, Min Force and the final mix can still raise the force or clip.
 
-Keep LMU's own FFB Strength at the recommended 100% and turn off the game's own wheel output separately. LMU Strength 0% removes the steering information the app needs; it is not a volume control for the app.
+With this source, LMU's own settings shape the force, as they do without the app: use LMU's Strength 100% for its plain force, and set the overall strength in the app. At LMU Strength 0% this source has no steering force from the game; the Shaft Torque source does not depend on LMU's settings.
 
 ## With the Shaft Torque source
 

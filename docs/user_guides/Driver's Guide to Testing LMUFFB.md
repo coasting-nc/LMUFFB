@@ -1,5 +1,5 @@
 ## **Driver's Guide to Testing LMUFFB**
-> Updated November 2026 (app 0.8.007). The car setups and test drives date from version 0.7.5 and still apply.
+> Updated December 2026 (FFB-HUB 0.8.302). The car setups and test drives date from version 0.7.5 and still apply. The **"Guide: ..."** test profiles named below are no longer in the app: instead, load **Game Force Base** (only the game's own force) and turn on just the effect each test is about. This guide is for testing single effects; to find a good everyday feel, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
 
 ### 🏁 Prerequisites
 
@@ -10,9 +10,9 @@
     *   *Tip:* use the **last corner (Virage du Pont)** for low-speed traction tests.
 
 **Global setup:**
-1.  **In LMU:** force feedback can stay enabled (needed for the In-Game source); set smoothing to 0.
+1.  **In LMU:** with the Shaft Torque source, LMU's own FFB settings do not change what you feel. See [what each LMU setting changes](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu).
 2.  **Wheel driver:** set your wheel's strength to **20-30%** (safety first).
-3.  **LMUFFB:** start from the **"Default LMU"** profile, then change what each test asks.
+3.  **FFB-HUB:** start from **Game Force Base**, then change what each test asks.
 
 ---
 
@@ -74,7 +74,7 @@ The weight should fall away progressively, like a real tyre giving up, rather th
 **What is it?** The tyres are dragging sideways across the asphalt.
 **The goal:** a grinding, sandpaper-like vibration.
 
-**Quick setup:** load the profile **"Guide: Slide Texture (Scrub)"**. Start with the slide texture strength at **100%**; raise it if too subtle, lower it if the wheel rattles.
+**Quick setup:** load the profile **"Guide: Slide Texture (Scrub)"**. Start with the Slide Rumble strength at **100%**; raise it if too subtle, lower it if the wheel rattles.
 
 **Extreme car setup:**
 *   **Tyre pressures:** **maximum** front and rear.
@@ -209,7 +209,7 @@ The texture should start only when the tyres actually slide, not in normal corne
 **What is it?** The moment the front tyres reach their peak grip, just before they start to slide.
 **The goal:** a cue that you are at the limit, so you can balance the car on the edge.
 
-**Quick setup:** use your own profile with **Slide Texture** on and **Understeer Effect** at about 50%.
+**Quick setup:** use your own profile with **Slide Rumble** on and **Understeer Effect** at about 50%.
 
 **Extreme car setup:**
 *   **Tyre pressures:** **high**, for a sharper limit.
@@ -220,7 +220,7 @@ The texture should start only when the tyres actually slide, not in normal corne
 2.  Gradually add steering until you hear the tyres start to scrub.
 3.  **What to feel:**
     *   *The sequence:* grip (quiet) → limit (the steering starts to lighten, with some texture) → understeer (light and quiet).
-    *   *If the cue comes too late:* make **Understeer Curve** earlier, or raise the slide texture strength.
+    *   *If the cue comes too late:* make **Understeer Curve** earlier, or raise the Slide Rumble strength.
 
 ---
 
@@ -250,7 +250,7 @@ The texture should start only when the tyres actually slide, not in normal corne
 | **Wheel feels dead or numb in corners** | Too little cornering weight, or Understeer Effect too strong. | Raise **Cornering Feel**. Lower **Understeer Effect**. |
 | **Wheel oscillates left-right on straights** | Too much Min Force, or too little damping. | Lower **Min Force**. Raise **Smart Hands-off Protection**. |
 | **Wheel pulls the wrong way in a slide** | Force direction inverted. | Check **Invert FFB Signal**; if that is correct, report it with a log. |
-| **No road feel over kerbs** | Road texture too low. | Raise **Road Texture**. |
+| **No road feel over kerbs** | Road texture too low. | Raise **Road Details**. |
 | **Effects feel on/off ("digital")** | The total force hits your wheel's maximum. | Lower **Master Gain**. |
 
 ### References

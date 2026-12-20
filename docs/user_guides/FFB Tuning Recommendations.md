@@ -1,145 +1,97 @@
-# LMUFFB Tuning Guide: The Physics of Feel
+# FFB-HUB tuning recommendations: how to find a feel you like
 
-> Updated November 2026 (app 0.8.007). For detailed values and every control, see the step-by-step tuning guide.
+> Updated December 2026 (FFB-HUB 0.8.302). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
 
-This guide gives an order for tuning LMUFFB. Instead of moving controls at random, build the feel in layers: **strength → front axle → rear axle → textures → refinement.**
+**Short version:** set the game up as below, try the built-in profiles first, adjust a few sliders in the Easy view, and only then fine-tune single effects with the help of the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). You do not need to build a profile from zero: that takes many hours and is rarely better than a built-in with a few changes.
 
-New installations start on the **Classic Feel** profile, which is a good base. You only need to enter your wheelbase's maximum torque.
+## Step 1: set up the game and the wheel once
 
----
+**LMU:**
+- With the default **Shaft Torque** source, **LMU's own FFB settings do not change what you feel**, so keep whatever you use when you drive without the app. You do not need to turn LMU's force feedback off or set its Strength to 0 %; older guides and videos said so, but it is out of date.
+- Optional: turning off **Use Constant Steering Force Effect** may avoid a short bump when you leave or enter the car. On Logitech wheels, turn off LMU's **TRUEFORCE** if you feel a second force.
+- Enable **400 Hz telemetry** for a cleaner force (see the [README](../../README.md#installation--configuration)), and run the game in **Borderless** mode or VR.
 
-## Phase 1: Strength
+The [troubleshooting guide](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu) explains what each LMU setting changes with FFB-HUB.
 
-Set the overall strength for your hardware before touching effects.
+**RaceRoom:** turn off RaceRoom's force feedback (or set its FFB Strength to 0 %) and keep the app's **Steer Torque Source** on **Steering Rack**.
 
-### The controls
-*   **Wheelbase Max Torque (Nm):** your wheel's real maximum. Set it once, to your wheel's specification.
-*   **Master Gain:** the main strength control. It scales everything together.
-*   **Steering Scale:** how strong the steering and car-motion cues feel compared with vibrations.
+**In FFB-HUB:**
+- Select your wheel under **FFB Device**.
+- Set **Wheelbase Max Torque** to your wheel's real rating, once. Never use it as a strength control.
+- In your wheelbase software, turn off or set low its own extras (detail boost, damper, friction, inertia, smoothing).
 
-### Steps
-1.  Set **Wheelbase Max Torque** to your wheel's real value. Do not use it to make the steering lighter or heavier.
-2.  Start with a comfortable **Master Gain**.
-3.  Drive a high-downforce car (for example a Hypercar) through fast corners (for example the Porsche Curves).
-    *   *Goal:* the wheel feels heavy and substantial, but never hits a "wall" where detail disappears.
-    *   *If it does:* lower **Master Gain**.
+## Step 2: try the built-in profiles
 
----
+At least one built-in should already feel good. Drive a few laps with each candidate, on a car and track you know well, and keep the best one.
 
-## Phase 2: Front axle (grip and connection)
+| If you want… | Try |
+| --- | --- |
+| A good all-round start (the default) | **e-Sports (smooth)** |
+| The quickest, rawest feel, every road detail | **e-Sports** |
+| Clear cues on a calm base | **Clear Cues All-Round** |
+| Cornering information with nothing added on top | **Pure Cornering** |
+| Every cue at a moderate level | **Balanced Feel** |
+| Clear braking and lock-up feedback | **Clean Steering + Lock-Up** |
+| Mostly the car's own steering | **Clean Steering**, **Minimalist Steering** or **Game Force Base** |
+| Engine and gear shifts too | **Immersive** |
+| A Thrustmaster T300 or similar belt or gear wheel | **T300 Default** |
 
-This layer tells you how the front tyres meet the road.
+The [README](../../README.md#choosing-a-profile-for-lmu-ffb-hub-0840-and-later) describes each built-in in more detail.
 
-### The controls
-*   **Steering Shaft Gain:** how much of the game's steering force you feel.
-*   **Understeer Effect** and **Understeer Curve:** how much, how early and how sharply the steering goes light when the front grip runs out.
+**Set the strength for your wheel with Master Gain.** The built-ins use the same share of your wheel's torque on every wheel:
+- **Strong wheels (about 20–25 Nm):** lower Master Gain by about 30 % (for example 40 % → 28 %).
+- **Weak wheels (about 5 Nm):** raise Master Gain to about 80–100 %, and raise **Minimum Vibration Strength** if vibrations feel faint.
+- **One car feels different:** use **Car Steering Strength** for that car.
 
-### Steps
-1.  **Isolate:** temporarily set **Cornering Feel** to 0.
-2.  **Weight:** adjust **Steering Shaft Gain** until the car feels connected on straights and gentle turns.
-3.  **The drop:** enter a corner too fast and turn past the grip limit.
-    *   Raise **Understeer Effect** until the steering goes light the moment the car stops turning and starts sliding.
-    *   *Goal:* a clear drop that makes you unwind the wheel, without the wheel going completely limp.
-    *   Use **Understeer Curve** to make the drop arrive earlier and more gently, or later and sharper.
+## Step 3: adjust a few sliders in the Easy view
 
----
+The **Easy** view (top of the window) opens by itself with a built-in profile. A few sliders each set several related settings for you, keeping the profile's balance. Most drivers need only these:
 
-## Phase 3: Rear axle (oversteer and balance)
+1. **Master Gain:** overall strength.
+2. **Steering Smoothness:** move right if the road feels grainy or kerbs harsh; left for every detail.
+3. **Cornering Cues:** more or less weight in corners.
+4. **Rear Step-out Cue** and **Kick Strength:** how early and how strongly the wheel tells you the rear is stepping out. Lower them if the wheel shakes by itself on fast straights.
+5. **Brake Feel** and **Lockup Strength:** weight and vibration under braking.
 
-This layer tells you what the rear of the car is doing. Together these effects create the "catch."
+Change one slider at a time and drive the same corners each time. To keep your changes, save the profile under a new name (built-ins stay as they are).
 
-### The controls
-*   **Cornering Feel:** the car's weight leaning into corners.
-*   **Rotation Kick:** a short warning at the *start* of rotation.
-*   **SoP Self-Aligning Torque:** the counter-steer pull *during* the slide.
-*   **Cornering Feel Boost (Slide):** extra weight *during* the slide.
+## Step 4: fine-tune remaining issues with the two guides
 
-### Steps (in this order)
-1.  **Cornering Feel (the body):** drive a clean lap. Adjust until you feel the car leaning into corners. It should add weight, not twitchiness.
-2.  **SoP Self-Aligning Torque (the direction):** provoke a power slide. Adjust until the wheel turns into the counter-steer by itself and guides your hands to the right angle.
-3.  **Cornering Feel Boost (Slide) (the momentum):** add it to make the slide feel substantial. With the pull, this gives a "heavy counter-steer": the wheel pulls the right way and feels like it has mass behind it.
-4.  **Rotation Kick (the warning):** adjust until you feel a sharp jolt the moment the rear breaks away. It should be a quick impulse, not a lasting force. Raise **Rotation Kick Activation Threshold** if kerbs trigger it.
+If one thing still feels wrong, or you want a specific improvement:
 
----
+- Look up what you feel in the [troubleshooting questions and answers](ffb_troubleshooting_guide.md). Each answer says which control to try first and what next.
+- Look up any control in the [guide to every effect](ffb_effects.md): what it does, which way to move it, and what to watch out for.
+- **Tip:** paste the links to these two pages into an AI chat assistant, describe what you feel (wheel, car, track, profile), and ask it which settings to change, answering from these two pages only.
 
-## Phase 4: Textures (the surface)
+Good habits:
+- **Save a copy first** (Duplicate), so you can always go back.
+- **Change one control at a time**, in small steps, and put it back if it does not help.
+- **Avoid pushing one effect very high:** it tends to hide the others.
+- **Watch the Force Meter** (General tab): if the force often reaches your wheel's limit, lower Master Gain before raising any effect.
 
-Vibrations that sit on top of the forces.
+## Optional: building a profile layer by layer
 
-### The controls
-*   **Road Texture:** bumps and kerbs.
-*   **Slide Texture:** a sandpaper feel when the tyres slide sideways. It works at low speed too.
-*   **Scrub Drag:** a steady resistance while sliding.
+If you enjoy tuning and want to understand each effect on its own, you can build a profile in layers, testing each layer alone. **This takes a long time and is not needed for a good feel.** Start from **Game Force Base** (only the game's force) or from a built-in, and work in this order:
 
-### Steps
-1.  **Road Texture:** drive over kerbs. Raise it until you feel the impact, without rattling on straights.
-2.  **Slide Texture:** provoke understeer or oversteer. Adjust until you feel a gritty grinding that is clearly different from road bumps.
-3.  **Scrub Drag (optional):** raise it for a thicker resistance when sliding sideways.
+1. **Strength:** Master Gain, so the strongest corners never hit a flat "wall".
+2. **The front:** Steering Shaft Gain for the weight on straights and gentle turns; **Understeer Effect** if you want the steering to go light at the front limit.
+3. **Corner weight:** **Cornering Weight**, **Cornering Feel** and **Direction Change Weight**. Small amounts are usually enough; too much makes the wheel shake by itself on fast straights.
+4. **The rear:** **SoP Self-Aligning Torque** for the pull toward counter-steer, then **Rotation Kick**, **Braking Kick** and **Power Kick** for the early warnings. Keep the kicks short and sharp.
+5. **Braking:** **Brake Feel**, then **Lockup Vibration**.
+6. **Textures:** **Road Details**, **Slide Rumble**, **Spin Vibration**, and engine and gear shifts if you like them.
+7. **Refinement:** kerbs (**Kerb Softening**, **Steering Force Response**), grain (**Grain Smoothing**), and stability (**Shake Guard** or **Smart Hands-off Protection**) only if the wheel shakes by itself.
 
----
+The [step-by-step tuning guide](step_by_step_tuning_guide.md) and [Dalking's video](https://www.youtube.com/watch?v=qAvCqoPBkys) walk through this approach in detail.
 
-## Phase 5: Pedal feel through the wheel
+### How the slide cues work together
 
-### The controls
-*   **Lockup Vibration:** when the wheels stop turning under braking.
-*   **ABS Pulse:** when ABS works.
-*   **Spin Vibration:** when the driven wheels spin up under power.
+**Rotation Kick**, **SoP Self-Aligning Torque** and **Cornering Feel Boost (Slide)** tell you about a slide in sequence:
+1. **Rotation Kick:** "the rear is starting to go", a short impulse that comes first.
+2. **SoP Self-Aligning Torque:** "turn the wheel this way to catch it", a pull that follows quickly.
+3. **Cornering Feel Boost (Slide):** "the car has a lot of momentum", weight that builds a little more slowly.
 
-### Steps
-1.  **Lock-up:** brake hard with ABS off. Adjust until the vibration makes you release the brake.
-2.  **Spin:** floor the throttle in 1st gear. Adjust until you feel the rising hum.
+Too much boost makes the wheel feel like a brick and hides the pull; too much pull makes the wheel snap and can make it swing on fast corner exits.
 
----
+## RaceRoom
 
-## Phase 6: Refinement
-
-The final polish for your hardware.
-
-### The controls
-*   **Steering Smoothing:** softens a grainy steering feel. More smoothing makes the steering react later.
-*   **Smart Hands-off Protection:** resistance against fast steering movements at speed.
-*   **Stationary Damping:** weight when the car is stopped or slow.
-
-### Steps
-1.  **Smoothing:** keep it as low as possible. Lower it until the wheel feels grainy, then raise it just enough to make it smooth again. Direct-drive wheels usually need less than belt or gear wheels.
-2.  **Stability:** if the wheel oscillates on straights, or snaps too violently when you catch a slide, raise **Smart Hands-off Protection**. The wheel should feel fluid during fast movements, not springy.
-3.  **Standing still:** if the wheel shakes or feels loose in the pits, adjust **Stationary Damping**.
-
----
-
-## Summary checklist
-
-| Step | Goal | Main control | You got it right when |
-| :--- | :--- | :--- | :--- |
-| **1** | **Strength** | `Master Gain` | Strong forces without hitting a wall. |
-| **2** | **Front feel** | `Understeer Effect` | The wheel goes light when you push too hard. |
-| **3** | **Body** | `Cornering Feel` | The wheel feels heavy in corners. |
-| **4** | **Slide catch** | `SoP Self-Aligning Torque` | The wheel turns into the counter-steer by itself. |
-| **5** | **Slide weight** | `Cornering Feel Boost (Slide)` | The counter-steer feels substantial. |
-| **6** | **Slide onset** | `Rotation Kick` | A sharp jolt when traction breaks. |
-| **7** | **Texture** | `Slide Texture` | A gritty vibration during slides. |
-| **8** | **Stability** | `Smart Hands-off Protection` | No oscillation on straights or catches. |
-
----
-
-## Blending the slide cues
-
-**SoP Self-Aligning Torque**, **Cornering Feel Boost (Slide)** and **Rotation Kick** work together during a slide.
-
-### What each one tells you
-1.  **Rotation Kick:** "the rear is starting to go." It comes first, as a short impulse.
-2.  **SoP Self-Aligning Torque:** "turn the wheel *this* way to catch it." It follows quickly, as a pull.
-3.  **Cornering Feel Boost (Slide):** "the car has a lot of momentum." It builds a little more slowly, as weight.
-
-The aim is a clear sequence: **kick (onset) → pull (direction) → weight (momentum)**.
-
-### Balancing them
-*   **Too much Cornering Feel Boost (Slide):** the wheel feels like a brick and hides the pull.
-*   **Too much SoP Self-Aligning Torque:** the wheel snaps violently but feels light and "digital."
-*   **Keep textures separate:** the pull and the weight are smooth, steady forces; **Slide Texture** is the vibration on top. Keep the forces smooth so they stay distinct from the textures.
-
-### Recommended order
-1.  Tune **SoP Self-Aligning Torque** first, until the counter-steer pull is clear and responsive.
-2.  Then add **Cornering Feel Boost (Slide)** gradually, without making the wheel too heavy to turn.
-3.  Use **Rotation Kick** for the early warning: short and sharp, at the very start of the slide.
-4.  If the strongest moments hit your wheel's maximum, lower **Master Gain** so every cue keeps room.
+RaceRoom support came after most of these guides were written, and its built-in profiles are still being improved. Start from **Pure Steering (DD Default)** (the default) or one of the other RaceRoom built-ins, use the Easy view's **Steering Smoothing**, **Cornering Cues**, **Rear Step-out Cue** and **Kick Strength**, and use Master Gain for strength. RaceRoom has no per-car strength yet, so some cars (for example the Audi GT3) can feel heavier than others; a profile per class helps. See the [RaceRoom answers](ffb_troubleshooting_guide.md#raceroom) in the troubleshooting guide.
