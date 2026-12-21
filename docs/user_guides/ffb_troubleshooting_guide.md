@@ -22,7 +22,7 @@ Find your question below and try the answer. Each answer says what to change fir
 | [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
 | [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights or corner exits, high-speed shake |
 | [Braking](#braking) | Too much vibration under braking, ABS shake, heavy at turn-in |
-| [Grip and slides](#grip-and-slides) | No understeer warning, rear steps out without warning, numb turn-in |
+| [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in |
 | [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel |
 | [Messages from the app](#messages-from-the-app) | "LMU steering signal is not changing", "Windows offers no force feedback", 100 Hz notice |
 | [The app window](#the-app-window) | Too many options, overlays flicker, window too small or too large |
@@ -90,7 +90,7 @@ Lower **Master Gain** by about 30 %: from 40 % to about 28 % in e-Sports (smooth
 
 ### I have a weak wheel (about 5 Nm, or a belt or gear wheel) and the built-ins feel light
 
-Raise **Master Gain** to about 80–100 %. Higher values add weight in normal corners, but the hardest corners then go flat at the wheel's limit. If road, lock-up or other vibrations feel too faint, raise **Minimum Vibration Strength** (General tab, Wheelbase Configuration). On a Thrustmaster T300 or similar wheel, also try the **T300 Default** profile.
+Raise **Master Gain** to about 80–100 %. Higher values add weight in normal corners, but the hardest corners then go flat at the wheel's limit. If road, lock-up or other vibrations feel too faint, raise **Minimum Vibration Strength** (General tab, Wheelbase Configuration). On a Thrustmaster T300 or similar belt or gear wheel, also try the **T300 Default** profile; on a weaker direct-drive wheel keep the other built-ins.
 
 ### One car feels heavier or lighter than the others
 
@@ -200,6 +200,15 @@ Raise **Understeer Effect** a little (Front Axle tab, or the Easy view). Most bu
 
 Lower **Understeer Effect**, then **Brake Feel** if it happens under braking.
 
+### I feel the rear slide too late, so I catch it late or overcorrect
+
+The app adds cues that tell you the rear is stepping out, on top of the game's own steering force. Start from **e-Sports (smooth)**, which has early rear cues. If you prefer the game's own feel, load **Clean Steering** (mostly the game's force, with light cues) instead. Then, in the **Easy** view:
+
+1. Raise **Rear Step-out Cue**: the pull toward counter-steer as the rear slides. It tells you which way to correct.
+2. Raise **Kick Strength**: the short push as the car starts to rotate, the earliest warning.
+
+Raise each a little at a time and lower it again if the wheel starts to shake. In the Advanced view these are **SoP Self-Aligning Torque** and **Rotation Kick** (Cornering and Rear Axle tab). On a weaker wheel, set the strength first (see [weak wheel](#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light)): cues that are too faint are easy to miss. The two questions below cover slides under power and when lifting off or braking.
+
 ### The rear steps out under power before I feel it
 
 Raise **Power Kick Gain** (Power Oversteer tab), or **Kick Strength** in the Easy view. **SoP Self-Aligning Torque** (or **Rear Step-out Cue** in the Easy view) adds the pull toward counter-steer during the slide.
@@ -207,6 +216,20 @@ Raise **Power Kick Gain** (Power Oversteer tab), or **Kick Strength** in the Eas
 ### The rear steps out when lifting off or braking into a corner before I feel it
 
 Raise **Braking Kick Gain** (Braking tab), or **Kick Strength** in the Easy view, and the **Rear Step-out Cue**. Keep its Threshold at 1.0 (see the wobble question above).
+
+### The wheel pushes back very hard when the car spins, and I have to let go
+
+When the rear lets go, the game itself turns the wheel quickly and strongly toward counter-steer, and the app's rear cues add to that pull. To soften it, lower these in the **Cornering and Rear Axle** tab, one at a time and a little at a time, with a few spins after each change:
+
+1. **SoP Self-Aligning Torque**: the pull toward counter-steer during the slide (**Rear Step-out Cue** in the Easy view). Start here.
+2. **Rotation Kick**: the short push as the rear starts to step out (part of **Kick Strength** in the Easy view). Lower it if the first jolt is the problem.
+3. **Cornering Feel**: the weight the wheel carries through the slide.
+
+In your wheel's own software, more damping slows the wheel when it spins quickly, at the cost of slightly heavier and slower steering everywhere. A lower maximum strength or a torque limit caps how hard the wheel can pull, at the cost of less punch in the strongest moments. How far to go is your choice; see [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others). **Master Gain** lowers everything at once, so use it only if the whole feel is too strong.
+
+The app's **Safety** settings do not change this: they react to game stutters and sudden force spikes, not to spins. Letting go of the wheel in a spin is a safe reaction. If the pull is still too strong, send us your profile and a log with a spin or two, so we can see which part pulls hardest.
+
+In RaceRoom, the same applies to **Rear Step-out Cue** and **Kick Strength**.
 
 ### Which Rear Align version should I use, Legacy or New (Preview)?
 
@@ -294,6 +317,10 @@ See [Updating to a new version](../../README.md#updating-to-a-new-version-withou
 
 Bind a wheel button to **Start / Stop Logging** (Button Bindings tab), press it when the problem happens and again soon after. Logs are in the `logs` folder next to FFBHUB.exe. [Open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), describe what you felt, the car, track, wheel and profile, and attach the log (or a link to it if it is over 25 MB). The [README](../../README.md#recording-a-log-to-report-a-problem) has the details.
 
+### The cues feel faint, or I had to raise many effects a lot
+
+Check your wheel's own software first. Its overall strength, equalizer, inertia, damping, friction and smoothing settings act on everything the app sends. A low strength there together with a low **Master Gain** cuts the strength twice (a low wheel-software strength can be a deliberate safety cap, so raise **Master Gain** first if you want to keep it), and an equalizer with its higher sliders turned down, or high inertia, softens the app's vibrations and kicks. The built-in profiles are made for wheel software that is close to neutral. See [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others) for what to try, including the MOZA Pit House settings. If you prefer to keep your wheel software's settings, raising the app's cues is fine: that is what the sliders are for.
+
 ## RaceRoom
 
 ### Which in-game settings should I use in RaceRoom?
@@ -306,6 +333,7 @@ Turn off RaceRoom's force feedback (or set its FFB Strength to 0 %), and set the
 - **Strength:** use **Master Gain** and the steering gains. Steering Scale, Strength Margin and Car Strength are LMU-only and hidden.
 - **The Easy view** shows RaceRoom's own sliders once its profile is loaded: **Steering Smoothing**, **Cornering Cues**, **Rear Step-out Cue**, **Kick Strength**, Brake Feel, lock-up, ABS and TC pulses, road and engine feel.
 - **Cars differ:** RaceRoom has no per-car strength yet. With the same settings, turn-in weight was fine in the Tatuus F4, a bit heavy in a BMW GT3 and very heavy in an Audi GT3. A profile per class helps.
+- **Tuning order and built-ins:** see [RaceRoom in the tuning recommendations](FFB%20Tuning%20Recommendations.md#raceroom) for which built-in to try and a short tuning order.
 - **The same ideas apply:** Brake Feel and cornering weight add up at turn-in, the kicks warn of the rear stepping out, and so on. The LMU answers above tell you which kind of control to try.
 
 ## If nothing here helps

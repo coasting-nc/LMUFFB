@@ -15,6 +15,28 @@ The [troubleshooting guide](ffb_troubleshooting_guide.md#which-in-game-ffb-setti
 
 **RaceRoom:** turn off RaceRoom's force feedback (or set its FFB Strength to 0 %) and keep the app's **Steer Torque Source** on **Steering Rack**.
 
+### Your wheel's own software (Pit House, Fanatec, Simucube, Simagic, G HUB and others)
+
+Everything the app sends passes through your wheel's own software before you feel it. Its settings change what the app's profiles feel like, so they are worth a few minutes. You do not have to change them; these are suggestions.
+
+- **Choose where you set the strength; the choice is yours.** The wheel software's strength and the app's **Master Gain** multiply: with both low (for example 35 % and 47 %), the strength is cut twice. What to weigh:
+  - **Wheel software high, app lower:** the wheel software's strength is often set high, at or near 100 %, to keep the wheel's full range and fine detail and to leave room before the hardest forces go flat. Then **Master Gain** is your everyday control. The cost: the strongest force the wheel can ever produce is then its full torque, which on a strong direct-drive wheel can be a sudden, very strong jolt in a crash, on a big kerb or if something goes wrong.
+  - **Wheel software lower:** a lower strength (or a lower torque limit, where your wheel software has one) caps the strongest force the wheel can produce, whatever the app or the game sends. That is a safety ceiling, and many owners of strong wheels keep one. The cost: you may need a higher **Master Gain**, and on some wheels the finest vibrations get weaker.
+  - Whatever you choose, start low, raise the strength step by step, and keep your hands and thumbs where a sudden kick cannot hurt them. Follow your wheel maker's safety advice.
+- **Keep the wheel software's own shaping light when you start.** Its smoothing, damping, friction and inertia settings, and any equalizer, act on everything the app sends: the more of them, the softer and slower the app's cues feel. The built-in profiles are made for wheel software that is close to neutral. If you like some weight or damping from the wheel software, keep it, and expect to set the app's vibrations and kicks a little stronger.
+- **Turn off doubled vibrations.** Many wheel programs add their own ABS, gear-shift or engine vibrations. If you turn on the same effect in the app, turn off the wheel software's version, so you feel one clear cue instead of two.
+- **Keep the wheel's rotation** (steering angle) as you use it in the game.
+
+**MOZA Pit House:**
+- **Game Force Feedback Intensity** is the wheel software's strength, and Pit House's torque limit caps the strongest force (see the first point).
+- **FFB Effect Equalizer:** lowering its higher sliders turns down the fine vibrations: road texture, slide rumble, kerbs and the app's other vibration cues. Start with it flat (all at 100 %) and use the app's own sliders for these cues.
+- **Natural Inertia**, **Natural Damping** and **Natural Friction** add weight and slow the wheel. Start low; high Natural Inertia dulls the first moment of a slide.
+- Pit House's own **ABS** and **gear-shift vibrations**: keep only one source for each (see above).
+
+**Fanatec, Simucube, Simagic, Logitech G HUB, Thrustmaster and others:** the same ideas apply. Look for the overall strength, any smoothing, damping, friction or inertia setting, and the program's own vibration effects.
+
+If the app's cues feel faint or you have had to raise them a lot, check these settings first: see [the troubleshooting answer](ffb_troubleshooting_guide.md#the-cues-feel-faint-or-i-had-to-raise-many-effects-a-lot).
+
 **In FFB-HUB:**
 - Select your wheel under **FFB Device**.
 - Set **Wheelbase Max Torque** to your wheel's real rating, once. Never use it as a strength control.
@@ -94,4 +116,29 @@ Too much boost makes the wheel feel like a brick and hides the pull; too much pu
 
 ## RaceRoom
 
-RaceRoom support came after most of these guides were written, and its built-in profiles are still being improved. Start from **Pure Steering (DD Default)** (the default) or one of the other RaceRoom built-ins, use the Easy view's **Steering Smoothing**, **Cornering Cues**, **Rear Step-out Cue** and **Kick Strength**, and use Master Gain for strength. RaceRoom has no per-car strength yet, so some cars (for example the Audi GT3) can feel heavier than others; a profile per class helps. See the [RaceRoom answers](ffb_troubleshooting_guide.md#raceroom) in the troubleshooting guide.
+RaceRoom support came after most of these guides were written, and its built-in profiles are still being improved. The same approach works: set up the game and the wheel once, try the built-ins, then adjust a few sliders.
+
+**Set up once:** turn off RaceRoom's own force feedback (or set its FFB Strength to 0 %), keep **Steer Torque Source** on **Steering Rack**, and see [your wheel's own software](#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others).
+
+**Choose a built-in** (RaceRoom has its own; values do not carry over from LMU):
+
+| If you want… | Try |
+| --- | --- |
+| The car's steering force with early warnings of the rear letting go, little else (the default) | **Pure Steering (DD Default)** |
+| Every cue at a moderate level: cornering weight, understeer, braking weight, dips and gentle road feel | **Balanced Feel** |
+| Clear braking weight, dips and restrained lock-up and ABS feedback | **Steering + Braking Feedback** |
+| A calm wheel: softer peaks, gentle cues, quiet kerbs | **Calm** |
+| Every effect on, newest versions first | **Latest Features (Preview)** |
+| Only the car's own steering force, to add effects yourself | **Game Force Base** |
+| A Thrustmaster T300 or similar belt or gear wheel | **T300 Default** |
+
+**Then tune in this order, one change at a time, a few laps each, on a car and track you know:**
+1. **Strength:** **Master Gain** until the heaviest corners feel strong but not flat at the wheel's limit. If peaks feel harsh, raise **Peak Force Softening** a little.
+2. **Grain:** if the steering feels grainy, raise **Steering Smoothing** a little (the Easy view shows the delay it adds).
+3. **Cornering and grip:** **Cornering Cues** in the Easy view, or on their own **Cornering Feel** (weight that builds with cornering) and **Understeer Effect** (lightening as the front loses grip).
+4. **The rear:** **Rear Step-out Cue** and **Kick Strength** in the Easy view, or on their own **Slide Onset Kick** and the kicks.
+5. **Dips and crests:** **Dip Compression Feel** adds a short thump at the bottom of dips such as Reid Park at Bathurst or Eau Rouge.
+6. **Vibrations:** **Slide Rumble**, **Road Details** and **Spin Vibration**. If a vibration is on much of the time, lower it first.
+7. **Save** the profile under a new name. RaceRoom has no per-car strength yet, so some cars (for example the Audi GT3) can feel heavier than others; a profile per class helps.
+
+See the [RaceRoom answers](ffb_troubleshooting_guide.md#raceroom) in the troubleshooting guide and the [RaceRoom-only controls](ffb_effects.md#raceroom-only-controls).

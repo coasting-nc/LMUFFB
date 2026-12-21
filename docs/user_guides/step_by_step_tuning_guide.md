@@ -22,7 +22,8 @@ Before adjusting any sliders, you must clear out all pre-configured effects so y
    * **Stationary Damping**: `0%` or `0.00`.
 4. In **Le Mans Ultimate (Game Settings)**:
    * With the default Shaft Torque source, LMU's own FFB settings do not change what you feel; leave them as you like. See [what each LMU setting changes](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu).
-   * Verify your wheel driver (e.g., Simucube, Fanatec, Moza) is set to **`100%`** force and has its own smoothing and damping at a minimum.
+   * In your wheel's own software (for example MOZA Pit House, Fanatec, Simucube), choose its strength knowing what each choice gives: a high strength keeps the wheel's full range, a lower one caps the strongest force for safety (the choice is yours; start low and raise it step by step). Keeping its own smoothing, damping, inertia and equalizer close to neutral lets you feel each effect as the app sends it. See [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others).
+5. **Driving RaceRoom?** Start from **Game Force Base** instead of building a flat slate by hand, and see [RaceRoom in the tuning recommendations](FFB%20Tuning%20Recommendations.md#raceroom) for its built-ins and a shorter tuning order. The steps below name LMU controls; RaceRoom has no Steering Scale, Strength Margin or Car Strength (use **Master Gain**), and its own controls are listed in the [guide to every effect](ffb_effects.md#raceroom-only-controls).
 
 ---
 
