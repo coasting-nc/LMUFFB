@@ -1,6 +1,6 @@
 # Introduction to FFB-HUB
 
-> Updated December 2026 (FFB-HUB 0.8.302).
+> Updated December 2026 (FFB-HUB 0.8.323).
 
 **FFB-HUB** (previously called LMUFFB) improves the force feedback you feel in **Le Mans Ultimate** and **RaceRoom**. Its goal is to tell you, through the steering wheel, what the tyres and the car are doing: how much grip you have, when you reach the limit, and when the car starts to slide.
 

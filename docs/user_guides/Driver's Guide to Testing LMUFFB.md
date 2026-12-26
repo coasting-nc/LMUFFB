@@ -226,7 +226,7 @@ The texture should start only when the tyres actually slide, not in normal corne
 
 ### 10. ABS (the rattle)
 
-**What is it?** A pulsing vibration that mimics the ABS releasing brake pressure when a wheel is about to lock.
+**What is it?** A pulsing vibration that mimics the ABS releasing brake pressure when a wheel is about to lock. It plays only while the car's ABS works: a car without ABS, or with ABS set to 0, gives none.
 **The goal:** to let you press the brake fully and feel exactly where the limit is, without looking at a display.
 
 **Quick setup:** load **"Guide: Braking Lockup"** and make sure **ABS Pulse** is on.

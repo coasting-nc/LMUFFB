@@ -4,14 +4,14 @@
 
 Two settings describe your setup:
 
-1. **Wheelbase Max Torque (Nm):** your wheel's real maximum (for example 5 Nm for an entry-level wheel, 25 Nm for a high-end direct-drive wheel). Set it once to your wheel's specification.
+1. **Wheelbase Max Torque (Nm):** the maximum your wheel really gives (for example 5 Nm for an entry-level wheel, 25 Nm for a high-end direct-drive wheel). Change it only when you change the strength in the wheel's own software.
 2. **Steering Scale (Nm):** how strong you want the steering to feel. Lower it for a lighter wheel in long races; raise it for a heavier feel.
 
-Because the app knows your wheel's real strength, vibrations such as road texture, ABS and slide rumble feel the same whatever Steering Scale you choose. Steering Scale changes the steering weight, not the vibrations.
+Vibrations such as road texture, ABS and slide rumble follow Steering Scale too, so the profile keeps its balance. To make only the vibrations stronger or weaker, use **Global Vibrations Strength**; ABS and lock-up have their own strengths.
 
 ### Setting it up
 
-* Look up your wheelbase's maximum torque (for example Fanatec CSL DD 8 Nm, Simagic Alpha Mini 10 Nm, Simucube 2 Pro 25 Nm) and set **Wheelbase Max Torque** to that value. You rarely need to change it again.
+* Look up your wheelbase's maximum torque (for example Fanatec CSL DD 8 Nm, Simagic Alpha Mini 10 Nm, Simucube 2 Pro 25 Nm) and set **Wheelbase Max Torque** to that value. If you lowered the strength in the wheel's own software, enter less: 25 Nm at 60 % is 15 Nm. **Tools > Your Wheel...** works it out.
 * Adjust **Steering Scale** to taste.
 
 ### Older profiles

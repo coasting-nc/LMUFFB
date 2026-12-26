@@ -1,6 +1,6 @@
 # FFB-HUB tuning recommendations: how to find a feel you like
 
-> Updated December 2026 (FFB-HUB 0.8.302). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
+> Updated December 2026 (FFB-HUB 0.8.323). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
 
 **Short version:** set the game up as below, try the built-in profiles first, adjust a few sliders in the Easy view, and only then fine-tune single effects with the help of the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). You do not need to build a profile from zero: that takes many hours and is rarely better than a built-in with a few changes.
 
@@ -8,7 +8,8 @@
 
 **LMU:**
 - With the default **Shaft Torque** source, **LMU's own FFB settings do not change what you feel**, so keep whatever you use when you drive without the app. You do not need to turn LMU's force feedback off or set its Strength to 0 %; older guides and videos said so, but it is out of date.
-- Optional: turning off **Use Constant Steering Force Effect** may avoid a short bump when you leave or enter the car. On Logitech wheels, turn off LMU's **TRUEFORCE** if you feel a second force.
+- Optional: if your LMU version has **Use Constant Steering Force Effect**, turning it off may avoid a short bump when you leave or enter the car.
+- **If you have a Logitech wheel** and feel no force from FFB-HUB, or a second force, turn off LMU's **Use vendor specific Force Feedback** and **TRUEFORCE**, then **restart LMU**.
 - Enable **400 Hz telemetry** for a cleaner force (see the [README](../../README.md#installation--configuration)), and run the game in **Borderless** mode or VR.
 
 The [troubleshooting guide](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu) explains what each LMU setting changes with FFB-HUB.
@@ -39,8 +40,7 @@ If the app's cues feel faint or you have had to raise them a lot, check these se
 
 **In FFB-HUB:**
 - Select your wheel under **FFB Device**.
-- Set **Wheelbase Max Torque** to your wheel's real rating, once. Never use it as a strength control.
-- In your wheelbase software, turn off or set low its own extras (detail boost, damper, friction, inertia, smoothing).
+- Set **Wheelbase Max Torque** to the maximum your wheel really gives, with the strength set in its own software. Never use it as a strength control.
 
 ## Step 2: try the built-in profiles
 
@@ -58,7 +58,7 @@ At least one built-in should already feel good. Drive a few laps with each candi
 | Engine and gear shifts too | **Immersive** |
 | A Thrustmaster T300 or similar belt or gear wheel | **T300 Default** |
 
-The [README](../../README.md#choosing-a-profile-for-lmu-ffb-hub-0840-and-later) describes each built-in in more detail.
+The [README](../../README.md#choosing-a-profile-for-lmu) describes each built-in in more detail.
 
 **Set the strength for your wheel with Master Gain.** The built-ins use the same share of your wheel's torque on every wheel:
 - **Strong wheels (about 20–25 Nm):** lower Master Gain by about 30 % (for example 40 % → 28 %).
@@ -67,7 +67,7 @@ The [README](../../README.md#choosing-a-profile-for-lmu-ffb-hub-0840-and-later) 
 
 ## Step 3: adjust a few sliders in the Easy view
 
-The **Easy** view (top of the window) opens by itself with a built-in profile. A few sliders each set several related settings for you, keeping the profile's balance. Most drivers need only these:
+The **Easy** view (top of the window) opens by itself with a built-in profile. A few sliders each set several related settings for you, keeping the profile's balance. A folded panel opens with a click on its name. Most drivers need only these:
 
 1. **Master Gain:** overall strength.
 2. **Steering Smoothness:** move right if the road feels grainy or kerbs harsh; left for every detail.
@@ -126,6 +126,7 @@ RaceRoom support came after most of these guides were written, and its built-in 
 | --- | --- |
 | The car's steering force with early warnings of the rear letting go, little else (the default) | **Pure Steering (DD Default)** |
 | Every cue at a moderate level: cornering weight, understeer, braking weight, dips and gentle road feel | **Balanced Feel** |
+| Clear weight in corners and a cue when the car starts to slide, without road vibrations; set up to follow the LMU profile e-Sports (smooth) | **e-Sports (smooth) (Preview)** |
 | Clear braking weight, dips and restrained lock-up and ABS feedback | **Steering + Braking Feedback** |
 | A calm wheel: softer peaks, gentle cues, quiet kerbs | **Calm** |
 | Every effect on, newest versions first | **Latest Features (Preview)** |

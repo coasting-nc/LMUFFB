@@ -2,7 +2,7 @@
 
 > **Read this first (December 2026):** this guide builds a profile from zero, one effect at a time. That takes many hours and is **not needed for a good feel**. Most drivers should start from a built-in profile (e-Sports (smooth) is the default), adjust a few sliders in the Easy view, and fix what remains with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). See the [tuning recommendations](FFB%20Tuning%20Recommendations.md). Use this guide only if you enjoy tuning and want to learn each effect on its own. It was written for LMU before RaceRoom support was added, and some values are from older versions.
 
-This guide is designed to help you set up and tune the lmuFFB application from scratch. Because the app offers a highly sophisticated, physics-driven force feedback (FFB) engine, tuning too many sliders at once can quickly lead to a muddy, clipped, or confusing wheel feel. 
+This guide is designed to help you set up and tune FFB-HUB from scratch. Because the app offers a highly sophisticated, physics-driven force feedback (FFB) engine, tuning too many sliders at once can quickly lead to a muddy, clipped, or confusing wheel feel. 
 
 By adjusting **one setting at a time** while on track, you can isolate exactly what each slider does, understand how interdependent settings interact, and dial in a premium, communicative force feedback signature tailored to your specific wheelbase.
 
@@ -12,7 +12,7 @@ By adjusting **one setting at a time** while on track, you can isolate exactly w
 
 Before adjusting any sliders, you must clear out all pre-configured effects so you can feel each component in isolation.
 
-1. **Open the lmuFFB GUI** and navigate to the **General** tab.
+1. **Open FFB-HUB** and navigate to the **General** tab.
 2. We recommend creating a temporary preset named **`Tuning_Baseline`**. 
 3. Set all settings to their baseline "Flat Slate" values:
    * **All Vibrations & Textures** (Road, Slide, Spin, Scrub, Bottoming, ABS, Lockups): `0%` or `Disabled`.
@@ -29,19 +29,20 @@ Before adjusting any sliders, you must clear out all pre-configured effects so y
 
 ## Step 1: The Wheelbase Foundation (Hardware Limits)
 
-Before doing any physics tuning, you must tell lmuFFB the exact limits of your physical hardware. 
+Before doing any physics tuning, you must tell FFB-HUB the exact limits of your physical hardware. 
 
 ### Wheelbase Max Torque
 * **Where to find it:** `General` -> `Wheelbase Configuration`
 * **What it does:** Represents the absolute peak physical torque your motor can produce in Newton-meters (Nm).
 * **Tuning action:** 
   * Set this slider to match your wheelbase's manufacturer specifications (e.g., `4.3` for a Thrustmaster T300, `8.0` for a Fanatec CSL DD, `15.0` for a Simagic Alpha, `25.0` for a Simucube 2 Pro).
+  * If you lowered the strength in the wheel's own software, enter less: 25 Nm at 60 % is 15 Nm. **Tools > Your Wheel...** asks both and works it out.
   * **CRITICAL:** Do **not** inflate or deflate this value to adjust overall steering weight. Keep it physically accurate. 
 
 ### Invert FFB Signal
 * **Where to find it:** `General` -> `Wheelbase Configuration`
 * **What it does:** Inverts the direction of the force feedback signal.
-* **Tuning action:** Start driving slowly. If the steering wheel pulls aggressively *away* from center when you turn slightly, check this box. If it naturally resists steering inputs and returns to center, leave it unchecked.
+* **Tuning action:** Start driving slowly. It is on by default. If the steering wheel pulls aggressively *away* from center when you turn slightly, change this box. If it naturally resists steering inputs and returns to center, leave it as it is. LMU's own invert setting does not matter for FFB-HUB.
 
 ---
 
@@ -50,12 +51,12 @@ Before doing any physics tuning, you must tell lmuFFB the exact limits of your p
 ### Overall strength and calibration
 
 - **Master Gain** is the main overall strength control. It scales steering, added cues, vibrations and damping together. Start comfortably low, especially on a direct-drive base, then raise it gradually. There is no universal 85% recommendation.
-- **Steering Scale** changes steering and car-motion cues relative to vibrations and damping. It is not a guaranteed physical torque limit.
-- **Strength Margin** lowers steering, car-motion cues and vibrations relative to damping. It does not reserve torque for vibrations, and it does not make clipping impossible. Its default is 100%.
+- **Steering Scale** changes steering, car-motion cues and vibrations together, relative to damping. It is shown as a percentage of your wheel's maximum torque. It is not a guaranteed physical torque limit.
+- **Strength Margin** lowers steering, car-motion cues and vibrations relative to damping. It does not reserve torque for vibrations, and it does not make clipping impossible. Most built-in profiles use 0%.
 
-With the **In-Game** source, the game's steering force is capped before Master Gain. Strength Margin and In-Game Gain decide where that cap is reached. Beyond it, more Steering Scale only raises the car-motion cues, so do not keep raising it to seek heavier base steering. With **Shaft Torque**, Scale still directly sets the steering level. The final combined force can clip with either source.
+With the **In-Game** source, the game's steering force is capped before Master Gain. Strength Margin and In-Game Gain decide where that cap is reached. Beyond it, more Steering Scale only raises the car-motion cues and the vibrations, so do not keep raising it to seek heavier base steering. With **Shaft Torque**, Scale still directly sets the steering level. The final combined force can clip with either source.
 
-Use the correct Wheelbase Max Torque. With the In-Game source, LMU's own settings shape the force: use LMU's Strength 100% for its plain force. Set a comfortable Master Gain first. Change one calibration setting at a time on the same car and corners, watching clipping and the balance of cues. Added effects may need reducing on small wheels even when base steering is well calibrated.
+Use the correct Wheelbase Max Torque. With the optional In-Game source, LMU's own FFB settings shape the force, as they do without the app. You can leave them as they are. Set a comfortable Master Gain first. Change one calibration setting at a time on the same car and corners, watching clipping and the balance of cues. Added effects may need reducing on small wheels even when base steering is well calibrated.
 
 For examples and the source-dependent ceiling, see the [Steering Scale guide](Cornering_Steering_Weight_Guide.md).
 
@@ -207,6 +208,7 @@ This step ensures you can feel the deceleration forces and tire status under hea
 * **Where to find it:** `Braking` -> `ABS & Hardware`
 * **What it does:** Simulates a mechanical ABS pulsing through the steering column when driving cars equipped with ABS.
 * **Tuning action:** Check **ABS Pulse** and set **Pulse Gain** to a comfortable level. You will feel a steady, rhythmic pulse (e.g., `15 Hz`) ONLY while ABS is working.
+* **Too much ABS rattle?** Turn **ABS Pulse** off first. If you still feel a rattle, it comes from the game's own force: see [too much vibration while braking](ffb_troubleshooting_guide.md#too-much-vibration-while-braking).
 
 ---
 
