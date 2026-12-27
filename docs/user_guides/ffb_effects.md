@@ -38,7 +38,7 @@ Three rules of thumb:
 
 ## The Easy view
 
-The **Easy** view (switch at the top of the window) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.
+The **Easy** view (switch at the top of the window; two small icons when the window is narrow or the profile row is folded) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.
 
 **Panels fold.** Click the name of a panel, in either view, to fold or open it. A folded panel shows its most important values, and its settings keep working. In the Easy view, **Strength** and **Steering** start folded; Strength still shows the **Master Gain** slider. A panel opens by itself when something in it needs a look. The buttons beside the profile fold too, with the arrow in front of **Profile**; the **Profile** menu has them as well.
 
@@ -52,7 +52,7 @@ The **Easy** view (switch at the top of the window) shows the essential settings
 | **Steering Smoothness** | Left: every road detail, quickest. Right: calmer road grain, then softer kerbs and a softer ABS shake, a little later | Move right if the road feels grainy or kerbs harsh |
 | **Understeer Effect** | The steering goes light as the front tyres run out of grip | Raise for a clearer warning; lower if it feels like understeer that is not there |
 | **Game Force Only** | Only the game's own force, every effect off | For comparing. Leave it off to use the profile |
-| **Cornering Cues** | Weight at turn-in first, then weight that grows with cornering load | Raise for a heavier, more informative corner; lower if it feels heavy or shakes on fast straights. The "Total cue strength" bar shows the sum |
+| **Cornering Cues** | Weight at turn-in first, then weight that grows with cornering load | Raise for a heavier, more informative corner; lower if it feels heavy or shakes on fast straights |
 | **Rear Step-out Cue** | How strongly the wheel tells you the rear is stepping out | Raise to feel slides earlier; lower if the wheel starts to shake |
 | **Kerb Calming** | Mutes the rear counter-steering cue on kerbs | Raise if kerbs pull the wheel sideways |
 | **Brake Feel** | Heavier steering under braking, lighter under power | Raise for more braking weight; lower if turn-in feels heavy |
@@ -232,7 +232,7 @@ RaceRoom has its own built-in profiles (new installs start on **Pure Steering (D
 
 | Control | What you feel | How to tune |
 | --- | --- | --- |
-| **Steer Torque Source** | **Steering Rack** (recommended): the car's own steering force; RaceRoom's FFB settings do not change it. **Game FFB**: RaceRoom's own force feedback | Turn RaceRoom's own force feedback off |
+| **Steer Torque Source** | **Steering Rack** (recommended): the car's own steering force; RaceRoom's FFB settings do not change it. **Game FFB**: RaceRoom's own force feedback, which follows its settings | Keep Steering Rack, unless you want RaceRoom's own feel |
 | **Master Gain**, **Steering Rack Gain**, **Game FFB Gain** | Strength | Steering Scale, Strength Margin and Car Strength are LMU-only |
 | **Steering Smoothing** | Smooths a grainy feel in RaceRoom's force | Off keeps it raw; the delay is shown |
 | **Understeer Smoothing**, **Understeer Release** | Smoother lightening as grip goes and as it returns | Lower is quicker |

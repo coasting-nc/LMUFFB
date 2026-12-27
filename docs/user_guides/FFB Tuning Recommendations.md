@@ -14,7 +14,7 @@
 
 The [troubleshooting guide](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu) explains what each LMU setting changes with FFB-HUB.
 
-**RaceRoom:** turn off RaceRoom's force feedback (or set its FFB Strength to 0 %) and keep the app's **Steer Torque Source** on **Steering Rack**.
+**RaceRoom:** keep your usual force feedback settings. With the app's **Steer Torque Source** on **Steering Rack** (recommended) they do not change what you feel. If two forces seem to fight, [turn RaceRoom's force feedback off](ffb_troubleshooting_guide.md#the-wheel-feels-like-two-forces-are-fighting).
 
 ### Your wheel's own software (Pit House, Fanatec, Simucube, Simagic, G HUB and others)
 
@@ -118,7 +118,7 @@ Too much boost makes the wheel feel like a brick and hides the pull; too much pu
 
 RaceRoom support came after most of these guides were written, and its built-in profiles are still being improved. The same approach works: set up the game and the wheel once, try the built-ins, then adjust a few sliders.
 
-**Set up once:** turn off RaceRoom's own force feedback (or set its FFB Strength to 0 %), keep **Steer Torque Source** on **Steering Rack**, and see [your wheel's own software](#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others).
+**Set up once:** keep **Steer Torque Source** on **Steering Rack**, and see [your wheel's own software](#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others).
 
 **Choose a built-in** (RaceRoom has its own; values do not carry over from LMU):
 

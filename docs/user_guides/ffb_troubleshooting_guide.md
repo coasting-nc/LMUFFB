@@ -17,13 +17,13 @@ Find your question below and try the answer. Each answer says what to change fir
 
 | Topic | Questions |
 | --- | --- |
-| [Setting up](#setting-up) | Which wheels and games work, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
-| [Strength](#strength) | Too heavy, too light, far too heavy after installing, Master Gain or Steering Scale, less strength without losing detail, strong or weak wheel, crashes hit too hard, one car feels different |
+| [Setting up](#setting-up) | Which wheels and games work, online races and whether the app changes the car, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
+| [Strength](#strength) | Too heavy, too light, far too heavy after installing, Master Gain or Steering Scale, less strength without losing detail, strong or weak wheel, crashes hit too hard, one car feels different, too much centring in long fast corners |
 | [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
-| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights or corner exits, wheel sways on bumpy straights in RaceRoom, high-speed shake |
+| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights or corner exits, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner |
 | [Braking](#braking) | Too much vibration under braking, ABS shake, heavy at turn-in, locking the wheels |
 | [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in, iRacing feel |
-| [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel, no gear-shift knock, dips and bumps not felt |
+| [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel, no gear-shift knock, dips and bumps not felt, little difference to LMU's own force |
 | [Messages from the app](#messages-from-the-app) | "LMU steering signal is not changing", "Windows offers no force feedback", 100 Hz notice, going back from 400 Hz to 100 Hz, Plugin Mask not found, fewer than 400 updates |
 | [The app window](#the-app-window) | Too many options, overlays flicker, window too small or too large, window opens on the wrong monitor, button bindings do nothing |
 | [Profiles, updates and logs](#profiles-updates-and-logs) | A profile for each car, sharing profiles, a profile from a video feels dead or too strong, older videos and guides, updating, a profile feels different after an update, recording a log, how long a log should be |
@@ -33,10 +33,16 @@ Find your question below and try the answer. Each answer says what to change fir
 
 ### Does FFB-HUB work with my wheel and my game?
 
-- **Wheels:** FFB-HUB works with force feedback wheels that Windows recognises, from a Logitech G29, G920 or G923 to strong direct-drive bases. For a weaker wheel, start with [these settings](#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light).
+- **Wheels:** FFB-HUB works with force feedback wheels that Windows recognises, from a Logitech G29, G920 or G923 to strong direct-drive bases. It does not work with gamepads such as an Xbox controller. For a weaker wheel, start with [these settings](#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light).
 - **Wheel software** (Pit House, SimPro Manager, Fanatec and others): FFB-HUB does not need it to be open. Your wheel may need it to load its own settings. See [which of its effects to turn off](#should-i-turn-off-my-wheelbase-softwares-effects).
 - **Games:** Le Mans Ultimate and RaceRoom, on Windows. Other games and Linux are not supported.
 - **VR:** works. FFB-HUB's on-screen messages do not show in the headset, so bind **Master Gain** to wheel buttons to change the strength while driving.
+
+### Does FFB-HUB change the car or its grip? Can I use it online?
+
+**No, it does not change the car.** FFB-HUB changes only what you feel in the wheel. The car, its tyres and its grip stay exactly as the game makes them, so no setting in the app gives you more grip on cold tyres. There is also no option to switch off the vibration of flat-spotted tyres.
+
+You can use it online as well as offline. If your league has rules about extra software, ask its organisers. The [README](../../README.md#faq) says why we do not see it as an unfair advantage.
 
 ### My wheel disconnects while driving
 
@@ -145,7 +151,11 @@ To drive with LMU's own force feedback again, close FFB-HUB and then start LMU. 
 
 ### Should I turn off my wheelbase software's effects?
 
-**Yes, mostly.** Turn off or set low your wheelbase software's own extras: detail or texture boost, damper, friction, inertia, and its smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. It can also make the wheel less grainy: a MOZA R5 driver got clearly more detail and lost the grain by setting all of Pit House's own effects to 0. If your wheel feels grainy with everything off, add a little damper in the wheel's software.
+**Yes, mostly.** Turn off or set low your wheelbase software's own extras: detail or texture boost, damper, friction, inertia, and its smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. It can also make the wheel less grainy: a MOZA R5 driver got clearly more detail and lost the grain by setting all of Pit House's own effects to 0.
+
+If a problem appears with everything off, fix it in FFB-HUB first, because its controls keep more of the detail:
+- **Grainy road:** see [the road feels grainy](#the-road-feels-grainy-especially-with-lmu-at-400-hz).
+- **The wheel swings by itself:** try **Shake Guard** or a little **Smart Hands-off Protection** (General tab). If it still swings, add a little damper in the wheel's software.
 
 ## Strength
 
@@ -182,6 +192,10 @@ Raise **Master Gain** to about 80–100 %. Higher values add weight in normal co
 **In RaceRoom,** change **Car Steering Strength** for that car (Front Axle tab or the Easy view, also while driving, or with a wheel button). Every car starts at 100 %, the strength RaceRoom gives it, and a higher value makes the steering heavier. It changes the steering only; kicks, slides and vibrations keep their strength. The app remembers it for that car on your computer, for every profile. If **all** cars feel too heavy or too light, use **Master Gain** instead.
 
 **In LMU,** each car starts at a similar strength automatically. If one car still feels different, change **Car Steering Strength** for that car (Front Axle tab or the Easy view, also while driving, or with a wheel button). 100 % is the automatic strength, and a higher value makes the steering heavier. (In versions before this change the slider worked the other way round; your cars keep the strength you gave them.) The app remembers it for that car on your computer, for every profile. If **all** cars feel too heavy or too light, use **Master Gain** instead.
+
+### The wheel pulls to the centre too much in long, fast corners
+
+Lower **Cornering Feel** first, in small steps (for example from 17 to 10 %): with e-Sports (smooth) it is the largest cue in these corners. If it is still too much, lower **SoP Self-Aligning Torque Strength**, but keep some of it, because it also tells you about the rear. If the wheel is too heavy in every corner, lower **Master Gain** instead.
 
 ### Crashes hit the wheel too hard
 
@@ -265,6 +279,10 @@ If it still sways after that, please send us a log of a few laps and tell us you
 ### The wheel shakes in a straight line at very high speed (for example in a Hypercar)
 
 Raise **Activation Threshold** under Rotation Kick (Cornering and Rear Axle tab), or lower **Rotation Kick**. With a threshold of 0 the kick reacts to the smallest movements at high speed.
+
+### The wheel pulses or twitches in one slow, tight corner
+
+For example in the last chicane at Spa, a few pulses a second while you hold a lot of steering. Turn on **Game Force Only** and drive the corner again. If the pulsing is still there, it comes from the car in LMU, not from an FFB-HUB effect. In recordings of the McLaren LMGT3 from two drivers it was much stronger on the laps with the slowest entry and the most steering, so try braking a little earlier and turning the wheel less. A higher **Master Gain** makes it only as much stronger as everything else.
 
 ### The wheel wobbles on banking or fast corners after I changed the Braking Kick
 
@@ -390,6 +408,15 @@ If you shift with paddles and still feel nothing, please [send a log](#how-do-i-
 - **Bumps and road surface:** raise **Road Details** (Vibrations tab).
 - **Your wheel's own software** can hide both: a low overall strength, strong smoothing, or an equalizer that lowers the higher bands.
 
+### I feel little difference to LMU's own force feedback
+
+At the same overall weight, the built-ins feel similar in steady corners, and the road can feel a little smoother. The differences are in short moments. First check that your wheel's own software does not hide them: a flat equalizer, and [smoothing, inertia, damper and friction low](#should-i-turn-off-my-wheelbase-softwares-effects). Then look for these:
+
+- **Accelerating out of a slow corner:** **Power Kick** gives a short push toward counter-steer as the rear tyres start to spin. Too faint? Raise **Power Kick Gain**.
+- **The rear sliding with the throttle closed:** **SoP Self-Aligning Torque** pulls toward counter-steer more and more as the rear goes. Raise it a little to feel it earlier. It also adds a little weight in corners.
+- **Braking hard:** **Lockup Vibration** builds up toward the braking limit. Too faint? Raise **Lockup Strength** in small steps.
+- **More road feel:** lower **Cornering Feel** a little, then raise **Master Gain** until the weight is right again.
+
 ### There is no lock-up vibration
 
 1. **Turn on Lockup Vibration** (Braking tab).
@@ -444,7 +471,7 @@ The setting is meant for apps that use LMU's data. We have not measured whether 
 
 ### The app has too many options
 
-Use the **Easy** view (switch at the top of the window): one page with the essential settings, where a few sliders each set several related settings. It opens by itself when you use a built-in profile. Switching views never changes a setting.
+Use the **Easy** view (switch at the top of the window; two small icons when the window is narrow or the profile row is folded): one page with the essential settings, where a few sliders each set several related settings. It opens by itself when you use a built-in profile. Switching views never changes a setting.
 
 ### Other programs' overlays (RaceLab, SimHub) flicker while FFB-HUB runs
 
@@ -540,7 +567,7 @@ Check your wheel's own software first. Its overall strength, equalizer, inertia,
 
 ### Which in-game settings should I use in RaceRoom?
 
-Turn off RaceRoom's force feedback (or set its FFB Strength to 0 %), and set the app's **Steer Torque Source** (Front Axle tab) to **Steering Rack** (recommended). RaceRoom's FFB settings then do not change what you feel; use **Steering Rack Gain** and **Master Gain** instead. **Game FFB** follows RaceRoom's own FFB settings.
+Keep the ones you have, and set the app's **Steer Torque Source** (Front Axle tab) to **Steering Rack** (recommended). RaceRoom's FFB settings then do not change what you feel, and you do not need to turn its force feedback off. If two forces seem to fight, see [this answer](#the-wheel-feels-like-two-forces-are-fighting). For the strength, use **Steering Rack Gain** and **Master Gain** instead. **Game FFB** follows RaceRoom's own FFB settings.
 
 ### The centre feels vague with Steering Rack
 
