@@ -14,13 +14,13 @@ LMUFFB is being renamed **FFB-HUB** as we expand support for additional racing s
 
 If you find this app useful, consider contributing to support ongoing development, bug fixes, and compatibility with more simulators.
 
-Some of the advantages of this app (with the right settings and a direct drive wheelbase) are:
+Some of the benefits of this app (with the right settings and a direct drive wheelbase) are:
 
 * Usually clearer FFB than with in-game FFB. Driving cues are easier to feel.
 * You can still get some FFB improvements even in lower-end wheels (G29, T300), or DDs at 3-5 Nm
 * Brake Feel and Understeer effects in RaceRoom
 * Brake Feel effect in LMU
-* For LMU, being able to catch power oversteer slides out of corners thanks to the Rotation Kick effects
+* For LMU, feeling power oversteer slides out of corners earlier, thanks to the Rotation Kick effects
 * For LMU, more noticeable detail at comfortable (lower) force levels, while with the game FFB you usually have to make the FFB very strong in order to feel details that remain very subtle.
 * FFB-HUB avoids having too strong FFB where it is not needed, and too weak when it is needed. The app gives a nicer, more balanced, more informative FFB experience.
 * Some drivers describe the improvement in FFB that you can achieve with this app as much greater than the differences between direct drive wheelbases.
@@ -112,10 +112,10 @@ The window opens in **Easy** when you use a built-in profile: one page with the 
 | **e-Sports (smooth)** | • The default, and where new users start<br>• Like **e-Sports**, with **Steering Force Response** on Responsive for a smoother road and **Kerb Softening (Preview)** at 100 % for softer hits on kerbs<br>• A very small cost in quickness against e-Sports | e-Sports' early cues without the grain and the sharp kerb hits. |
 | **e-Sports (smooth) v2 (Preview)** | • Like **e-Sports (smooth)**, but lighter in corners, with stronger lock-up vibration and a firmer **Power Kick**<br>• A preview: tell us which of the two you prefer | For drivers who find **e-Sports (smooth)** heavy in corners, or want to notice a lock-up sooner. |
 | **Clear Cues All-Round** | • For every car (the default until 0.8.283)<br>• Clear rear and rotation cues from **Cornering Feel**, **SoP Self-Aligning Torque** and the kicks<br>• Clear **Cornering Weight** and **Brake Feel**, light **Direction Change Weight**<br>• A light **Lock-up Vibration** that never covers the steering<br>• Off: **Understeer Effect**, **Center Feel**, ABS and surface vibrations | Clear cues on a calm base, without clipping at 12 Nm. |
-| **Pure Cornering** | • The most direct and raw<br>• Strongest **Cornering Feel** and a firm **SoP Self-Aligning Torque**<br>• **Direction Change Weight**, like Clear Cues All-Round<br>• The earliest **Rotation Kick** and strongest **Power Kick** (as in e-Sports)<br>• Off: **Understeer Effect**, **Brake Feel**, **Smart Hands-off Protection** and all added vibrations (lock-up, ABS, slide) | What the car does in corners, with nothing added on top. |
+| **Pure Cornering** | • The most direct and raw<br>• Strongest **Cornering Feel** and a firm **SoP Self-Aligning Torque**<br>• **Direction Change Weight**, like Clear Cues All-Round<br>• The earliest **Rotation Kick** and strongest **Power Kick** (as in e-Sports)<br>• Off: **Understeer Effect**, **Brake Feel**, **Smart Hands-off Protection (Preview)** and all added vibrations (lock-up, ABS, slide) | What the car does in corners, with nothing added on top. |
 | **e-Sports** | • The quickest response: no setting adds delay between the car and your wheel<br>• Built on Clear Cues All-Round, with stronger rear and rotation cues from **SoP Self-Aligning Torque** and the kicks (as strong as in Pure Cornering)<br>• **Steering Force Response** on Direct: the road can feel a little grainier; Responsive smooths it at a very small cost in quickness<br>• Clear **Cornering Weight** and **Brake Feel**, a light **Lock-up Vibration**<br>• Off: **Understeer Effect**, **Center Feel**, ABS and surface vibrations | The earliest cues, for drivers who want every reaction as soon as possible. Set LMU to 400 Hz and keep your wheelbase software's smoothing low. |
 | **Immersive** | • **e-Sports (smooth)** with **Engine Vibration** and **Gear Shift** on<br>• The rest as **e-Sports (smooth)** | For drivers who want to feel the engine and the gear changes. Lower **Gear Shift** if the knocks feel too strong. |
-| **Balanced Feel** | • The all-round profile<br>• Medium **Cornering Feel** with **Cornering Feel Boost (Slide)**<br>• The strongest **Brake Feel**<br>• A clear **Understeer Effect** and a noticeable **Slide Rumble**<br>• Moderate kicks, light smoothing, some **Kerb Calming** and light **Smart Hands-off Protection**<br>• Off: lock-up and ABS vibrations | Every cue present at a moderate level, a little softer than Pure Cornering. |
+| **Balanced Feel** | • The all-round profile<br>• Medium **Cornering Feel** with **Cornering Feel Boost (Slide)**<br>• The strongest **Brake Feel**<br>• A clear **Understeer Effect** and a noticeable **Slide Rumble**<br>• Moderate kicks, light smoothing and some **Kerb Calming**<br>• Off: lock-up and ABS vibrations | Every cue present at a moderate level, a little softer than Pure Cornering. |
 | **Clean Steering + Lock-Up** | • The braking profile<br>• **Lock-up Vibration** and **ABS Pulse** both on<br>• Strong **Cornering Feel** (slightly smoothed)<br>• The strongest **SoP Self-Aligning Torque**, **Braking Kick** and **Cornering Weight**<br>• Some **Brake Feel** and a clear **Understeer Effect**<br>• Off: **Power Kick**<br>• Slightly lower Steering Scale and Master Gain than the others | Steering-led, with clear feedback when you brake hard or lock a tyre. |
 | **Clean Steering** | • Mostly the car's own steering force<br>• Light **Cornering Feel**, **SoP Self-Aligning Torque**, **Understeer Effect** and **Brake Feel**<br>• A small **Power Kick**<br>• Off: **Braking Kick** and all added vibrations | Clean and steering-led, with few added effects. |
 | **Minimalist Steering** | • The calmest<br>• The weakest **Cornering Feel**, **SoP Self-Aligning Torque** and **Understeer Effect**<br>• The strongest **Kerb Calming** and the most smoothing<br>• A light **Slide Rumble** and light **Cornering Weight**<br>• Off: **Brake Feel**<br>• Vibrations a little quieter overall | Smooth and calm, with soft kerbs. |
@@ -200,19 +200,6 @@ The most common questions:
 -   **Sharing profiles:** use **Export** and **Import** in the profile bar.
 -   **Any other issue:** [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues) with a log (see "Recording a log" above), or post in the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/).
 ## FAQ
-
-**Q: Does the app constitute an unfair advantage ("cheating")?**
-
-**A:** No. Multiple wheelbase manufacturers already provide or are implementing telemetry-based force feedback (including VNM, Simucube, and Simagic). By the same logic, those would constitute an "unfair advantage" too.
-
-Additionally, bassshakers/transducers, active pedals, motion platforms, and other simracing equipment also give similar additional telemetry-based information (tire lockup, wheelspin, car behavior, etc.), and are not considered an unfair advantage either.
-
-The app allows everybody to have the option of having additional telemetry-based feedback information, not just the owners of expensive equipment or particular wheelbases.
-
-**Q: Does the app have an option to remove the feeling of flatspots vibrations from FFB? Is that an unfair advantage?**
-
-**A:** No. The app used to have an option to soften one chosen vibration, like the similar option in Simucube's and other wheelbase software, so it was a legitimate feature. Despite its name ("Flatspot Suppression"), it did not target flat spots, and early testing showed it had no noticeable effect. It has been removed from the app.
-
 
 **Q: Kerbs feel very strong. What can I change?**
 
