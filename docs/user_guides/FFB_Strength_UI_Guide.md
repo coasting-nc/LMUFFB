@@ -23,7 +23,7 @@ These sliders use the **Effective scale** in **General → FFB Scaling → Advan
 
 ## Recommended order
 
-1. Set **Wheelbase Max Torque** to the maximum your wheel really gives (**Tools > Your Wheel...** helps). With the default Shaft Torque source, LMU's own FFB settings do not change what you feel.
+1. Set **Wheelbase Max Torque** to the maximum your wheel really gives (**Tools > Quick Setup: Your Wheel...** helps). With the default Shaft Torque source, LMU's own FFB settings do not change what you feel.
 2. Choose the steering source: **Shaft Torque** (the default; LMU's FFB settings do not change it) or **In-Game FFB** (LMU's own force feedback, after LMU's FFB settings).
 3. Set **Master Gain** to a comfortable overall strength.
 4. Adjust **Global Vibrations Strength** until the vibrations feel right compared with the steering.
@@ -36,7 +36,7 @@ The built-in profiles use the same share of your wheel's maximum torque on every
 
 | Built-in profile | Master Gain as shipped | 5 Nm wheel | 25 Nm wheel |
 | --- | ---: | ---: | ---: |
-| e-Sports (smooth), Clear Cues All-Round, e-Sports, Immersive | 40 % | 80–100 % | about 28 % |
+| e-Sports (smooth), its v2 (Preview), Clear Cues All-Round, e-Sports, Immersive | 40 % | 80–100 % | about 28 % |
 | Balanced Feel, Pure Cornering | 44 % | 80–100 % | about 31 % |
 
 On a 25 Nm wheel that is about 30 % lower; drivers on strong wheels settled at about 5 Nm at the heaviest steering. On a 5 Nm wheel it is about 2 to 2½ times the shipped value; higher values make the hardest corners go flat at the wheel's limit. Within GT3, switching cars needs no strength change.

@@ -36,7 +36,7 @@ Before doing any physics tuning, you must tell FFB-HUB the exact limits of your 
 * **What it does:** Represents the absolute peak physical torque your motor can produce in Newton-meters (Nm).
 * **Tuning action:** 
   * Set this slider to match your wheelbase's manufacturer specifications (e.g., `4.3` for a Thrustmaster T300, `8.0` for a Fanatec CSL DD, `15.0` for a Simagic Alpha, `25.0` for a Simucube 2 Pro).
-  * If you lowered the strength in the wheel's own software, enter less: 25 Nm at 60 % is 15 Nm. **Tools > Your Wheel...** asks both and works it out.
+  * If you lowered the strength in the wheel's own software, enter less: 25 Nm at 60 % is 15 Nm. **Tools > Quick Setup: Your Wheel...** asks both and works it out.
   * **CRITICAL:** Do **not** inflate or deflate this value to adjust overall steering weight. Keep it physically accurate. 
 
 ### Invert FFB Signal

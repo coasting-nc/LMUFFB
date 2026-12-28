@@ -11,7 +11,7 @@ Vibrations such as road texture, ABS and slide rumble follow Steering Scale too,
 
 ### Setting it up
 
-* Look up your wheelbase's maximum torque (for example Fanatec CSL DD 8 Nm, Simagic Alpha Mini 10 Nm, Simucube 2 Pro 25 Nm) and set **Wheelbase Max Torque** to that value. If you lowered the strength in the wheel's own software, enter less: 25 Nm at 60 % is 15 Nm. **Tools > Your Wheel...** works it out.
+* Look up your wheelbase's maximum torque (for example Fanatec CSL DD 8 Nm, Simagic Alpha Mini 10 Nm, Simucube 2 Pro 25 Nm) and set **Wheelbase Max Torque** to that value. If you lowered the strength in the wheel's own software, enter less: 25 Nm at 60 % is 15 Nm. **Tools > Quick Setup: Your Wheel...** works it out.
 * Adjust **Steering Scale** to taste.
 
 ### Older profiles

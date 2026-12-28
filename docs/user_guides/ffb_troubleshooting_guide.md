@@ -1,6 +1,6 @@
 # FFB-HUB troubleshooting: questions and answers
 
-> Updated December 2026 (FFB-HUB 0.8.323). Written mostly for Le Mans Ultimate (LMU); RaceRoom answers are marked, and [RaceRoom](#raceroom) collects the differences. RaceRoom's built-in profiles are still being improved.
+> Updated December 2026 (FFB-HUB 0.8.400). Written mostly for Le Mans Ultimate (LMU); RaceRoom answers are marked, and [RaceRoom](#raceroom) collects the differences. RaceRoom's built-in profiles are still being improved.
 
 Find your question below and try the answer. Each answer says what to change first and what to try next. To see what a control does in detail, look it up in the [guide to every effect](ffb_effects.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
 
@@ -215,7 +215,7 @@ Some drivers have reported weaker steering, or none, after pit stops or after th
 
 ### I lowered the strength in my wheel's own software. What do I enter as Wheelbase Max Torque?
 
-What your wheel gives with that setting: a 25 Nm wheel at 60 % gives 15 Nm. **Tools > Your Wheel...** asks for both numbers and works it out. Do it again when you change the strength in the wheel's software. This is used in Le Mans Ultimate; RaceRoom does not need it.
+What your wheel gives with that setting: a 25 Nm wheel at 60 % gives 15 Nm. **Tools > Quick Setup: Your Wheel...** asks for both numbers and works it out. Do it again when you change the strength in the wheel's software. This is used in Le Mans Ultimate; RaceRoom does not need it.
 
 ### I set Wheelbase Max Torque higher to get more headroom, and the effects became weak
 

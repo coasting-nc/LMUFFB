@@ -1,6 +1,6 @@
 # FFB-HUB tuning recommendations: how to find a feel you like
 
-> Updated December 2026 (FFB-HUB 0.8.323). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
+> Updated December 2026 (FFB-HUB 0.8.400). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
 
 **Short version:** set the game up as below, try the built-in profiles first, adjust a few sliders in the Easy view, and only then fine-tune single effects with the help of the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). You do not need to build a profile from zero: that takes many hours and is rarely better than a built-in with a few changes.
 
@@ -49,6 +49,7 @@ At least one built-in should already feel good. Drive a few laps with each candi
 | If you want… | Try |
 | --- | --- |
 | A good all-round start (the default) | **e-Sports (smooth)** |
+| The same, but lighter in corners, with stronger lock-up vibration and a firmer **Power Kick** | **e-Sports (smooth) v2 (Preview)** |
 | The quickest, rawest feel, every road detail | **e-Sports** |
 | Clear cues on a calm base | **Clear Cues All-Round** |
 | Cornering information with nothing added on top | **Pure Cornering** |
