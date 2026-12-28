@@ -18,7 +18,7 @@ Before adjusting any sliders, you must clear out all pre-configured effects so y
    * **All Vibrations & Textures** (Road, Slide, Spin, Scrub, Bottoming, ABS, Lockups): `0%` or `Disabled`.
    * **Car-motion cues** (Cornering Feel, Cornering Weight, SoP Self-Aligning Torque, Rotation Kick, Braking Kick, Power Kick): `0%` or `0.00`.
    * **Steering Smoothing**: `0.000 s`.
-   * **Smart Hands-off Protection**: `0%` or `0.00`.
+   * **Smart Hands-off Protection (Preview)**: `0%` or `0.00`.
    * **Stationary Damping**: `0%` or `0.00`.
 4. In **Le Mans Ultimate (Game Settings)**:
    * With the default Shaft Torque source, LMU's own FFB settings do not change what you feel; leave them as you like. See [what each LMU setting changes](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu).
@@ -118,13 +118,13 @@ This step calibrates how you feel the front tires losing grip when you enter a c
 
 ### How They Interact:
 * **Cornering Feel** builds weight as you load the car into a corner, giving you the sensation of the car leaning on its tyres.
-* **SoP Self-Aligning Torque** is the active "pull" that rotates the wheel *in the direction of the slide* (counter-steer) the moment the rear tires slip.
+* **SoP Self-Aligning Torque** is the pull toward counter-steer that you feel as the rear tyres start to slide.
 * **Cornering Feel Boost (Slide)** increases the weight of the steering wheel *during* the slide. It provides the sustained resistance needed to hold a slide, reflecting the inertia of the car's weight swinging out.
 
 ```
 Rear Axle Slide
  1. Rear Steps Out  ──>  2. Self-Aligning Torque  ──>  3. Cornering Feel Boost (Slide)
- (Rotation Kick Impulse)      (Active Counter-Steer Pull)   (Sustained Weight of the Slide)
+ (Rotation Kick Impulse)      (Counter-Steer Pull)          (Sustained Weight of the Slide)
 ```
 
 ### 1. Cornering Feel
@@ -135,12 +135,12 @@ Rear Axle Slide
   * **Too Low:** You lose the sense of the car's weight, making it feel floaty and detached from the road.
 
 ### 2. SoP Self-Aligning Torque
-* **What to feel for:** The wheel actively pulling itself to counter-steer when the rear slides.
+* **What to feel for:** A pull toward counter-steer when the rear slides.
 * **Tuning action:**
   * Initiate a small slide on corner exit.
-  * Increase **SoP Self-Aligning Torque** in increments of `0.1` until the wheel naturally "catches" itself in your hands without you having to manually throw it into a counter-steer.
+  * Increase **SoP Self-Aligning Torque** in increments of `0.1` until you clearly feel the pull toward counter-steer when the rear slides.
   * **Too High:** The wheel snaps violently out of your hands at the slightest hint of rotation, making the car twitchy and hard to drive smoothly.
-  * **Too Low:** You have to manually steer the car into a counter-steer during a slide, resulting in delayed reactions and spins.
+  * **Too Low:** The pull is too faint to notice, so you feel the slide late.
 
 ### 3. Cornering Feel Boost (Slide)
 * **What to feel for:** The physical effort required to hold the wheel steady *during* a slide.
@@ -247,14 +247,13 @@ Now that the core physics, weight, and rotation cues are set up, you can overlay
 
 The final step is to apply safety damping so the wheel is comfortable to use and does not shake violently when you let go.
 
-### 1. Smart Hands-off Protection (Gyro Damping)
+### 1. Shake Guard
 * **Where to find it:** `General` -> `Oscillation Prevention & Safety`
-* **What it does:** Smartly dampens the wheel when you let go on a straightaway, preventing violent tank-slappers. It automatically fades out during active cornering.
+* **What it does:** Calms **Cornering Feel** and the rear cues only while the wheel shakes by itself.
 * **Tuning action:**
-  * Drive down a long straight at high speed, then momentarily let go of the wheel.
-  * If the wheel begins to wobble and oscillate violently, increase **Smart Hands-off Protection** in increments of `5%` until the wheel immediately self-stabilizes when released.
-  * **Too High:** The steering feels muddy, sluggish, and artificially heavy, masking fine road textures during cornering.
-  * **Too Low:** Letting go of the wheel on a straightaway or during a crash will cause it to spin violently back and forth.
+  * Keep your hands on the wheel at speed: most wheels swing when released.
+  * If the wheel still shakes on fast straights or when leaving fast corners, turn on **Shake Guard**.
+  * **Smart Hands-off Protection (Preview)** in the same place is still a preview: leave it at `0%`.
 
 ### 2. Stationary Damping
 * **What it does:** Dampens the wheel *only* when the car is stopped.

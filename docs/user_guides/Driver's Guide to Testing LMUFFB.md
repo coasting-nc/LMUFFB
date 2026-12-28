@@ -46,7 +46,7 @@ The weight should fall away progressively, like a real tyre giving up, rather th
 ### 2. Oversteer (rear grip loss)
 
 **What is it?** The rear tyres are sliding. The back of the car is trying to overtake the front.
-**The goal:** the wheel should **pull** against the turn (counter-steer), as if it wants to fix the slide for you.
+**The goal:** the wheel should **pull** against the turn (counter-steer), so you feel which way to steer.
 
 **Quick setup:** load the profile **"Guide: Oversteer (Rear Grip)"**.
 
@@ -163,23 +163,10 @@ The texture should start only when the tyres actually slide, not in normal corne
 
 ---
 
-### 7. Smart Hands-off Protection (stability)
+### 7. Smart Hands-off Protection (Preview)
 
-**What is it?** A resistance against fast steering movements that grows with speed.
-**The goal:** to stop the wheel from oscillating on its own at speed (for example if you loosen your grip), and to give the steering a fluid feel at high speed.
-
-**Quick setup:** load the profile **"Guide: Gyroscopic Damping"**.
-
-**Extreme car setup:**
-*   **Aero:** **minimum (low drag)**, for the highest top speed.
-*   **Caster:** **maximum**, which makes the self-centring strong and the need for damping obvious.
-
-**The test:**
-1.  **Standing still:** in the pits, wiggle the wheel left and right. It should feel light and easy.
-2.  **At speed:** drive down the straight at **250 km/h**.
-3.  **The wiggle:** make small, quick left-right movements.
-    *   *The cue:* the wheel feels **thick** or **viscous** and resists the quick movements.
-    *   *Check:* turn slowly and it feels lighter; turn fast and it fights you.
+**What is it?** A resistance that comes in only when the wheel swings back and forth by itself at speed.
+**This is a preview:** it does not always stop the swing, so there is no test for it here. Leave it at 0, and try **Shake Guard** if the wheel shakes by itself on fast straights.
 
 ---
 
@@ -243,12 +230,12 @@ The texture should start only when the tyres actually slide, not in normal corne
 
 ---
 
-### 🛠️ Troubleshooting cheat sheet
+### 🛠️ Troubleshooting quick reference
 
 | Symptom | Likely cause | Fix |
 | :--- | :--- | :--- |
 | **Wheel feels dead or numb in corners** | Too little cornering weight, or Understeer Effect too strong. | Raise **Cornering Feel**. Lower **Understeer Effect**. |
-| **Wheel oscillates left-right on straights** | Too much Min Force, or too little damping. | Lower **Min Force**. Raise **Smart Hands-off Protection**. |
+| **Wheel oscillates left-right on straights** | Too much Min Force, or too little damping. | Lower **Min Force**. Turn on **Shake Guard**. |
 | **Wheel pulls the wrong way in a slide** | Force direction inverted. | Check **Invert FFB Signal**; if that is correct, report it with a log. |
 | **No road feel over kerbs** | Road texture too low. | Raise **Road Details**. |
 | **Effects feel on/off ("digital")** | The total force hits your wheel's maximum. | Lower **Master Gain**. |

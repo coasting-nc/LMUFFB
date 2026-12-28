@@ -102,7 +102,7 @@ If you enjoy tuning and want to understand each effect on its own, you can build
 4. **The rear:** **SoP Self-Aligning Torque** for the pull toward counter-steer, then **Rotation Kick**, **Braking Kick** and **Power Kick** for the early warnings. Keep the kicks short and sharp.
 5. **Braking:** **Brake Feel**, then **Lockup Vibration**.
 6. **Textures:** **Road Details**, **Slide Rumble**, **Spin Vibration**, and engine and gear shifts if you like them.
-7. **Refinement:** kerbs (**Kerb Softening**, **Steering Force Response**), grain (**Grain Smoothing**), and stability (**Shake Guard** or **Smart Hands-off Protection**) only if the wheel shakes by itself.
+7. **Refinement:** kerbs (**Kerb Softening**, **Steering Force Response**), grain (**Grain Smoothing**), and stability (**Shake Guard**) only if the wheel shakes by itself.
 
 The [step-by-step tuning guide](step_by_step_tuning_guide.md) and [Dalking's video](https://www.youtube.com/watch?v=qAvCqoPBkys) walk through this approach in detail.
 

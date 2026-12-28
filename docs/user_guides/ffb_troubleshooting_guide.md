@@ -1,6 +1,6 @@
 # FFB-HUB troubleshooting: questions and answers
 
-> Updated December 2026 (FFB-HUB 0.8.400). Written mostly for Le Mans Ultimate (LMU); RaceRoom answers are marked, and [RaceRoom](#raceroom) collects the differences. RaceRoom's built-in profiles are still being improved.
+> Updated December 2026 (FFB-HUB 0.8.401). Written mostly for Le Mans Ultimate (LMU); RaceRoom answers are marked, and [RaceRoom](#raceroom) collects the differences. RaceRoom's built-in profiles are still being improved.
 
 Find your question below and try the answer. Each answer says what to change first and what to try next. To see what a control does in detail, look it up in the [guide to every effect](ffb_effects.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
 
@@ -17,10 +17,10 @@ Find your question below and try the answer. Each answer says what to change fir
 
 | Topic | Questions |
 | --- | --- |
-| [Setting up](#setting-up) | Which wheels and games work, online races and whether the app changes the car, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
+| [Setting up](#setting-up) | Which wheels and games work, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Windows deletes the download or reports a virus or Trojan, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
 | [Strength](#strength) | Too heavy, too light, far too heavy after installing, Master Gain or Steering Scale, less strength without losing detail, strong or weak wheel, crashes hit too hard, one car feels different, too much centring in long fast corners |
 | [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
-| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights or corner exits, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner |
+| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights, on corner exits or when it returns to the centre, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner |
 | [Braking](#braking) | Too much vibration under braking, ABS shake, heavy at turn-in, locking the wheels |
 | [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in, iRacing feel |
 | [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel, no gear-shift knock, dips and bumps not felt, little difference to LMU's own force |
@@ -35,14 +35,8 @@ Find your question below and try the answer. Each answer says what to change fir
 
 - **Wheels:** FFB-HUB works with force feedback wheels that Windows recognises, from a Logitech G29, G920 or G923 to strong direct-drive bases. It does not work with gamepads such as an Xbox controller. For a weaker wheel, start with [these settings](#i-have-a-weak-wheel-about-5-nm-or-a-belt-or-gear-wheel-and-the-built-ins-feel-light).
 - **Wheel software** (Pit House, SimPro Manager, Fanatec and others): FFB-HUB does not need it to be open. Your wheel may need it to load its own settings. See [which of its effects to turn off](#should-i-turn-off-my-wheelbase-softwares-effects).
-- **Games:** Le Mans Ultimate and RaceRoom, on Windows. Other games and Linux are not supported.
+- **Games:** Le Mans Ultimate and RaceRoom, on Windows. Other games are not supported yet; more are planned. Linux is not supported.
 - **VR:** works. FFB-HUB's on-screen messages do not show in the headset, so bind **Master Gain** to wheel buttons to change the strength while driving.
-
-### Does FFB-HUB change the car or its grip? Can I use it online?
-
-**No, it does not change the car.** FFB-HUB changes only what you feel in the wheel. The car, its tyres and its grip stay exactly as the game makes them, so no setting in the app gives you more grip on cold tyres. There is also no option to switch off the vibration of flat-spotted tyres.
-
-You can use it online as well as offline. If your league has rules about extra software, ask its organisers. The [README](../../README.md#faq) says why we do not see it as an unfair advantage.
 
 ### My wheel disconnects while driving
 
@@ -120,6 +114,15 @@ One user with a Logitech G Pro had normal force with the Logitech rim, but none 
 
 The FFB-HUB folder is somewhere Windows does not let it write, for example inside `C:\Program Files`, or in a folder that a cloud service keeps in sync. **Move the whole FFB-HUB folder to a normal folder**, such as Documents or Downloads, and start it again.
 
+### Windows deletes the download, or says it contains a virus
+
+Your browser may say "Virus detected", or Windows Security may remove the zip and name a Trojan.
+
+1. **Do not press Allow, and do not turn off your protection.**
+2. Check where the file came from. Download FFB-HUB only from our [GitHub releases](https://github.com/coasting-nc/LMUFFB/releases) or our pages on Overtake.
+3. **Version 0.8.400 was withdrawn,** because Microsoft Defender removed its download. We believe this was a false detection. Use the [latest version](https://github.com/coasting-nc/LMUFFB/releases/latest) instead.
+4. **Any other version:** tell us the version, the name of the warning and your antivirus program, on [Discord](https://discord.gg/r52NvJJgjp) or [GitHub](https://github.com/coasting-nc/LMUFFB/issues).
+
 ### Windows (Smart App Control) blocks the app from starting
 
 Smart App Control only lets apps run that carry a signature it trusts, and it has no list of exceptions. We are working on this. Until then, the only way to run the app on that PC is to turn Smart App Control off (Windows Security > App & browser control > Smart App Control settings). On older Windows 11 versions it cannot be turned back on without resetting Windows; recent versions allow it. Decide for yourself whether you want that.
@@ -155,7 +158,7 @@ To drive with LMU's own force feedback again, close FFB-HUB and then start LMU. 
 
 If a problem appears with everything off, fix it in FFB-HUB first, because its controls keep more of the detail:
 - **Grainy road:** see [the road feels grainy](#the-road-feels-grainy-especially-with-lmu-at-400-hz).
-- **The wheel swings by itself:** try **Shake Guard** or a little **Smart Hands-off Protection** (General tab). If it still swings, add a little damper in the wheel's software.
+- **The wheel swings by itself:** try **Shake Guard** (General tab). If it still swings, add a little damper in the wheel's software.
 
 ## Strength
 
@@ -260,11 +263,13 @@ Lower **Kerb Softening** and **Kerb Calming** if you raised them, and set **Stee
 
 ### The wheel shakes by itself on fast straights, or jerks when leaving fast corners
 
+These steps also help when the wheel swings as it returns to the centre.
+
 1. Keep your hands on the wheel at speed: most wheels oscillate when released.
 2. Lower **Rotation Kick** (for example to 10–15 %) and **SoP Self-Aligning Torque**. In the Easy view, lower **Rear Step-out Cue** and **Kick Strength**.
 3. Lower **Cornering Feel** if it is high.
 4. Lower **Direction Change Weight** if the first degrees of turn-in also feel heavy.
-5. Try **Shake Guard** (General tab) or a little **Smart Hands-off Protection**: both calm the wheel only when it starts swinging by itself.
+5. Try **Shake Guard** (General tab): it calms the wheel only when it starts swinging by itself.
 
 ### In RaceRoom, the wheel sways or gets pushed at bumps on straights
 

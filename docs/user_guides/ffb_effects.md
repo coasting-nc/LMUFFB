@@ -1,6 +1,6 @@
 # Guide to every FFB-HUB effect and how to tune it
 
-> Updated December 2026 (FFB-HUB 0.8.400). Written for Le Mans Ultimate (LMU); [RaceRoom](#raceroom-only-controls) has its own section. Every control in the app also has a tooltip: hover over it.
+> Updated December 2026 (FFB-HUB 0.8.401). Written for Le Mans Ultimate (LMU); [RaceRoom](#raceroom-only-controls) has its own section. Every control in the app also has a tooltip: hover over it.
 
 This guide lists the controls in the order of the app's tabs. For each one it says what you feel, which way to move it, and what to watch out for. If you know what you want to fix but not which control to use, start with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
 
@@ -75,7 +75,7 @@ The **Easy** view (switch at the top of the window; two small icons when the win
 | **Strength Margin** | Steering, cues and vibrations lower, damping unchanged | Use it to make damping relatively stronger, or for headroom. Most built-in profiles use 0 % |
 | **Min Force** | Very small forces near centre made stronger | Only for wheels with a real dead zone (some belt and gear wheels). 0 on direct-drive wheels |
 | **Stationary Damping** | Resistance when stopped or slow; fades with speed | Raise if the wheel shakes or flops in the pits |
-| **Smart Hands-off Protection** | Steadies the wheel when it swings back and forth by itself at speed | Start low. It can resist quick corrections a little |
+| **Smart Hands-off Protection (Preview)** | Meant to steady the wheel when it swings back and forth by itself at speed | Leave at 0. It does not always stop the swing, and it can resist quick corrections a little. Try **Shake Guard** instead |
 | **Hands-off Smoothing** | How calmly hands-off protection reacts | Leave at the recommended 15 ms |
 | **Shake Guard**, **Guard Strength** | Calms Cornering Feel and the rear cues only while the wheel shakes by itself | Turn on if the wheel oscillates on fast straights or corner exits. Off by default |
 | **Center Feel**, **Fade**, **Center Feel Smoothing** | A little weight around centre, fading after a few degrees | Off in every built-in. Try LMU's 400 Hz first, then add a little if the centre still feels vague |
@@ -118,7 +118,7 @@ Shortcuts to the settings people change most (Brake Feel, Understeer Effect, SoP
 | **Cornering Feel** | The car's sideways load in the steering | Small amounts are usually enough. Too much can make the wheel oscillate on fast straights and corner exits, or feel muddy |
 | **Cornering Feel Smoothing**, **Cornering Feel Range** | Calmer Cornering Feel; how far it keeps building in hard corners | Smoothing adds delay |
 | **Direction Change Weight**, **Full Weight Angle** | Weight through quick left-right changes, building gradually off centre | Raise if quick corrections feel empty; raise the angle for a lighter first turn of the wheel |
-| **SoP Self-Aligning Torque** (Rear Align) | A pull toward counter-steer as the rear tyres start to slide | Raise to be guided into the catch. Too much can make the wheel swing on fast corner exits |
+| **SoP Self-Aligning Torque** (Rear Align) | A pull toward counter-steer as the rear tyres start to slide | Raise so you feel which way to steer. Too much can make the wheel swing on fast corner exits |
 | **Rear Align Version** | **Legacy** (default): warns a little earlier. **New (Preview)**: pulls as soon as the rear steps out and grows with the slide; steady corners feel lighter | Try both |
 | **Slide Pull** | New (Preview) only: how strongly a slide pulls | 1.00× as designed |
 | **Kerb Calming** | Mutes the rear cue on kerbs | Raise if kerbs pull the wheel left and right |
