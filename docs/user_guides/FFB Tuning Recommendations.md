@@ -30,8 +30,8 @@ Everything the app sends passes through your wheel's own software before you fee
 
 **MOZA Pit House:**
 - **Game Force Feedback Intensity** is the wheel software's strength, and Pit House's torque limit caps the strongest force (see the first point).
-- **FFB Effect Equalizer:** lowering its higher sliders turns down the fine vibrations: road texture, slide rumble, kerbs and the app's other vibration cues. Start with it flat (all at 100 %) and use the app's own sliders for these cues.
-- **Natural Inertia**, **Natural Damping** and **Natural Friction** add weight and slow the wheel. Start low; high Natural Inertia dulls the first moment of a slide.
+- **FFB Effect Equalizer:** lowering its higher sliders turns down the fine vibrations: road texture, slide rumble, kerbs and the app's other vibration cues. Start with it flat (all at 100 %) and use the app's own sliders for these cues. If your cockpit shakes or buzzes, keep the highest one or two sliders low: you lose only a little of the finest detail.
+- **Natural Inertia**, **Natural Damping** and **Natural Friction** add weight and slow the wheel. Start low; high Natural Inertia dulls the first moment of a slide. A little of them is a matter of taste: compare with 0 on the same corners and check whether you lose detail.
 - Pit House's own **ABS** and **gear-shift vibrations**: keep only one source for each (see above).
 
 **Fanatec, Simucube, Simagic, Logitech G HUB, Thrustmaster and others:** the same ideas apply. Look for the overall strength, any smoothing, damping, friction or inertia setting, and the program's own vibration effects.

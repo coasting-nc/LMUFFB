@@ -1,6 +1,6 @@
 PROPRIETARY FREEWARE LICENSE
 
-Copyright (C) 2026 lmuFFB Developer @ SimApps Mega Corp. All rights reserved.
+Copyright (C) 2025-2026 Erwin Moss. All rights reserved.
 
 This software ("Software") is currently provided as freeware for personal, non-commercial use. 
 

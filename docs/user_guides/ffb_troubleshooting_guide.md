@@ -17,10 +17,10 @@ Find your question below and try the answer. Each answer says what to change fir
 
 | Topic | Questions |
 | --- | --- |
-| [Setting up](#setting-up) | Which wheels and games work, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
+| [Setting up](#setting-up) | Which wheels and games work, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
 | [Strength](#strength) | Too heavy, too light, far too heavy after installing, Master Gain or Steering Scale, less strength without losing detail, strong or weak wheel, crashes hit too hard, one car feels different, too much centring in long fast corners |
 | [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
-| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights, on corner exits or when it returns to the centre, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner |
+| [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights, on corner exits or when it returns to the centre, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner, cockpit or rig shakes or buzzes |
 | [Braking](#braking) | Too much vibration under braking, ABS shake, heavy at turn-in, locking the wheels |
 | [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in, iRacing feel |
 | [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel, no gear-shift knock, dips and bumps not felt, little difference to LMU's own force |
@@ -114,10 +114,6 @@ One user with a Logitech G Pro had normal force with the Logitech rim, but none 
 
 The FFB-HUB folder is somewhere Windows does not let it write, for example inside `C:\Program Files`, or in a folder that a cloud service keeps in sync. **Move the whole FFB-HUB folder to a normal folder**, such as Documents or Downloads, and start it again.
 
-### Windows (Smart App Control) blocks the app from starting
-
-Smart App Control only lets apps run that carry a signature it trusts, and it has no list of exceptions. We are working on this. Until then, the only way to run the app on that PC is to turn Smart App Control off (Windows Security > App & browser control > Smart App Control settings). On older Windows 11 versions it cannot be turned back on without resetting Windows; recent versions allow it. Decide for yourself whether you want that.
-
 ### The wheel feels like two forces are fighting
 
 Something else is probably sending forces to the wheel too. A force that drops out every few seconds can have the same cause. Try these in order:
@@ -145,7 +141,12 @@ To drive with LMU's own force feedback again, close FFB-HUB and then start LMU. 
 
 ### Should I turn off my wheelbase software's effects?
 
-**Yes, mostly.** Turn off or set low your wheelbase software's own extras: detail or texture boost, damper, friction, inertia, and its smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. It can also make the wheel less grainy: a MOZA R5 driver got clearly more detail and lost the grain by setting all of Pit House's own effects to 0.
+**Start with them off or low, then add back what you like.** This covers detail or texture boost, damper, friction, inertia and smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. It can also make the wheel less grainy: a MOZA R5 driver got clearly more detail and lost the grain by setting all of Pit House's own effects to 0.
+
+**Damper, friction and inertia are a trade-off, and a matter of taste.** At 0 you may feel more detail. Some drivers prefer the calmer, heavier wheel that a little of them gives. To decide:
+1. Drive the same few corners with them at 0, then with your usual values.
+2. Notice the small things: road texture, the first moment of a slide, the vibration near the braking limit. Are they weaker with your values?
+3. Keep what you prefer: the detail or the feel. Very low values may make no difference you can notice, because your hands already steady the wheel.
 
 If a problem appears with everything off, fix it in FFB-HUB first, because its controls keep more of the detail:
 - **Grainy road:** see [the road feels grainy](#the-road-feels-grainy-especially-with-lmu-at-400-hz).
@@ -287,6 +288,17 @@ Put **Braking Kick Threshold** and **Unload Sens.** back to 1.0, as in the built
 ### Violent shaking or oscillation in general
 
 Lower **Master Gain** a little and check that **Wheelbase Max Torque** matches your wheel. Then lower the kicks and **SoP Self-Aligning Torque**. If it still happens on a built-in profile, record a log and report it.
+
+### My cockpit or rig shakes or buzzes
+
+Every rig has a buzz it picks up easily, and then even fine vibrations make it shake. First check that all bolts are tight. Then try one change at a time:
+
+1. **If your wheel's software has an equalizer** (for example MOZA Pit House), lower the highest slider first, then the next one, until the shaking stops. Keep the lower sliders up: they carry most of the road and the braking vibration. All sliders at 100 % is a starting point, not a must.
+2. **Mostly on kerbs:** in LMU, raise **Kerb Softening (Preview)** (Front Axle tab).
+3. **Also on normal road:** in LMU, raise **Grain Smoothing (Preview)** (Front Axle tab). It adds a little delay, shown under the slider.
+4. **Only when one of the app's vibrations is active:** lower that one, for example **Lockup Strength** (Braking tab) if it shakes under braking.
+
+If the wheel itself swings from side to side, these steps do not help: see [the wheel shakes by itself](#the-wheel-shakes-by-itself-on-fast-straights-or-jerks-when-leaving-fast-corners).
 
 ### The wheel shakes when stopped or at very low speed
 
