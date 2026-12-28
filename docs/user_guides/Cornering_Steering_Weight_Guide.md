@@ -1,5 +1,7 @@
 # Steering Scale
 
+> **Your safety:** a force feedback wheel can move suddenly and hurt you. Read [your safety](../../README.md#your-safety) first. This guide describes options and what they cost; what you try is your decision.
+
 Steering Scale sets how strong the steering, the car-motion cues and the vibrations of a profile feel together. Damping stays as it is. The value is a **percentage** of your wheel's maximum torque: 100% matches it. The app also shows the same value in Nm below the slider (Effective scale). Your saved profiles and button bindings keep working.
 
 Use **Master Gain** to make everything stronger or weaker. Set **Wheelbase Max Torque** to the maximum your wheel really gives; do not raise it to weaken the force.

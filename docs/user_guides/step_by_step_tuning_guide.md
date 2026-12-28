@@ -1,6 +1,10 @@
-# Step-by-Step Interactive FFB Tuning Guide
+# Step-by-step guide: build a profile from zero
 
-> **Read this first (December 2026):** this guide builds a profile from zero, one effect at a time. That takes many hours and is **not needed for a good feel**. Most drivers should start from a built-in profile (e-Sports (smooth) is the default), adjust a few sliders in the Easy view, and fix what remains with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). See the [tuning recommendations](FFB%20Tuning%20Recommendations.md). Use this guide only if you enjoy tuning and want to learn each effect on its own. It was written for LMU before RaceRoom support was added, and some values are from older versions.
+> Updated December 2026 (FFB-HUB 0.8.401).
+>
+> **Read this first:** this guide builds a profile from zero, one effect at a time. That takes many hours and is **not needed for a good feel**. Most drivers should start from a built-in profile (e-Sports (smooth) is the default), adjust a few sliders in the Easy view, and fix what remains with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). See the [tuning guide](FFB%20Tuning%20Recommendations.md). Use this guide only if you enjoy tuning and want to learn each effect on its own. It was written for LMU before RaceRoom support was added, and some of its values are only starting points.
+
+> **Your safety:** a force feedback wheel can move suddenly and hurt you. Read [your safety](../../README.md#your-safety) first. This guide describes options and what they cost; what you try is your decision.
 
 This guide is designed to help you set up and tune FFB-HUB from scratch. Because the app offers a highly sophisticated, physics-driven force feedback (FFB) engine, tuning too many sliders at once can quickly lead to a muddy, clipped, or confusing wheel feel. 
 
@@ -15,15 +19,15 @@ Before adjusting any sliders, you must clear out all pre-configured effects so y
 1. **Open FFB-HUB** and navigate to the **General** tab.
 2. We recommend creating a temporary preset named **`Tuning_Baseline`**. 
 3. Set all settings to their baseline "Flat Slate" values:
-   * **All Vibrations & Textures** (Road, Slide, Spin, Scrub, Bottoming, ABS, Lockups): `0%` or `Disabled`.
+   * **All vibrations** (road, slide, spin, bottoming, ABS, lock-up): `0%` or `Disabled`.
    * **Car-motion cues** (Cornering Feel, Cornering Weight, SoP Self-Aligning Torque, Rotation Kick, Braking Kick, Power Kick): `0%` or `0.00`.
    * **Steering Smoothing**: `0.000 s`.
    * **Smart Hands-off Protection (Preview)**: `0%` or `0.00`.
    * **Stationary Damping**: `0%` or `0.00`.
 4. In **Le Mans Ultimate (Game Settings)**:
    * With the default Shaft Torque source, LMU's own FFB settings do not change what you feel; leave them as you like. See [what each LMU setting changes](ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu).
-   * In your wheel's own software (for example MOZA Pit House, Fanatec, Simucube), choose its strength knowing what each choice gives: a high strength keeps the wheel's full range, a lower one caps the strongest force for safety (the choice is yours; start low and raise it step by step). Keeping its own smoothing, damping, inertia and equalizer close to neutral lets you feel each effect as the app sends it. See [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others).
-5. **Driving RaceRoom?** Start from **Game Force Base** instead of building a flat slate by hand, and see [RaceRoom in the tuning recommendations](FFB%20Tuning%20Recommendations.md#raceroom) for its built-ins and a shorter tuning order. The steps below name LMU controls; RaceRoom has no Steering Scale, Strength Margin or Car Strength (use **Master Gain**), and its own controls are listed in the [guide to every effect](ffb_effects.md#raceroom-only-controls).
+   * In your wheel's own software (for example MOZA Pit House, Fanatec, Simucube), choose its strength knowing what each choice gives: a high strength keeps the wheel's full range, a lower one lowers the strongest force, which many choose for safety (the choice is yours; start low and raise it step by step). Keeping its own smoothing, damping, inertia and equalizer close to neutral lets you feel each effect as the app sends it, but [the wheel then moves more freely](ffb_troubleshooting_guide.md#should-i-turn-off-my-wheelbase-softwares-effects), so lower the strength first. See [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others).
+5. **Driving RaceRoom?** Start from **Game Force Base** instead of building a flat slate by hand, and see [RaceRoom in the tuning guide](FFB%20Tuning%20Recommendations.md#raceroom) for its built-ins and a shorter tuning order. The steps below name LMU controls; RaceRoom has no Steering Scale, Strength Margin or Car Strength (use **Master Gain**), and its own controls are listed in the [guide to every effect](ffb_effects.md#raceroom-only-controls).
 
 ---
 
@@ -42,7 +46,7 @@ Before doing any physics tuning, you must tell FFB-HUB the exact limits of your 
 ### Invert FFB Signal
 * **Where to find it:** `General` -> `Wheelbase Configuration`
 * **What it does:** Inverts the direction of the force feedback signal.
-* **Tuning action:** Start driving slowly. It is on by default. If the steering wheel pulls aggressively *away* from center when you turn slightly, change this box. If it naturally resists steering inputs and returns to center, leave it as it is. LMU's own invert setting does not matter for FFB-HUB.
+* **Tuning action:** Set a low strength and start driving slowly. It is on by default. If the steering wheel pulls aggressively *away* from center when you turn slightly, park, keep your hands clear and change this box. If it naturally resists steering inputs and returns to center, leave it as it is. LMU's own invert setting does not matter for FFB-HUB.
 
 ---
 
@@ -72,7 +76,7 @@ If you are using a belt-driven or gear-driven wheel, or an older direct-drive un
 * **Where to find it:** `General` -> `Center Feel`
 * **What it does:** Adds a little weight when the wheel is near center.
 * **Tuning action:** 
-  * Drive down a long straight. If the wheel feels disconnected or loose around center (a dead zone of 1-3 degrees), increase **Center Feel** in increments of `0.2` (up to a maximum of `2.0`).
+  * Drive down a long straight. If the wheel feels disconnected or loose around center (a dead zone of 1-3 degrees), increase **Center Feel** in small steps of about 5 %.
   * **Too High:** You will feel a distinct, artificial "notch" or "spring" at the center point. The wheel may start to oscillate (wagging left and right) rapidly on straights when you let go.
   * **Too Low:** The wheel feels loose, and you cannot sense small tracking adjustments on straightaways.
 
@@ -130,7 +134,7 @@ Rear Axle Slide
 ### 1. Cornering Feel
 * **What to feel for:** The steady, smooth build-up of weight as you enter a sweeping corner.
 * **Tuning action:**
-  * Start with **Cornering Feel** at `1.0`.
+  * Start with **Cornering Feel** at about 10 %. The built-in **e-Sports (smooth)** uses 17 %.
   * **Too High:** The wheel feels like it is resisting your input too smoothly, masking the tactile "snappiness" of the steering rack.
   * **Too Low:** You lose the sense of the car's weight, making it feel floaty and detached from the road.
 
@@ -138,7 +142,7 @@ Rear Axle Slide
 * **What to feel for:** A pull toward counter-steer when the rear slides.
 * **Tuning action:**
   * Initiate a small slide on corner exit.
-  * Increase **SoP Self-Aligning Torque** in increments of `0.1` until you clearly feel the pull toward counter-steer when the rear slides.
+  * Increase **SoP Self-Aligning Torque** in steps of about 1 % until you clearly feel the pull toward counter-steer when the rear slides.
   * **Too High:** The wheel snaps violently out of your hands at the slightest hint of rotation, making the car twitchy and hard to drive smoothly.
   * **Too Low:** The pull is too faint to notice, so you feel the slide late.
 
@@ -165,7 +169,7 @@ Rear Axle Slide
 Once the basic slide catching is calibrated, you can fine-tune the system to differentiate between oversteer under acceleration and oversteer under braking.
 
 ### 1. Power Kick
-* **Where to find it:** `Power Oversteer` or `Quick Access`
+* **Where to find it:** `Power Oversteer`
 * **What it does:** Triggers a rotation cue specifically when the rear tires spin under throttle (wheel spin oversteer).
 * **Tuning action:**
   * Set **TC Slip Target** to your preference (e.g., `10%`).
@@ -219,7 +223,7 @@ Now that the core physics, weight, and rotation cues are set up, you can overlay
 ### 1. Global Vibrations Strength
 * **Where to find it:** `Vibrations` -> `Global Vibrations Setting`
 * **What it does:** A master volume control for all tactile vibration effects.
-* **Tuning action:** Set this to `95%` or `100%` for direct-drive wheels, or lower (`50%-75%`) for gear-driven wheels to prevent excessive rattle.
+* **Tuning action:** Start at 100 %. Lower it if the vibrations cover the steering or your wheel rattles.
 
 ### 2. Road Details
 * **What to feel for:** The fine grain of the asphalt, expansion joints, and curbs.
@@ -230,9 +234,9 @@ Now that the core physics, weight, and rotation cues are set up, you can overlay
   * **Too High:** The wheel constantly buzzes and shakes on straights, masking steering weight forces.
   * **Too Low:** The track feels artificially smooth, like driving on glass.
 
-### Spin Vibration and optional wheelspin lightening (0.7.914+)
+### Spin Vibration and Wheelspin Force Reduction
 
-**Spin Vibration** adds a rumble when the driven wheels spin. Adjust **Spin Strength** for that rumble. In LMU, **Wheelspin Force Reduction** is a separate amount in the same panel (also in Quick Access). Start it at **0%** to retain steering information during a slide. Global Vibrations Strength does not control this reduction. Legacy profiles retain their previous amount; setting it to zero, resetting or reapplying an updated built-in can make wheelspin force stronger, so recheck Master Gain and clipping. Saving a copy of an existing profile retains its current settings.
+**Spin Vibration** adds a rumble when the driven wheels spin. Adjust **Spin Strength** for that rumble. In LMU, **Wheelspin Force Reduction** is a separate amount in the same panel (also in Quick Access). Start it at **0%** to retain steering information during a slide. Global Vibrations Strength does not control this reduction.
 
 ### 3. Slide Rumble (Tire Scrub)
 * **What to feel for:** A grinding, low-frequency scrub feeling when the tires slide laterally.
@@ -243,15 +247,15 @@ Now that the core physics, weight, and rotation cues are set up, you can overlay
 
 ---
 
-## Step 9: Safety & Pit Box Stability
+## Step 9: Calming the wheel
 
-The final step is to apply safety damping so the wheel is comfortable to use and does not shake violently when you let go.
+The last step makes the wheel calmer on straights and when parked. It does not replace [the safety advice](../../README.md#your-safety): a released wheel can still move.
 
 ### 1. Shake Guard
 * **Where to find it:** `General` -> `Oscillation Prevention & Safety`
 * **What it does:** Calms **Cornering Feel** and the rear cues only while the wheel shakes by itself.
 * **Tuning action:**
-  * Keep your hands on the wheel at speed: most wheels swing when released.
+  * Hold the wheel at speed: most wheels swing when released. If you cannot control it, let go, keep clear and switch the wheel off.
   * If the wheel still shakes on fast straights or when leaving fast corners, turn on **Shake Guard**.
   * **Smart Hands-off Protection (Preview)** in the same place is still a preview: leave it at `0%`.
 
@@ -260,41 +264,15 @@ The final step is to apply safety damping so the wheel is comfortable to use and
 * **Tuning action:**
   * While sitting in the garage or pit box, turn the wheel.
   * Increase **Stationary Damping** until the wheel feels solid and does not oscillate or vibrate when stationary.
-  * As you drive out of the pits, notice that the damping fades away completely above `10 km/h`.
+  * As you drive out of the pits, notice that the damping fades away as you pick up speed.
 
 ---
 
-## Summary: Recommended Tuning Workflow
+## Summary: the order
 
-For the best results, always follow this order:
-
-```
-  ┌──────────────────────────────────────────────────────────┐
-  │ 1. Set Wheelbase Max Torque (Manufacturer spec)         │
-  └────────────────────────────┬─────────────────────────────┘
-                               ▼
-  ┌──────────────────────────────────────────────────────────┐
-  │ 2. Dial in Steering Scale & Strength Margin      │
-  └────────────────────────────┬─────────────────────────────┘
-                               ▼
-  ┌──────────────────────────────────────────────────────────┐
-  │ 3. Adjust Understeer & Slide Alignment (Catching spins)  │
-  └────────────────────────────┬─────────────────────────────┘
-                               ▼
-  ┌──────────────────────────────────────────────────────────┐
-  │ 4. Layer on ABS, Lockups, & Road Details (Tactile)      │
-  └────────────────────────────┬─────────────────────────────┘
-                               ▼
-  ┌──────────────────────────────────────────────────────────┐
-  │ 5. Apply Gyro Damping (Safety & Stability)               │
-  └──────────────────────────────────────────────────────────┘
-```
-
----
-
-## Document Revision History
-
-| Date | App Version | Event / Summary of Changes |
-| :--- | :--- | :--- |
-| **2026-06-21** | `0.7.412` (released with `0.7.413`) | **Initial Creation**: Created the comprehensive step-by-step interactive FFB tuning guide covering baseline flat-slate setup, wheelbase hardware torque limits, overall strength, center feel, understeer, cornering and slide catching, power and braking kicks, braking feel and ABS/lockup vibrations, road textures, and safety damping. |
-| **2026-11-18** | `0.8.001` | **Renamed settings:** uses the new setting names (Cornering Feel, Rotation Kick, Strength Margin and others) and describes feel and controls only. |
+1. **Wheelbase Max Torque**: the maximum your wheel really gives.
+2. **Master Gain** for the overall strength, then **Steering Scale** and **Strength Margin** if you need them.
+3. **Understeer Effect** and the slide cues, so you can catch slides.
+4. **Brake Feel**, **Lockup Vibration** and **ABS Pulse**.
+5. **Road Details** and the other vibrations.
+6. **Shake Guard** and **Stationary Damping**, only if the wheel shakes.

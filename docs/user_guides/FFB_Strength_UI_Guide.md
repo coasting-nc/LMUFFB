@@ -1,5 +1,7 @@
 # FFB strength controls
 
+> **Your safety:** a force feedback wheel can move suddenly and hurt you. Read [your safety](../../README.md#your-safety) first. This guide describes options and what they cost; what you try is your decision.
+
 This guide explains the controls that set how strong the force feedback feels in Le Mans Ultimate. For worked examples, see the [Steering Scale guide](Cornering_Steering_Weight_Guide.md).
 
 ## The controls, in the order to set them

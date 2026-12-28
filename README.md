@@ -37,6 +37,21 @@ For example, in RaceRoom’s GT3 cars at Bathurst, in turn T3/T4 you can feel th
 
 ## Installation & Configuration 
 
+### Your safety
+
+A force feedback wheel can move suddenly and hard, above all a direct-drive wheel, and can hurt your hands, wrists or arms. No setting in FFB-HUB, in the game or in your wheel's software removes that risk completely.
+
+- **Follow your wheel maker's safety instructions.** Where they differ from our guides, the maker's come first.
+- **Start low.** After installing, and before any change that can make the wheel stronger or let it move more freely, lower the strength. Drive slowly first, then raise it step by step, never beyond what you can hold comfortably.
+- **Mind your hands.** Keep your thumbs off the spokes. Keep hands, hair, loose clothing and jewellery away from the wheel while the app or the game starts, and whenever you are not driving.
+- **Know how to stop the wheel.** Keep its emergency stop, torque-off button or power switch within reach. If the wheel moves in a way you cannot control, let go, keep clear and switch it off. Do not try to catch a wheel that is swinging or spinning by itself.
+- **Keep children and pets away,** and explain all this to anyone else who drives.
+- **Stop if something hurts** or the wheel behaves in an unexpected way.
+
+Our guides describe options, what they give and what they cost. They cannot know your wheel, your rig or your health, so what you try, and how far you go, is your decision and your responsibility. The licence agreement you accept in the app applies.
+
+### Install and set up
+
 For both LMU and RaceRoom:
 
 1. Extract the zip to a folder where you can write files, such as a folder in Documents or Downloads. Do not use Program Files.
@@ -98,9 +113,11 @@ To do that:
 
 
 
-### Easy and Advanced views (LMU)
+<a name="easy-and-advanced-views-lmu"></a>
 
-The window opens in **Easy** when you use a built-in profile: one page with the essential settings, where a few sliders each set several related settings for you. **Advanced** shows every tab and setting. Switch at the top of the window at any time; switching never changes a setting. **Game and Wheel** folds itself to one line once the game is connected and your wheel works, and opens again if something needs a look.
+### Easy and Advanced views
+
+The window opens in **Easy** when you use a built-in profile: one page with the essential settings, where a few sliders each set several related settings for you. **Advanced** shows every tab and setting. Switch at the top left with **Easy** and **Advanced** (in a narrow window, one slider is Easy, three sliders is Advanced); switching never changes a setting. If a guide names a setting or tab you do not see, click **Advanced**. **Game and Wheel** folds itself to one line once the game is connected and your wheel works, and opens again if something needs a look.
 
 <a name="choosing-a-profile-for-lmu-ffb-hub-0840-and-later"></a>
 <a name="choosing-a-profile-lmu"></a>
@@ -139,7 +156,7 @@ The built-in profiles use the same share of your wheel's maximum torque on every
 | Balanced Feel, Pure Cornering | 44 % | 80–100 % | about 31 % |
 
 - **Strong wheels (about 25 Nm):** lower Master Gain by about 30 %. Drivers on strong wheels settled at about 5 Nm at the heaviest steering, where the shipped value gives about 7 Nm.
-- **Weak wheels (about 5 Nm):** raise Master Gain to 80–100 %, about 2 to 2½ times the shipped value. Going higher adds weight in normal corners but makes the hardest corners go flat at the wheel's limit. Lower **Global Vibrations Strength** only if the vibrations then feel too strong.
+- **Weak wheels (about 5 Nm):** raise Master Gain step by step, up to 80–100 %, about 2 to 2½ times the shipped value. Going higher adds weight in normal corners but makes the hardest corners go flat at the wheel's limit. Lower **Global Vibrations Strength** only if the vibrations then feel too strong.
 - **Switching cars:** within GT3, cars come out at a similar strength, so no change is needed. If one car still feels different, use **Car Steering Strength** for that car.
 
 These are starting points from drivers' logs; adjust to taste.
@@ -191,10 +208,10 @@ The most common questions:
 
 -   **No force at all:** check that **FFB Device** is your real wheel, that the status line says "Connected to Le Mans Ultimate" (or RaceRoom), and that **Master Gain** and your wheel software's strength are not very low. If the app says "Windows offers no force feedback for this wheel", see [that answer](docs/user_guides/ffb_troubleshooting_guide.md#windows-offers-no-force-feedback-for-this-wheel).
 -   **Too weak or too strong:** use **Master Gain** (see "Weaker and stronger wheels" above). If only one car feels different, use that car's **Car Steering Strength**.
--   **The wheel oscillates on straights or jerks on corner exits:** lower **Rotation Kick** and **SoP Self-Aligning Torque** (in the Easy view: **Rear Step-out Cue** and **Kick Strength**), and keep your hands on the wheel at speed.
+-   **The wheel oscillates on straights or jerks on corner exits:** lower **Rotation Kick** and **SoP Self-Aligning Torque** (in the Easy view: **Rear Step-out Cue** and **Kick Strength**), and hold the wheel at speed. If it swings so hard that you cannot control it, let go, keep clear and switch the wheel off.
 -   **Kerbs feel too harsh:** try **Kerb Softening (Preview)** (Front Axle tab), or set **Steering Force Response** to **Responsive**. Kerb Softening takes the edge off sharp hits. The longer shaking while you ride a kerb stays; a lower **Master Gain** reduces that, together with everything else. In the Easy view, move **Steering Smoothness** to the right. **Kerb Calming** only calms the rear cue on kerbs.
 -   **Too much vibration while braking:** lower **Lockup Strength**. A shake when ABS works comes from the game's own force: move **Steering Smoothness** to the right, or raise **Steering Smoothing** to about 8 ms.
--   **The force goes the wrong way:** change **Invert FFB Signal** in FFB-HUB (in the Easy view, click **Strength** to open that panel). It is on by default. LMU's own invert setting does not matter.
+-   **The force goes the wrong way:** lower the strength, keep your hands clear, then change **Invert FFB Signal** in FFB-HUB (in the Easy view, click **Strength** to open that panel). It is on by default. LMU's own invert setting does not matter.
 -   **The app cannot set up or save its settings folder:** move the whole FFB-HUB folder out of `C:\Program Files` or a synchronised folder, for example to Documents or Downloads.
 -   **Too many options:** use the **Easy** view (top of the window).
 -   **Sharing profiles:** use **Export** and **Import** in the profile bar.
@@ -245,13 +262,15 @@ We take intellectual property rights seriously and have taken exhaustive measure
 
 ## Documentation
 
-*   [Tuning recommendations](docs/user_guides/FFB%20Tuning%20Recommendations.md) - How to find a feel you like: built-in profiles first, then the Easy view, then fine-tuning
-*   [Troubleshooting questions and answers](docs/user_guides/ffb_troubleshooting_guide.md) - What to change for what you feel, setup questions and app messages
-*   [Guide to every effect](docs/user_guides/ffb_effects.md) - What each control does and how to tune it
-*   [FFB strength controls](docs/user_guides/FFB_Strength_UI_Guide.md) and the [Steering Scale guide](docs/user_guides/Cornering_Steering_Weight_Guide.md)
-*   [Step-by-step tuning guide](docs/user_guides/step_by_step_tuning_guide.md) - Optional: build a profile layer by layer, for drivers who enjoy tuning
+Most guides are easier to read [on our website](https://www.ffbhubsim.com/guides.html).
 
-Most guides were written for LMU before RaceRoom support was added; RaceRoom differences are noted where they matter. Older guides can use earlier setting names.
+*   [Tuning guide](docs/user_guides/FFB%20Tuning%20Recommendations.md) - **Start here** to find a feel you like: which profile to try, and what to change first
+*   [Troubleshooting questions and answers](docs/user_guides/ffb_troubleshooting_guide.md) - What to change for what you feel, setup questions and app messages
+*   [Guide to every effect](docs/user_guides/ffb_effects.md) - **Look up** a single control: what it feels like and which way to move it
+*   [FFB strength controls](docs/user_guides/FFB_Strength_UI_Guide.md) and the [Steering Scale guide](docs/user_guides/Cornering_Steering_Weight_Guide.md)
+*   [Step-by-step guide](docs/user_guides/step_by_step_tuning_guide.md) - Optional: build a profile from zero, for drivers who enjoy tuning
+
+Most guides were written for LMU before RaceRoom support was added; RaceRoom differences are noted where they matter.
 
 ##  Videos, Reviews and Tutorials
 

@@ -2,13 +2,16 @@
 
 > Updated December 2026 (FFB-HUB 0.8.401). Written for Le Mans Ultimate (LMU); [RaceRoom](#raceroom-only-controls) has its own section. Every control in the app also has a tooltip: hover over it.
 
-This guide lists the controls in the order of the app's tabs. For each one it says what you feel, which way to move it, and what to watch out for. If you know what you want to fix but not which control to use, start with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
+> **Your safety:** a force feedback wheel can move suddenly and hurt you. Read [your safety](../../README.md#your-safety) first. This guide describes options and what they cost; what you try is your decision.
+
+**Use this guide to look up a control.** It lists every control in the order of the app's tabs: what you feel, which way to move it, and what to watch out for. New here, or not sure what to change first? Start with the [tuning guide](FFB%20Tuning%20Recommendations.md). If you know what you want to fix but not which control to use, start with the [troubleshooting questions and answers](ffb_troubleshooting_guide.md).
 
 **Tip:** you can paste the link to this page and the link to the [troubleshooting guide](ffb_troubleshooting_guide.md) into an AI chat assistant. Describe what you feel and ask it which controls to change; ask it to answer from these two pages only.
 
 ## Contents
 
 - [How the effects fit together](#how-the-effects-fit-together)
+- [Try one effect at a time](#try-one-effect-at-a-time)
 - [The Easy view](#the-easy-view)
 - [General tab](#general-tab): strength, wheel, damping, centre
 - [Quick Access tab](#quick-access-tab)
@@ -36,15 +39,36 @@ Three rules of thumb:
 - **Everything adds up.** If the strongest corners hit your wheel's limit, detail disappears. Lower **Master Gain** so every cue keeps room.
 - **Smoothing costs time.** Every smoothing control shows the delay it adds. Keep smoothing as low as you can enjoy.
 
+## Try one effect at a time
+
+To learn what an effect feels like, load **Game Force Base**, raise only that effect, and provoke the situation on purpose. Use a private practice session on a track with wide run-off areas, such as Paul Ricard. Start with a low wheel strength and keep your thumbs off the spokes.
+
+| To feel | Raise | Do this | What you should notice |
+| --- | --- | --- | --- |
+| The front running out of grip | **Understeer Effect** | In a medium corner, keep turning past the point where the car follows | The steering gets lighter. Unwind a little and the weight comes back |
+| The rear sliding | **SoP Self-Aligning Torque** | Traction control off, full throttle in a slow 2nd-gear corner | The wheel pulls toward counter-steer |
+| The rear starting to rotate | **Rotation Kick** | On a wide run-off area, steer one way and quickly back the other way | A short push as the rear steps out, none in a steady corner |
+| Tyres scrubbing | **Slide Rumble** | At 80–100 km/h on a run-off area, turn the wheel quickly and hold it | A rumble while the tyres slide, none in normal cornering |
+| Locked wheels | **Lockup Vibration** | ABS off, brake fully from high speed | A strong vibration until you release the brake a little |
+| Wheelspin | **Spin Vibration** | Traction control off, full throttle in 1st gear | A hum that rises as the wheels spin up |
+| ABS working | **ABS Pulse** | ABS on, brake fully | A quick pulse. None in cars without ABS |
+
+**When things happen together:**
+- **Braking into a corner:** the steering gets heavier as the front loads up. If it suddenly goes light, you asked too much of the front tyres.
+- **Power slide:** the wheel pulls toward counter-steer while the wheelspin hum plays.
+- **The rear grips again:** the pull changes direction quickly. Straighten the wheel at once.
+
+Then load your usual profile again.
+
 ## The Easy view
 
-The **Easy** view (switch at the top of the window; two small icons when the window is narrow or the profile row is folded) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.
+The **Easy** view (**Easy** and **Advanced**, at the top left; when the window is narrow or the profile row is folded, the buttons show one slider for Easy and three for Advanced) shows the essential settings on one page. A few sliders each move several related settings in the Advanced view, keeping the profile's balance. Switching views never changes a setting.
 
 **Panels fold.** Click the name of a panel, in either view, to fold or open it. A folded panel shows its most important values, and its settings keep working. In the Easy view, **Strength** and **Steering** start folded; Strength still shows the **Master Gain** slider. A panel opens by itself when something in it needs a look. The buttons beside the profile fold too, with the arrow in front of **Profile**; the **Profile** menu has them as well.
 
 | Control | What you feel | How to tune |
 | --- | --- | --- |
-| **Invert FFB Signal** | Fixes a wheel that pushes away from centre | On by default. Change it only if the force goes the wrong way. LMU's own invert setting does not matter for FFB-HUB |
+| **Invert FFB Signal** | Fixes a wheel that pushes away from centre | On by default. Change it only if the force goes the wrong way, with the strength low and your hands clear. LMU's own invert setting does not matter for FFB-HUB |
 | **Wheelbase Max Torque** | Nothing directly: tells the app your wheel's strength | Set it to the maximum your wheel really gives |
 | **Master Gain** | Everything stronger or weaker | Your main strength control. See [strong and weak wheels](ffb_troubleshooting_guide.md#strength) |
 | **Steering Shaft Gain** (or **In-Game FFB Gain**) | The game's steering force compared with the added effects | Raise for more of the car's own feel, lower to let the effects stand out |
@@ -218,7 +242,7 @@ Change one pitch at a time, in small steps, and save the profile. Profiles keep 
 
 ## Safety tab
 
-These protect you and your wheel from jolts, for example when the game stutters. **Leave them at the recommended values** unless you are asked to change them in a report.
+These soften some sudden jolts, for example when the game stutters. They cannot stop every sudden force, so keep to [the safety advice](../../README.md#your-safety) with them on too. **Leave them at the recommended values** unless you are asked to change them in a report.
 
 | Control | What it does |
 | --- | --- |

@@ -1,6 +1,10 @@
-# FFB-HUB tuning recommendations: how to find a feel you like
+# Tuning guide: how to find a feel you like
 
-> Updated December 2026 (FFB-HUB 0.8.400). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
+> Updated December 2026 (FFB-HUB 0.8.401). Written mostly for Le Mans Ultimate (LMU). For RaceRoom, the same steps apply, but its built-in profiles are still being improved; see [RaceRoom](#raceroom).
+
+> **Your safety:** a force feedback wheel can move suddenly and hurt you. Read [your safety](../../README.md#your-safety) first. This guide describes options and what they cost; what you try is your decision.
+
+**Use this guide to find a feel you like:** which profile to try, and what to change first. To look up a single control, use the [guide to every effect](ffb_effects.md).
 
 **Short version:** set the game up as below, try the built-in profiles first, adjust a few sliders in the Easy view, and only then fine-tune single effects with the help of the [troubleshooting questions and answers](ffb_troubleshooting_guide.md) and the [guide to every effect](ffb_effects.md). You do not need to build a profile from zero: that takes many hours and is rarely better than a built-in with a few changes.
 
@@ -22,16 +26,16 @@ Everything the app sends passes through your wheel's own software before you fee
 
 - **Choose where you set the strength; the choice is yours.** The wheel software's strength and the app's **Master Gain** multiply: with both low (for example 35 % and 47 %), the strength is cut twice. What to weigh:
   - **Wheel software high, app lower:** the wheel software's strength is often set high, at or near 100 %, to keep the wheel's full range and fine detail and to leave room before the hardest forces go flat. Then **Master Gain** is your everyday control. The cost: the strongest force the wheel can ever produce is then its full torque, which on a strong direct-drive wheel can be a sudden, very strong jolt in a crash, on a big kerb or if something goes wrong.
-  - **Wheel software lower:** a lower strength (or a lower torque limit, where your wheel software has one) caps the strongest force the wheel can produce, whatever the app or the game sends. That is a safety ceiling, and many owners of strong wheels keep one. The cost: you may need a higher **Master Gain**, and on some wheels the finest vibrations get weaker.
-  - Whatever you choose, start low, raise the strength step by step, and keep your hands and thumbs where a sudden kick cannot hurt them. Follow your wheel maker's safety advice.
-- **Keep the wheel software's own shaping light when you start.** Its smoothing, damping, friction and inertia settings, and any equalizer, act on everything the app sends: the more of them, the softer and slower the app's cues feel. The built-in profiles are made for wheel software that is close to neutral. If you like some weight or damping from the wheel software, keep it, and expect to set the app's vibrations and kicks a little stronger.
+  - **Wheel software lower:** a lower strength (or a lower torque limit, where your wheel software has one) lowers the strongest force the wheel can produce, whatever the app or the game sends. Many owners of strong wheels choose this for safety. The cost: you may need a higher **Master Gain**, and on some wheels the finest vibrations get weaker.
+  - Whatever you choose, start low, raise the strength step by step, and keep your hands and thumbs where a sudden kick cannot hurt them. Follow your wheel maker's safety advice first.
+- **Keep the wheel software's own shaping light when you start.** Its smoothing, damping, friction and inertia settings, and any equalizer, act on everything the app sends: the more of them, the softer and slower the app's cues feel. The built-in profiles are made for wheel software that is close to neutral. For the most detail, try damping, friction and inertia at 0 or very low. The cost: the wheel can move faster and swing more easily, so lower the strength before you try, and [go in small steps](ffb_troubleshooting_guide.md#should-i-turn-off-my-wheelbase-softwares-effects). If you like some weight or damping from the wheel software, keep it, and expect to set the app's vibrations and kicks a little stronger.
 - **Turn off doubled vibrations.** Many wheel programs add their own ABS, gear-shift or engine vibrations. If you turn on the same effect in the app, turn off the wheel software's version, so you feel one clear cue instead of two.
 - **Keep the wheel's rotation** (steering angle) as you use it in the game.
 
 **MOZA Pit House:**
 - **Game Force Feedback Intensity** is the wheel software's strength, and Pit House's torque limit caps the strongest force (see the first point).
 - **FFB Effect Equalizer:** lowering its higher sliders turns down the fine vibrations: road texture, slide rumble, kerbs and the app's other vibration cues. Start with it flat (all at 100 %) and use the app's own sliders for these cues. If your cockpit shakes or buzzes, keep the highest one or two sliders low: you lose only a little of the finest detail.
-- **Natural Inertia**, **Natural Damping** and **Natural Friction** add weight and slow the wheel. Start low; high Natural Inertia dulls the first moment of a slide. A little of them is a matter of taste: compare with 0 on the same corners and check whether you lose detail.
+- **Natural Inertia**, **Natural Damping** and **Natural Friction** add weight and slow the wheel. Start low; high Natural Inertia dulls the first moment of a slide. A little of them is a matter of taste: with the strength lowered first, compare with 0 (or the lowest value) on the same corners and check whether you lose detail, and whether the wheel stays easy to control.
 - Pit House's own **ABS** and **gear-shift vibrations**: keep only one source for each (see above).
 
 **Fanatec, Simucube, Simagic, Logitech G HUB, Thrustmaster and others:** the same ideas apply. Look for the overall strength, any smoothing, damping, friction or inertia setting, and the program's own vibration effects.

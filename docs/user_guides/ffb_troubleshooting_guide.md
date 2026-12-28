@@ -2,16 +2,20 @@
 
 > Updated December 2026 (FFB-HUB 0.8.401). Written mostly for Le Mans Ultimate (LMU); RaceRoom answers are marked, and [RaceRoom](#raceroom) collects the differences. RaceRoom's built-in profiles are still being improved.
 
-Find your question below and try the answer. Each answer says what to change first and what to try next. To see what a control does in detail, look it up in the [guide to every effect](ffb_effects.md). For the order in which to tune, see the [tuning recommendations](FFB%20Tuning%20Recommendations.md).
+> **Your safety:** a force feedback wheel can move suddenly and hurt you. Read [your safety](../../README.md#your-safety) first. This guide describes options and what they cost; what you try is your decision.
+
+Find your question below and try the answer. Each answer says what to change first and what to try next. To see what a control does in detail, look it up in the [guide to every effect](ffb_effects.md). For the order in which to tune, see the [tuning guide](FFB%20Tuning%20Recommendations.md).
 
 **Tip:** you can paste the link to this page and the link to the [guide to every effect](ffb_effects.md) into an AI chat assistant. Then describe what you feel, your wheel, the car and your profile, and ask it what to change. Ask it to answer from these two pages only.
+
+**A setting or tab is not there?** Click **Advanced** at the top left of the app ([more](#i-cannot-find-a-setting-or-a-tab)).
 
 ## Before you change anything
 
 1. **Save a copy of your profile** (Duplicate), so you can always go back.
 2. **Change one control at a time**, test on the same car, track and corner, and put it back if it does not help.
 3. **Start from a built-in profile.** Most problems are easier to fix from a built-in than from a profile with many changes. **e-Sports (smooth)** is the default.
-4. **Lower your wheel's strength** before trying anything that could make forces stronger, especially on a direct-drive wheel.
+4. **Lower your wheel's strength** before trying anything that could make the forces stronger or let the wheel move more freely, especially on a direct-drive wheel.
 
 ## Quick finder
 
@@ -25,7 +29,7 @@ Find your question below and try the answer. Each answer says what to change fir
 | [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in, iRacing feel |
 | [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel, no gear-shift knock, dips and bumps not felt, little difference to LMU's own force |
 | [Messages from the app](#messages-from-the-app) | "LMU steering signal is not changing", "Windows offers no force feedback", 100 Hz notice, going back from 400 Hz to 100 Hz, Plugin Mask not found, fewer than 400 updates |
-| [The app window](#the-app-window) | Too many options, overlays flicker, window too small or too large, window opens on the wrong monitor, button bindings do nothing |
+| [The app window](#the-app-window) | Cannot find a setting or tab, Easy and Advanced, too many options, overlays flicker, window too small or too large, window opens on the wrong monitor, button bindings do nothing |
 | [Profiles, updates and logs](#profiles-updates-and-logs) | A profile for each car, sharing profiles, a profile from a video feels dead or too strong, older videos and guides, updating, a profile feels different after an update, recording a log, how long a log should be |
 | [RaceRoom](#raceroom) | RaceRoom setup and differences, vague centre with Steering Rack |
 
@@ -125,7 +129,7 @@ Something else is probably sending forces to the wheel too. A force that drops o
 
 ### The force goes the wrong way (the wheel pushes away from centre)
 
-Change **Invert FFB Signal** in FFB-HUB (General tab, or the **Strength** panel of the Easy view; click the panel's name if it is folded) while parked, and check at low speed before driving. It is on by default, and most wheels need it on, so try the wheel first.
+Change **Invert FFB Signal** in FFB-HUB (General tab, or the **Strength** panel of the Easy view; click the panel's name if it is folded) while parked, with the strength low and your hands clear of the wheel, and check at low speed before driving. It is on by default, and most wheels need it on, so try the wheel first.
 
 **In LMU you do not need to change anything:** its own **Invert Force Feedback** setting only matters when you drive without FFB-HUB. It does not change the force you get from the app, so leave it as it is.
 
@@ -141,10 +145,17 @@ To drive with LMU's own force feedback again, close FFB-HUB and then start LMU. 
 
 ### Should I turn off my wheelbase software's effects?
 
-**Start with them off or low, then add back what you like.** This covers detail or texture boost, damper, friction, inertia and smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. It can also make the wheel less grainy: a MOZA R5 driver got clearly more detail and lost the grain by setting all of Pit House's own effects to 0.
+**For the most detail, try them at 0 or very low, then add back what you like.** This covers detail or texture boost, damper, friction, inertia and smoothing. FFB-HUB already shapes the force, and the wheel feels cleaner when the base adds nothing of its own. It can also make the wheel less grainy: a MOZA R5 driver got clearly more detail and lost the grain by setting all of Pit House's own effects to 0.
 
-**Damper, friction and inertia are a trade-off, and a matter of taste.** At 0 you may feel more detail. Some drivers prefer the calmer, heavier wheel that a little of them gives. To decide:
-1. Drive the same few corners with them at 0, then with your usual values.
+**Damper, friction and inertia are a trade-off, and a matter of taste.** At 0, or very low, you may feel more detail. Some drivers prefer the calmer, heavier wheel that a little of them gives.
+
+**They also calm the wheel, so lowering them has a safety side.** With less damper and friction, the wheel can move faster and swing more easily, for example when you let go, spin or crash. They do not limit the strongest force: the strength or torque limit in your wheel's software is for that. If your wheel's maker recommends a minimum, keep it. If you want to try lower values:
+1. **Lower the strength first,** and change one setting at a time, in small steps.
+2. Drive slowly, then at normal speed. If the wheel swings by itself or feels harder to control, go back to your old values.
+3. Raise the strength again step by step.
+
+To decide what to keep:
+1. Drive the same few corners with the low values, then with your usual ones.
 2. Notice the small things: road texture, the first moment of a slide, the vibration near the braking limit. Are they weaker with your values?
 3. Keep what you prefer: the detail or the feel. Very low values may make no difference you can notice, because your hands already steady the wheel.
 
@@ -180,7 +191,7 @@ Lower **Master Gain** by about 30 %: from 40 % to about 28 % in e-Sports (smooth
 
 ### I have a weak wheel (about 5 Nm, or a belt or gear wheel) and the built-ins feel light
 
-Raise **Master Gain** to about 80–100 %. Higher values add weight in normal corners, but the hardest corners then go flat at the wheel's limit. If road, lock-up or other vibrations feel too faint, raise **Minimum Vibration Strength** (General tab, Wheelbase Configuration; LMU only). In RaceRoom, raise the vibration you miss instead, for example **Road Details** or **Slide Rumble**. On a Thrustmaster T300 or similar belt or gear wheel (for example Logitech G29, G920 or G923), also try the **T300 Default** profile; on a weaker direct-drive wheel keep the other built-ins.
+Raise **Master Gain** step by step, up to about 80–100 %. Higher values add weight in normal corners, but the hardest corners then go flat at the wheel's limit. If road, lock-up or other vibrations feel too faint, raise **Minimum Vibration Strength** (General tab, Wheelbase Configuration; LMU only). In RaceRoom, raise the vibration you miss instead, for example **Road Details** or **Slide Rumble**. On a Thrustmaster T300 or similar belt or gear wheel (for example Logitech G29, G920 or G923), also try the **T300 Default** profile; on a weaker direct-drive wheel keep the other built-ins.
 
 ### One car feels heavier or lighter than the others
 
@@ -194,7 +205,7 @@ Lower **Cornering Feel** first, in small steps (for example from 17 to 10 %): wi
 
 ### Crashes hit the wheel too hard
 
-Lower the maximum force in your wheel's own software: it limits every force, crashes included. Lowering **Master Gain** also softens crashes, together with everything else. Take your hands off the rim when a crash is unavoidable.
+Lower the maximum strength or the torque limit in your wheel's own software: it acts on every force, crashes included. Lowering **Master Gain** also softens crashes, together with everything else. No setting makes a crash harmless for your hands: when one is unavoidable, let go and keep your hands and thumbs clear of the wheel.
 
 ### Details disappear in fast corners; the wheel hits a flat "wall"
 
@@ -257,7 +268,7 @@ Lower **Kerb Softening** and **Kerb Calming** if you raised them, and set **Stee
 
 These steps also help when the wheel swings as it returns to the centre.
 
-1. Keep your hands on the wheel at speed: most wheels oscillate when released.
+1. Hold the wheel at speed: most wheels swing when released. If it swings so hard that you cannot control it, let go, keep clear and switch the wheel off.
 2. Lower **Rotation Kick** (for example to 10–15 %) and **SoP Self-Aligning Torque**. In the Easy view, lower **Rear Step-out Cue** and **Kick Strength**.
 3. Lower **Cornering Feel** if it is high.
 4. Lower **Direction Change Weight** if the first degrees of turn-in also feel heavy.
@@ -287,7 +298,9 @@ Put **Braking Kick Threshold** and **Unload Sens.** back to 1.0, as in the built
 
 ### Violent shaking or oscillation in general
 
-Lower **Master Gain** a little and check that **Wheelbase Max Torque** matches your wheel. Then lower the kicks and **SoP Self-Aligning Torque**. If it still happens on a built-in profile, record a log and report it.
+**Stop first.** If you cannot control the wheel, let go, keep clear and switch it off or press its emergency stop.
+
+Then lower **Master Gain** clearly and check that **Wheelbase Max Torque** matches your wheel. If you had lowered damping or friction in your wheel's software, put them back. Next, lower the kicks and **SoP Self-Aligning Torque**. If it still happens on a built-in profile, record a log and report it.
 
 ### My cockpit or rig shakes or buzzes
 
@@ -369,9 +382,9 @@ When the rear lets go, the game itself turns the wheel quickly and strongly towa
 2. **Rotation Kick**: the short push as the rear starts to step out (part of **Kick Strength** in the Easy view). Lower it if the first jolt is the problem.
 3. **Cornering Feel**: the weight the wheel carries through the slide.
 
-In your wheel's own software, more damping slows the wheel when it spins quickly, at the cost of slightly heavier and slower steering everywhere. A lower maximum strength or a torque limit caps how hard the wheel can pull, at the cost of less punch in the strongest moments. How far to go is your choice; see [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others). **Master Gain** lowers everything at once, so use it only if the whole feel is too strong.
+In your wheel's own software, more damping slows the wheel when it spins quickly, at the cost of slightly heavier and slower steering everywhere. A lower maximum strength or a torque limit caps how hard the wheel can pull, at the cost of less punch in the strongest moments. What you choose is up to you; see [your wheel's own software](FFB%20Tuning%20Recommendations.md#your-wheels-own-software-pit-house-fanatec-simucube-simagic-g-hub-and-others). **Master Gain** lowers everything at once, so use it only if the whole feel is too strong.
 
-The app's **Safety** settings do not change this: they react to game stutters and sudden force spikes, not to spins. Letting go of the wheel in a spin is a safe reaction. If the pull is still too strong, send us your profile and a log with a spin or two, so we can see which part pulls hardest.
+The app's **Safety** settings do not change this: they react to game stutters and sudden force spikes, not to spins. If you cannot hold the wheel comfortably in a spin, let go and keep your hands clear until it stops. If the pull is still too strong, send us your profile and a log with a spin or two, so we can see which part pulls hardest.
 
 In RaceRoom, the same applies to **Rear Step-out Cue** and **Kick Strength**.
 
@@ -477,9 +490,19 @@ The setting is meant for apps that use LMU's data. We have not measured whether 
 
 ## The app window
 
+### I cannot find a setting or a tab
+
+For example **Cornering Feel**, or the **Cornering and Rear Axle** tab. The app has two views, and the **Easy** view shows only the main settings.
+
+1. At the top left, above the tabs, click **Advanced**. In a narrow window, or with the profile row folded, the two buttons show only icons: one slider is **Easy**, three sliders is **Advanced**.
+2. All tabs appear. Open the one named in the guide.
+3. Click **Easy** to go back. Switching never changes a setting.
+
+**Prefer to stay in the Easy view?** Use the nearest slider there: **Cornering Cues** for Cornering Feel, **Rear Step-out Cue** for SoP Self-Aligning Torque, **Kick Strength** for the three kicks.
+
 ### The app has too many options
 
-Use the **Easy** view (switch at the top of the window; two small icons when the window is narrow or the profile row is folded): one page with the essential settings, where a few sliders each set several related settings. It opens by itself when you use a built-in profile. Switching views never changes a setting.
+Use the **Easy** view (**Easy** at the top left; a button with one slider when the window is narrow or the profile row is folded): one page with the essential settings, where a few sliders each set several related settings. It opens by itself when you use a built-in profile. Switching views never changes a setting.
 
 ### Other programs' overlays (RaceLab, SimHub) flicker while FFB-HUB runs
 
@@ -519,7 +542,7 @@ Most drivers do not need this: one profile fits most cars, and **Car Steering St
 
 ### Which profile should I start with?
 
-**e-Sports (smooth)**, the default, suits most drivers and wheels. The [README](../../README.md#choosing-a-profile-for-lmu) compares every LMU built-in. The [tuning recommendations](FFB%20Tuning%20Recommendations.md) suggest an order for trying them.
+**e-Sports (smooth)**, the default, suits most drivers and wheels. The [README](../../README.md#choosing-a-profile-for-lmu) compares every LMU built-in. The [tuning guide](FFB%20Tuning%20Recommendations.md) suggests an order for trying them.
 
 ### Can I keep only the game's own force and add just one effect?
 
@@ -589,7 +612,7 @@ With RaceRoom's force feedback on, **Game FFB** can hold more weight around the 
 - **Strength:** use **Master Gain** and the steering gains. Steering Scale, Strength Margin and Car Strength are LMU-only and hidden.
 - **The Easy view** shows RaceRoom's own sliders once its profile is loaded: **Steering Smoothing**, **Cornering Cues**, **Rear Step-out Cue**, **Kick Strength**, Brake Feel, lock-up, ABS and TC pulses, road and engine feel.
 - **Cars differ:** RaceRoom has no per-car strength yet. With the same settings, turn-in weight was fine in the Tatuus F4, a bit heavy in a BMW GT3 and very heavy in an Audi GT3. A profile per class helps.
-- **Tuning order and built-ins:** see [RaceRoom in the tuning recommendations](FFB%20Tuning%20Recommendations.md#raceroom) for which built-in to try and a short tuning order.
+- **Tuning order and built-ins:** see [RaceRoom in the tuning guide](FFB%20Tuning%20Recommendations.md#raceroom) for which built-in to try and a short tuning order.
 - **The same ideas apply:** Brake Feel and cornering weight add up at turn-in, the kicks warn of the rear stepping out, and so on. The LMU answers above tell you which kind of control to try.
 
 ## If nothing here helps
