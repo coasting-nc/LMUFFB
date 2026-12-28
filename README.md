@@ -8,7 +8,7 @@ LMUFFB is being renamed **FFB-HUB** as we expand support for additional racing s
 
 ![Coffee](https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/coffee.svg) **Support FFB-HUB:** [Make a donation](https://ffbhub-shop.fourthwall.com)
 
-If you find this app useful, consider contributing to support ongoing development, bug fixes, and compatibility with more simulators (RaceRoom, Assetto Corsa EVO, and others).
+If you find this app useful, consider contributing to support ongoing development, bug fixes, and compatibility with more simulators.
 
 Some of the advantages of this app (with the right settings and a direct drive wheelbase) are:
 
@@ -25,7 +25,7 @@ Some of the advantages of this app (with the right settings and a direct drive w
 
 For example, in RaceRoom’s GT3 cars at Bathurst, in turn T3/T4 you can feel the load shifts as you go up and down on the track undulations, and you can tell if it is the front or the rear of the car that is washing out.
 
-![lmuFFB GUI](docs/screenshots/ffbhub_main_window_raceroom.png)
+![FFB-HUB main window, Easy view, with Le Mans Ultimate](docs/screenshots/ffbhub_main_window.png)
 
 ## 📥 Download
 
@@ -40,20 +40,21 @@ For both LMU and RaceRoom:
 3. Select your wheel under FFB Device.
 4. Choose LMU or RaceRoom using the Game selector at the top of the app.
 5. Run the game in Borderless Mode or VR (you can run the game before or after the app, it does not make any difference). 
-6. In RaceRoom, turn off FFB. In the app, set Front Axle tab -> Steer Torque Source to **Steering Rack** (recommended): RaceRoom's FFB settings then do not change what you feel. **Game FFB** follows RaceRoom's own FFB settings; with RaceRoom's FFB Strength at 0% the two feel the same.
+6. In RaceRoom, you can keep your usual force feedback settings: with Front Axle tab -> Steer Torque Source on **Steering Rack** (recommended) they do not change what you feel. **Game FFB**, which the T300 Default profile uses, follows RaceRoom's own FFB settings; with RaceRoom's FFB Strength at 0% the two feel the same. If two forces seem to fight, turn RaceRoom's force feedback off.
 7. In LMU, you can keep your usual force feedback settings: with the default **Shaft Torque** source (step 8) they do not change what you feel, so you do not need to change them when you switch between the app and LMU's own force feedback. You do not need to turn LMU's force feedback off or set its Strength to 0%; older guides and videos said so, but it is out of date.
-    - Optional: turning off LMU's "Use Constant Steering Force Effect" may avoid a short bump when you leave or enter the car. On Logitech wheels, turn off LMU's TRUEFORCE if you feel a second force.
+    - Optional: if your LMU version has "Use Constant Steering Force Effect", turning it off may avoid a short bump when you leave or enter the car.
+    - **If you have a Logitech wheel** and feel no force from FFB-HUB, or a second force, turn off LMU's **Use vendor specific Force Feedback** and **TRUEFORCE**, then **restart LMU**. The restart matters. You can turn them on again when you drive without FFB-HUB.
     - The [troubleshooting guide](docs/user_guides/ffb_troubleshooting_guide.md#which-in-game-ffb-settings-should-i-use-in-lmu) explains what each LMU setting changes with the app.
 8. With the default **Shaft Torque** source, LMU's FFB settings do not change what you feel. With Front Axle tab -> **In-Game FFB**, LMU's Strength, Sensitivity, Minimum Steering Torque and Smoothing shape the force, as they do without the app; for LMU's plain force use Strength 100%, Sensitivity 100%, Minimum Steering Torque 0% and Smoothing 0, and set the strength in the app.
 9. **Enable LMU's 400 Hz telemetry (recommended).** By default LMU sends its data 100 times per second. With 400 Hz telemetry, FFB-HUB gets each update sooner and the force feels cleaner. To enable it:
     1. Close LMU.
     2. Open the `UserData\player` folder inside LMU's install folder. FFB-HUB's notice has a button that opens it.
     3. Open **Settings.JSON** in a text editor.
-    4. Search for **Plugin Mask** and set it to **1** (by default it is **4**).
+    4. Search for **Plugin Mask** (Ctrl+F; the file is long) and set it to **1** (by default it is **4**).
     5. Save the file and start LMU again.
 
-    The status line then shows "Connected to LMU (400 Hz)". While LMU runs at 100 Hz, FFB-HUB shows a notice with these steps; you can dismiss it and reopen it with the yellow button next to the status.
-10. Set **Wheelbase Max Torque** to your wheel's real maximum torque, choose a profile (see "Choosing a profile" below) and adjust **Master Gain**.
+    The status line then shows "Connected to LMU (400 Hz)". While LMU runs at 100 Hz, FFB-HUB shows a notice with these steps; you can dismiss it and reopen it with the yellow button next to the status. LMU keeps this setting when FFB-HUB is closed; to go back to 100 Hz, set **Plugin Mask** to **4** again.
+10. Check **Wheelbase Max Torque** (asked at the first start; later under **Tools > Quick Setup: Your Wheel...**), choose a profile (see "Choosing a profile" below) and adjust **Master Gain**. The same window can give wheel buttons to Master Gain and Car Steering Strength (optional).
 
 When not in VR, make sure the game **Display Mode** is **Borderless** (prevents crashes and minimizing, and lets FFB-HUB's on-screen messages appear over the game).
 
@@ -97,11 +98,15 @@ To do that:
 
 The window opens in **Easy** when you use a built-in profile: one page with the essential settings, where a few sliders each set several related settings for you. **Advanced** shows every tab and setting. Switch at the top of the window at any time; switching never changes a setting. **Game and Wheel** folds itself to one line once the game is connected and your wheel works, and opens again if something needs a look.
 
-### Choosing a profile for LMU (FFB-HUB 0.8.40 and later)
+<a name="choosing-a-profile-for-lmu-ffb-hub-0840-and-later"></a>
+<a name="choosing-a-profile-lmu"></a>
+
+### Choosing a profile for LMU
 
 | Profile | Effects | Balance |
 | --- | --- | --- |
-| **e-Sports (smooth)** | • The default, and where new users start<br>• Like **e-Sports**, with **Steering Force Response** on Responsive for a smoother road and **Kerb Softening (Preview)** at 100 % for softer kerbs<br>• A very small cost in quickness against e-Sports | e-Sports' early cues without the grain and the harsh kerbs. |
+| **e-Sports (smooth)** | • The default, and where new users start<br>• Like **e-Sports**, with **Steering Force Response** on Responsive for a smoother road and **Kerb Softening (Preview)** at 100 % for softer hits on kerbs<br>• A very small cost in quickness against e-Sports | e-Sports' early cues without the grain and the sharp kerb hits. |
+| **e-Sports (smooth) v2 (Preview)** | • Like **e-Sports (smooth)**, but lighter in corners, with stronger lock-up vibration and a firmer **Power Kick**<br>• A preview: tell us which of the two you prefer | For drivers who find **e-Sports (smooth)** heavy in corners, or want to notice a lock-up sooner. |
 | **Clear Cues All-Round** | • For every car (the default until 0.8.283)<br>• Clear rear and rotation cues from **Cornering Feel**, **SoP Self-Aligning Torque** and the kicks<br>• Clear **Cornering Weight** and **Brake Feel**, light **Direction Change Weight**<br>• A light **Lock-up Vibration** that never covers the steering<br>• Off: **Understeer Effect**, **Center Feel**, ABS and surface vibrations | Clear cues on a calm base, without clipping at 12 Nm. |
 | **Pure Cornering** | • The most direct and raw<br>• Strongest **Cornering Feel** and a firm **SoP Self-Aligning Torque**<br>• **Direction Change Weight**, like Clear Cues All-Round<br>• The earliest **Rotation Kick** and strongest **Power Kick** (as in e-Sports)<br>• Off: **Understeer Effect**, **Brake Feel**, **Smart Hands-off Protection** and all added vibrations (lock-up, ABS, slide) | What the car does in corners, with nothing added on top. |
 | **e-Sports** | • The quickest response: no setting adds delay between the car and your wheel<br>• Built on Clear Cues All-Round, with stronger rear and rotation cues from **SoP Self-Aligning Torque** and the kicks (as strong as in Pure Cornering)<br>• **Steering Force Response** on Direct: the road can feel a little grainier; Responsive smooths it at a very small cost in quickness<br>• Clear **Cornering Weight** and **Brake Feel**, a light **Lock-up Vibration**<br>• Off: **Understeer Effect**, **Center Feel**, ABS and surface vibrations | The earliest cues, for drivers who want every reaction as soon as possible. Set LMU to 400 Hz and keep your wheelbase software's smoothing low. |
@@ -110,23 +115,23 @@ The window opens in **Easy** when you use a built-in profile: one page with the 
 | **Clean Steering + Lock-Up** | • The braking profile<br>• **Lock-up Vibration** and **ABS Pulse** both on<br>• Strong **Cornering Feel** (slightly smoothed)<br>• The strongest **SoP Self-Aligning Torque**, **Braking Kick** and **Cornering Weight**<br>• Some **Brake Feel** and a clear **Understeer Effect**<br>• Off: **Power Kick**<br>• Slightly lower Steering Scale and Master Gain than the others | Steering-led, with clear feedback when you brake hard or lock a tyre. |
 | **Clean Steering** | • Mostly the car's own steering force<br>• Light **Cornering Feel**, **SoP Self-Aligning Torque**, **Understeer Effect** and **Brake Feel**<br>• A small **Power Kick**<br>• Off: **Braking Kick** and all added vibrations | Clean and steering-led, with few added effects. |
 | **Minimalist Steering** | • The calmest<br>• The weakest **Cornering Feel**, **SoP Self-Aligning Torque** and **Understeer Effect**<br>• The strongest **Kerb Calming** and the most smoothing<br>• A light **Slide Rumble** and light **Cornering Weight**<br>• Off: **Brake Feel**<br>• Vibrations a little quieter overall | Smooth and calm, with soft kerbs. |
-| **Classic Feel (Shaft Torque)** | • For direct-drive wheels, like early versions of the app<br>• Light steering with strong **Cornering Feel** and **SoP Self-Aligning Torque** |
+| **Classic Feel (Shaft Torque)** | • For direct-drive wheels, like early versions of the app<br>• Light steering, so **Cornering Feel** and **SoP Self-Aligning Torque** stand out<br>• Off: **Understeer Effect**, **Brake Feel**, **Cornering Weight** and all added vibrations | Light steering with clear cornering and rear cues. |
 
 Other profiles:
 - T300 Default: Thrustmaster T300 and similar belt or gear wheels.
 
 ### Strength and vibration settings (LMU)
 
-- **Car Steering Strength** (Front Axle tab): each car starts at a similar strength automatically. If one car feels too heavy or too light, adjust it here, also while driving or with a wheel button; FFB-HUB remembers it for that car on your computer. A higher value makes the steering lighter.
+- **Car Steering Strength** (Front Axle tab): each car starts at a similar strength automatically. If one car feels too heavy or too light, adjust it here, also while driving or with a wheel button; FFB-HUB remembers it for that car on your computer. 100% is the automatic strength; a higher value makes the steering heavier. RaceRoom has it too: there every car starts at 100%, the strength the game gives it.
 - **Minimum Vibration Strength** (General tab, Wheelbase Configuration): on weaker wheels, raise it if road, lock-up or other vibrations feel too faint. It belongs to your wheel, not to the profile.
 
 ### Weaker and stronger wheels: set the strength with Master Gain (LMU)
 
-The built-in profiles use the same share of your wheel's maximum torque on every wheel, so on a weak wheel they feel light and on a very strong wheel they can feel heavy. Keep **Wheelbase Max Torque** at your wheel's real rating (lowering it also moves the safety limits) and change only **Master Gain**. Master Gain scales the steering, the car cues and the vibrations together, so nothing else needs changing. Starting points:
+The built-in profiles use the same share of your wheel's maximum torque on every wheel, so on a weak wheel they feel light and on a very strong wheel they can feel heavy. Keep **Wheelbase Max Torque** at what your wheel really gives: its maximum torque, or less if you lowered the strength in the wheel's own software. Change only **Master Gain**: Wheelbase Max Torque is not a strength control. Most of the force does not change with it, but the damping does. Master Gain scales the steering, the car cues and the vibrations together, so nothing else needs changing. Starting points:
 
 | Built-in profile | Master Gain as shipped | 5 Nm wheel | 25 Nm wheel |
 | --- | ---: | ---: | ---: |
-| e-Sports (smooth), Clear Cues All-Round, e-Sports, Immersive | 40 % | 80–100 % | about 28 % |
+| e-Sports (smooth), its v2 (Preview), Clear Cues All-Round, e-Sports, Immersive | 40 % | 80–100 % | about 28 % |
 | Balanced Feel, Pure Cornering | 44 % | 80–100 % | about 31 % |
 
 - **Strong wheels (about 25 Nm):** lower Master Gain by about 30 %. Drivers on strong wheels settled at about 5 Nm at the heaviest steering, where the shipped value gives about 7 Nm.
@@ -161,7 +166,7 @@ Whenever you run into a problem or feel something on the wheel you dislike, reco
 
 2. Overlay Confirmation Messages
    - Optional: The app shows overlay messages to confirm when it starts or stops recording a log.
-   - To see these messages, tick the **Show overlay confirmation** option **Button Bindings**, and have the game in Borderless mode.
+   - They show over the game in Borderless mode. If they do not, check that **Show overlay confirmation** is ticked in **Button Bindings**.
 
      <img width="560" height="114" alt="image" src="https://github.com/user-attachments/assets/49747892-0cf2-401f-9a74-d54aa361de43" />
 
@@ -169,10 +174,10 @@ Whenever you run into a problem or feel something on the wheel you dislike, reco
 
 3. **Find the log and attach it to a GitHub issue:**
    - Logs are saved inside the **`logs`** folder next to `FFBHUB.exe`. If you change car or track while recording, the app starts a new log file.
-   - **Keep recordings short:** start recording just before the problem and stop soon after it. A log grows by about 10 MB per minute of driving.
-   - If you change car or track while recording, the app starts a new log file, so a single recording can generate multiple logs files. But you can just zip the whole logs folder and share that for convenience
+   - **Keep recordings short:** start recording just before the problem and stop soon after it. A log grows by about 15 MB per minute of driving. Two to ten minutes that include the problem are usually enough; longer recordings, up to a full race, are welcome too.
+   - If you change car or track while recording, the app starts a new log file, so a single recording can generate multiple log files. For convenience, you can zip the whole logs folder and share that.
    - [Open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), describe the problem and attach the `.log` files, or zip the whole **`logs`** folder and attach the zip.
-   - GitHub limits single attachments to **25 MB** (about two minutes of driving). For a larger file, or if you have any other issues uploading the file to GitHub, upload it to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and post the link in the issue.
+   - GitHub limits single attachments to **25 MB** (under two minutes of driving). For a larger file, or if you have any other issues uploading the file to GitHub, upload it to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and post the link in the issue.
 
 ## Troubleshooting
 
@@ -183,9 +188,9 @@ The most common questions:
 -   **No force at all:** check that **FFB Device** is your real wheel, that the status line says "Connected to Le Mans Ultimate" (or RaceRoom), and that **Master Gain** and your wheel software's strength are not very low. If the app says "Windows offers no force feedback for this wheel", see [that answer](docs/user_guides/ffb_troubleshooting_guide.md#windows-offers-no-force-feedback-for-this-wheel).
 -   **Too weak or too strong:** use **Master Gain** (see "Weaker and stronger wheels" above). If only one car feels different, use that car's **Car Steering Strength**.
 -   **The wheel oscillates on straights or jerks on corner exits:** lower **Rotation Kick** and **SoP Self-Aligning Torque** (in the Easy view: **Rear Step-out Cue** and **Kick Strength**), and keep your hands on the wheel at speed.
--   **Kerbs feel too harsh:** try **Kerb Softening (Preview)** (Front Axle tab), or set **Steering Force Response** to **Responsive**. In the Easy view, move **Steering Smoothness** to the right. **Kerb Calming** only calms the rear cue on kerbs.
+-   **Kerbs feel too harsh:** try **Kerb Softening (Preview)** (Front Axle tab), or set **Steering Force Response** to **Responsive**. Kerb Softening takes the edge off sharp hits. The longer shaking while you ride a kerb stays; a lower **Master Gain** reduces that, together with everything else. In the Easy view, move **Steering Smoothness** to the right. **Kerb Calming** only calms the rear cue on kerbs.
 -   **Too much vibration while braking:** lower **Lockup Strength**. A shake when ABS works comes from the game's own force: move **Steering Smoothness** to the right, or raise **Steering Smoothing** to about 8 ms.
--   **The force goes the wrong way:** tick **Invert FFB Signal**.
+-   **The force goes the wrong way:** change **Invert FFB Signal** in FFB-HUB (in the Easy view, click **Strength** to open that panel). It is on by default. LMU's own invert setting does not matter.
 -   **The app cannot set up or save its settings folder:** move the whole FFB-HUB folder out of `C:\Program Files` or a synchronised folder, for example to Documents or Downloads.
 -   **Too many options:** use the **Easy** view (top of the window).
 -   **Sharing profiles:** use **Export** and **Import** in the profile bar.
@@ -205,13 +210,13 @@ The app allows everybody to have the option of having additional telemetry-based
 **A:** No. The app used to have an option to soften one chosen vibration, like the similar option in Simucube's and other wheelbase software, so it was a legitimate feature. Despite its name ("Flatspot Suppression"), it did not target flat spots, and early testing showed it had no noticeable effect. It has been removed from the app.
 
 
-**Q: Kerbs feel very strong. Why do the built-in profiles use Direct for Steering Force Response?**
+**Q: Kerbs feel very strong. What can I change?**
 
-**A:** Direct gives the quickest steering force, and quick force is what tells you about grip and the car's reactions. If kerbs feel too harsh for you, try **Kerb Softening (Preview)**, which softens only the kerb jolts, or switch **Steering Force Response** to **Responsive** (softer kerbs, no added delay) or **Smooth** (the softest kerbs, about 5 ms later with LMU at 400 Hz, 7.5 ms at 100 Hz). The app shows the delay below the setting. See *Kerbs feel too harsh* in the Troubleshooting section.
+**A:** Raise **Kerb Softening (Preview)**, which takes the edge off sharp hits on kerbs. The longer shaking while you ride a kerb stays; a lower **Master Gain** reduces that, together with everything else. The default **e-Sports (smooth)** and **Immersive** already have it at 100 %; most other built-ins have it off. Then look at **Steering Force Response**. Only **e-Sports** uses **Direct**, the quickest and grainiest choice; there, **Responsive** gives softer kerbs with almost no delay. The other built-ins already use Responsive. **Smooth** gives the softest kerbs, but the steering force comes later (about 5 ms with LMU at 400 Hz, 7.5 ms at 100 Hz). The app shows the delay below the setting. See *Kerbs feel too harsh* in the Troubleshooting section.
 
 **Q: RaceRoom: can I keep RaceRoom's own force feedback with the app?**
 
-**A:** Yes. With Front Axle -> Steer Torque Source set to **Steering Rack** (recommended), the steering force you feel is RaceRoom's own steering force for that car, the same force RaceRoom's FFB is built on. RaceRoom's FFB settings (strength, smoothing and so on) do not change it; use the app's **Steering Rack Gain** and **Master Gain** instead. As in step 6 of the setup above, turn off FFB in RaceRoom so the game does not drive the wheel at the same time. (**Game FFB** is the other choice: it follows RaceRoom's own FFB settings.)
+**A:** Yes. With Front Axle -> Steer Torque Source set to **Steering Rack** (recommended), the steering force you feel is RaceRoom's own steering force for that car, the same force RaceRoom's FFB is built on. RaceRoom's FFB settings (strength, smoothing and so on) do not change it; use the app's **Steering Rack Gain** and **Master Gain** instead. You do not need to turn RaceRoom's force feedback off; do that only if two forces seem to fight. (**Game FFB** is the other choice: it follows RaceRoom's own FFB settings.)
 
 **Q: Can I keep only the game's own force and add just one effect, for example Brake Feel? (LMU and RaceRoom)**
 
@@ -227,7 +232,7 @@ In LMU, leave **Game Force Only** (Front Axle) unticked: that checkbox keeps eve
 ## Upcoming Features
 
 * Wet Weather Haptics (Hydro-Grain): vibration cues telling when the tires are on dry or wet surface, and if there is grip or not. This tries to replicate some the particular wet track grip and dynamics that can be felt in real life cars.
-* Support for other Sims (AC Evo, AC, ACC, rF2).
+* More simulators in the works.
   
 ## Feedback & Support
 
@@ -254,7 +259,6 @@ We take intellectual property rights seriously and have taken exhaustive measure
 *   [Guide to every effect](docs/user_guides/ffb_effects.md) - What each control does and how to tune it
 *   [FFB strength controls](docs/user_guides/FFB_Strength_UI_Guide.md) and the [Steering Scale guide](docs/user_guides/Cornering_Steering_Weight_Guide.md)
 *   [Step-by-step tuning guide](docs/user_guides/step_by_step_tuning_guide.md) - Optional: build a profile layer by layer, for drivers who enjoy tuning
-*   [Vibration pitch guide](docs/user_guides/frequency_tuning_guide.md)
 
 Most guides were written for LMU before RaceRoom support was added; RaceRoom differences are noted where they matter. Older guides can use earlier setting names.
 
@@ -279,7 +283,7 @@ Dalking: [LMU FFB App Explained in Detail | Settings, Effects & My Setup](https:
 
 [Dalking's video](https://www.youtube.com/watch?v=qAvCqoPBkys) is an excellent step by step guide for setting up the app from scratch for LMU, tuning each effect in the most effective order, and explaining what each effect does.
 
-To find and share lmuFFB profiles, see:
+To find and share FFB-HUB profiles, see:
 * Dalking LMUFFB profile, developed for a 18 Nm VNM wheelbase, from his discord: https://discord.gg/xfwJwUa
 * UKOG discord, which has a section with user profiles and discussions for specific wheelbases: https://discord.gg/ukog
 * Gamer Muscle Patreon (free): from which you can download GM profiles for GT3s, LMP2, Hypercars, and a specific profile for lower Nm wheelbases (4 Nm): https://www.patreon.com/posts/lmuffb-app-gamer-155277185
