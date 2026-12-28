@@ -17,7 +17,7 @@ Find your question below and try the answer. Each answer says what to change fir
 
 | Topic | Questions |
 | --- | --- |
-| [Setting up](#setting-up) | Which wheels and games work, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Windows deletes the download or reports a virus or Trojan, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
+| [Setting up](#setting-up) | Which wheels and games work, G29 and G923, Pit House or other wheel software, VR, wheel disconnects, pedals stick or lag, in-game settings, no force at all, Logitech and TRUEFORCE, no force with another rim or an adapter, wheel rotation (540, 800 or 900 degrees), settings folder, Smart App Control, two forces fighting, force goes the wrong way (invert in the app or in LMU), going back to LMU's own force feedback |
 | [Strength](#strength) | Too heavy, too light, far too heavy after installing, Master Gain or Steering Scale, less strength without losing detail, strong or weak wheel, crashes hit too hard, one car feels different, too much centring in long fast corners |
 | [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
 | [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights, on corner exits or when it returns to the centre, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner |
@@ -113,15 +113,6 @@ One user with a Logitech G Pro had normal force with the Logitech rim, but none 
 ### The app says it cannot set up or save its settings folder
 
 The FFB-HUB folder is somewhere Windows does not let it write, for example inside `C:\Program Files`, or in a folder that a cloud service keeps in sync. **Move the whole FFB-HUB folder to a normal folder**, such as Documents or Downloads, and start it again.
-
-### Windows deletes the download, or says it contains a virus
-
-Your browser may say "Virus detected", or Windows Security may remove the zip and name a Trojan.
-
-1. **Do not press Allow, and do not turn off your protection.**
-2. Check where the file came from. Download FFB-HUB only from our [GitHub releases](https://github.com/coasting-nc/LMUFFB/releases) or our pages on Overtake.
-3. **Version 0.8.400 was withdrawn,** because Microsoft Defender removed its download. We believe this was a false detection. Use the [latest version](https://github.com/coasting-nc/LMUFFB/releases/latest) instead.
-4. **Any other version:** tell us the version, the name of the warning and your antivirus program, on [Discord](https://discord.gg/r52NvJJgjp) or [GitHub](https://github.com/coasting-nc/LMUFFB/issues).
 
 ### Windows (Smart App Control) blocks the app from starting
 
