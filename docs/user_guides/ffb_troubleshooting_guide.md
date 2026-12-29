@@ -630,8 +630,8 @@ With RaceRoom's force feedback on, **Game FFB** can hold more weight around the 
 
 1. Go back to your saved copy, or to **e-Sports (smooth)**.
 2. If the problem remains on a built-in profile, record a log: start recording in the app, drive for 2 to 10 minutes with the problem in it, and stop. [All the steps](#how-do-i-record-a-log-to-report-a-problem).
-3. Send it to us and ask for help. The best ways, in this order:
+3. Send it to us and ask for help:
    - our [contact form](https://www.ffbhubsim.com/contact.html);
    - [Discord](https://discord.gg/r52NvJJgjp);
    - a [GitHub issue](https://github.com/coasting-nc/LMUFFB/issues);
-   - the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/): we read it, but rarely answer there.
+   - the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/).

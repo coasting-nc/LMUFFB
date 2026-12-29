@@ -172,7 +172,7 @@ These are starting points from drivers' logs; adjust to taste.
 
 1. **Tell us about a problem or ask for advice:** use the [contact form](https://www.ffbhubsim.com/contact.html) on our website, or [Discord](https://discord.gg/r52NvJJgjp). A log helps us most: see below.
 2. **Report a bug on GitHub:** [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues).
-3. **LMU forum:** there is also a [thread for the app](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/). We read it, but rarely answer there.
+3. **LMU forum:** there is also a [thread for the app](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/).
 
 ### Recording a log to report a problem
 
@@ -246,10 +246,10 @@ In LMU, leave **Game Force Only** (Front Axle) unticked: that checkbox keeps eve
 ## Feedback & Support
 
 For feedback, questions, or support:
-*   **[Contact form](https://www.ffbhubsim.com/contact.html)** on our website: the best way to ask for help or send a log.
+*   **[Contact form](https://www.ffbhubsim.com/contact.html)** on our website: ask for help or send a log.
 *   **[Discord](https://discord.gg/r52NvJJgjp)**: questions, settings and discussion.
 *   **[GitHub issues](https://github.com/coasting-nc/LMUFFB/issues)**: bugs and feature requests.
-*   **[LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/)**: we read it, but rarely answer there.
+*   **[LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/)**.
 
 ## Licensing & Project Status
 
