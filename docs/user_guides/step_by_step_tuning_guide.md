@@ -134,7 +134,7 @@ Rear Axle Slide
 ### 1. Cornering Feel
 * **What to feel for:** The steady, smooth build-up of weight as you enter a sweeping corner.
 * **Tuning action:**
-  * Start with **Cornering Feel** at about 10 %. The built-in **e-Sports (smooth)** uses 17 %.
+  * Start with **Cornering Feel** between 10 and 17 %. The built-in **e-Sports (smooth)** uses 17 %; if long fast corners feel too heavy, lower it in small steps.
   * **Too High:** The wheel feels like it is resisting your input too smoothly, masking the tactile "snappiness" of the steering rack.
   * **Too Low:** You lose the sense of the car's weight, making it feel floaty and detached from the road.
 

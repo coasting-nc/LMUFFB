@@ -26,7 +26,7 @@ Find your question below and try the answer. Each answer says what to change fir
 | [Kerbs, road and grain](#kerbs-road-and-grain) | Harsh kerbs, grainy road, rattle, pulsing in corners |
 | [Oscillation and shaking](#oscillation-and-shaking) | Wheel shakes on straights, on corner exits or when it returns to the centre, wheel sways on bumpy straights in RaceRoom, high-speed shake, pulsing or twitching in one slow corner, cockpit or rig shakes or buzzes |
 | [Braking](#braking) | Too much vibration under braking, ABS shake, heavy at turn-in, locking the wheels |
-| [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in, iRacing feel |
+| [Grip and slides](#grip-and-slides) | No understeer warning, rear slide felt too late, rear steps out without warning, wheel pushes back hard in a spin, numb turn-in, outside front wheel not felt, iRacing feel |
 | [Vibrations and immersion](#vibrations-and-immersion) | Too much or too little vibration, engine and gear-shift feel, no gear-shift knock, dips and bumps not felt, little difference to LMU's own force |
 | [Messages from the app](#messages-from-the-app) | "LMU steering signal is not changing", "Windows offers no force feedback", 100 Hz notice, going back from 400 Hz to 100 Hz, Plugin Mask not found, fewer than 400 updates |
 | [The app window](#the-app-window) | Cannot find a setting or tab, Easy and Advanced, too many options, overlays flicker, window too small or too large, window opens on the wrong monitor, button bindings do nothing |
@@ -307,7 +307,7 @@ Then lower **Master Gain** clearly and check that **Wheelbase Max Torque** match
 Every rig has a buzz it picks up easily, and then even fine vibrations make it shake. First check that all bolts are tight. Then try one change at a time:
 
 1. **If your wheel's software has an equalizer** (for example MOZA Pit House), lower the highest slider first, then the next one, until the shaking stops. Keep the lower sliders up: they carry most of the road and the braking vibration. All sliders at 100 % is a starting point, not a must.
-2. **Mostly on kerbs:** in LMU, raise **Kerb Softening (Preview)** (Front Axle tab).
+2. **Mostly on kerbs:** in LMU, raise **Kerb Softening (Preview)** (Front Axle tab). If kerbs still buzz, try a little **Steering Smoothing** (same tab) as well: the steering then reacts slightly later and loses a little road detail.
 3. **Also on normal road:** in LMU, raise **Grain Smoothing (Preview)** (Front Axle tab). It adds a little delay, shown under the slider.
 4. **Only when one of the app's vibrations is active:** lower that one, for example **Lockup Strength** (Braking tab) if it shakes under braking.
 
@@ -349,7 +349,7 @@ FFB-HUB cannot change your brakes; it can only help you feel the lock-up sooner.
 
 ### I get no warning before the front washes out
 
-Raise **Understeer Effect** a little (Front Axle tab, or the Easy view). Most built-ins keep it off or low, because some drivers feel it as false understeer. If the steering goes light too early, lower it again, or try **Understeer Curve** above 1.0 to make it lighten later.
+Raise **Understeer Effect** a little (Front Axle tab, or the Easy view). Most built-ins keep it off or low, because some drivers feel it as false understeer. If you use a lot of **Cornering Feel** or **Cornering Weight**, their extra weight can partly hide the front going light: raise Understeer Effect, or lower those a little. If the steering goes light too early, lower it again, or try **Understeer Curve** above 1.0 to make it lighten later.
 
 In LMU the steering already goes lighter by itself when the front slides wide, even with Understeer Effect at 0. The effect makes that clearer and deeper. If the wheel feels empty once the front slides, lower it. In RaceRoom the game's own steering lightens much less, so there the effect makes more of a difference.
 
@@ -395,6 +395,10 @@ In RaceRoom, the same applies to **Rear Step-out Cue** and **Kick Strength**.
 ### The wheel feels empty in quick left-right changes, or light at turn-in
 
 Raise **Direction Change Weight** (Cornering and Rear Axle tab), or **Cornering Cues** in the Easy view.
+
+### I want to feel the outside front wheel load up in corners
+
+In the Cornering and Rear Axle tab, raise **Cornering Weight** a little at a time: the wheel gets heavier as the outside front tyre takes more load. If it gets too heavy, lower **Master Gain**. Too much can hide the front going light, or make the wheel shake by itself on fast straights. For dips, see [dips and bumps](#i-cant-feel-dips-or-bumps).
 
 ### The centre feels vague on straights
 
@@ -467,7 +471,7 @@ The app keeps trying and connects as soon as forces work. If it still does not w
 
 ### The app says LMU is set to 400 Hz but sends fewer updates
 
-Keep the FFB-HUB window open: the rate can drop while it is minimized. It can stay behind the game, and you can untick **Always on Top**. Also check that you have the latest version. If the rate still drops with the window open, [record a log](#how-do-i-record-a-log-to-report-a-problem) and report it.
+A rate a little below 400 (mostly above 380) is normal. If it is lower, keep the FFB-HUB window open: the rate can drop while it is minimized. It can stay behind the game, and you can untick **Always on Top**. Close other programs that use a lot of the processor, and check that you have the latest version. If the rate still drops with the window open, [record a log](#how-do-i-record-a-log-to-report-a-problem) and report it.
 
 ### The app shows a notice that LMU runs at 100 Hz
 
@@ -580,7 +584,14 @@ If it still feels different, please tell us: the version you had before, the new
 
 ### How do I record a log to report a problem?
 
-Bind a wheel button to **Start / Stop Logging** (Button Bindings tab), press it when the problem happens and again soon after. Logs are in the `logs` folder next to FFBHUB.exe. [Open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), describe what you felt, the car, track, wheel and profile, and attach the log (or a link to it if it is over 25 MB). The [README](../../README.md#recording-a-log-to-report-a-problem) has the details.
+1. Start recording with the record button in the app, or with a wheel button: bind it to **Start / Stop Logging** (Button Bindings tab).
+2. Drive for 2 to 10 minutes. Include what you want to improve or fix.
+3. Stop the recording.
+4. Zip the new files in the `logs` folder next to FFBHUB.exe. A screenshot of your wheel software's settings helps too.
+5. Upload the zip to Google Drive, OneDrive or Dropbox, and let anyone with the link open it.
+6. Paste the link into our [contact form](https://www.ffbhubsim.com/contact.html). Tell us your game, wheel and app version, the car, the track, and what you felt.
+
+You can also send the log on [Discord](https://discord.gg/r52NvJJgjp) or in a [GitHub issue](https://github.com/coasting-nc/LMUFFB/issues). The [README](../../README.md#recording-a-log-to-report-a-problem) shows the steps with pictures.
 
 ### How long should a log be?
 
@@ -618,4 +629,9 @@ With RaceRoom's force feedback on, **Game FFB** can hold more weight around the 
 ## If nothing here helps
 
 1. Go back to your saved copy, or to **e-Sports (smooth)**.
-2. If the problem remains on a built-in profile, record a log and [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), or post in the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/).
+2. If the problem remains on a built-in profile, record a log: start recording in the app, drive for 2 to 10 minutes with the problem in it, and stop. [All the steps](#how-do-i-record-a-log-to-report-a-problem).
+3. Send it to us and ask for help. The best ways, in this order:
+   - our [contact form](https://www.ffbhubsim.com/contact.html);
+   - [Discord](https://discord.gg/r52NvJJgjp);
+   - a [GitHub issue](https://github.com/coasting-nc/LMUFFB/issues);
+   - the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/): we read it, but rarely answer there.

@@ -170,8 +170,9 @@ These are starting points from drivers' logs; adjust to taste.
 
 ## Help us improve the app
 
-1. **Report issues** - For bugs and technical issues, **it is much better to [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues)** rather than posting on forums.
-2. For LMU, post screenshots, thoughts and settings to the [LMU Forum Thread for the lmuFFB App](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/)
+1. **Tell us about a problem or ask for advice:** use the [contact form](https://www.ffbhubsim.com/contact.html) on our website, or [Discord](https://discord.gg/r52NvJJgjp). A log helps us most: see below.
+2. **Report a bug on GitHub:** [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues).
+3. **LMU forum:** there is also a [thread for the app](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/). We read it, but rarely answer there.
 
 ### Recording a log to report a problem
 
@@ -193,12 +194,12 @@ Whenever you run into a problem or feel something on the wheel you dislike, reco
 
      <img width="559" height="114" alt="image" src="https://github.com/user-attachments/assets/75a45c35-f15a-47f0-9c6e-c3368ca690ac" />
 
-3. **Find the log and attach it to a GitHub issue:**
+3. **Find the log and send it to us:**
    - Logs are saved inside the **`logs`** folder next to `FFBHUB.exe`. If you change car or track while recording, the app starts a new log file.
    - **Keep recordings short:** start recording just before the problem and stop soon after it. A log grows by about 15 MB per minute of driving. Two to ten minutes that include the problem are usually enough; longer recordings, up to a full race, are welcome too.
-   - If you change car or track while recording, the app starts a new log file, so a single recording can generate multiple log files. For convenience, you can zip the whole logs folder and share that.
-   - [Open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues), describe the problem and attach the `.log` files, or zip the whole **`logs`** folder and attach the zip.
-   - GitHub limits single attachments to **25 MB** (under two minutes of driving). For a larger file, or if you have any other issues uploading the file to GitHub, upload it to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and post the link in the issue.
+   - Zip the new files, or the whole **`logs`** folder. Upload the zip to a file-sharing site (for example Google Drive, OneDrive or Dropbox) and let anyone with the link open it.
+   - Paste the link into our [contact form](https://www.ffbhubsim.com/contact.html) and describe the problem. You can also send it on [Discord](https://discord.gg/r52NvJJgjp) or in a [GitHub issue](https://github.com/coasting-nc/LMUFFB/issues).
+   - GitHub limits single attachments to **25 MB** (under two minutes of driving), so use a link there too.
 
 ## Troubleshooting
 
@@ -215,7 +216,7 @@ The most common questions:
 -   **The app cannot set up or save its settings folder:** move the whole FFB-HUB folder out of `C:\Program Files` or a synchronised folder, for example to Documents or Downloads.
 -   **Too many options:** use the **Easy** view (top of the window).
 -   **Sharing profiles:** use **Export** and **Import** in the profile bar.
--   **Any other issue:** [open a GitHub issue](https://github.com/coasting-nc/LMUFFB/issues) with a log (see "Recording a log" above), or post in the [LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/).
+-   **Any other issue:** send us a log (see "Recording a log" above) with the [contact form](https://www.ffbhubsim.com/contact.html), on [Discord](https://discord.gg/r52NvJJgjp) or in a [GitHub issue](https://github.com/coasting-nc/LMUFFB/issues).
 ## FAQ
 
 **Q: Kerbs feel very strong. What can I change?**
@@ -245,8 +246,10 @@ In LMU, leave **Game Force Only** (Front Axle) unticked: that checkbox keeps eve
 ## Feedback & Support
 
 For feedback, questions, or support:
-*   **GitHub Issues (Recommended for Bugs)**: [Report bugs or request features](https://github.com/coasting-nc/LMUFFB/issues). GitHub issues are easier for us to track and are reviewed regularly.
-*   **LMU Forum Thread**: [lmuFFB App](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/). Best for general discussion and sharing settings.
+*   **[Contact form](https://www.ffbhubsim.com/contact.html)** on our website: the best way to ask for help or send a log.
+*   **[Discord](https://discord.gg/r52NvJJgjp)**: questions, settings and discussion.
+*   **[GitHub issues](https://github.com/coasting-nc/LMUFFB/issues)**: bugs and feature requests.
+*   **[LMU forum thread](https://community.lemansultimate.com/index.php?threads/lmuffb-app.10440/)**: we read it, but rarely answer there.
 
 ## Licensing & Project Status
 
