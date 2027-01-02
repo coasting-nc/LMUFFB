@@ -1,1 +1,28 @@
-
+name: Problem or question
+description: Something does not work, or you want to improve how the wheel feels
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We save what you write here and the logs you share, to help you and to improve the app. [Your rights and more](https://github.com/coasting-nc/LMUFFB/blob/main/PRIVACY.md)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what would you like to feel?
+      description: Car, track and corner help us find it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: In the title of the app's window.
+  - type: input
+    id: game_wheel
+    attributes:
+      label: Game and wheel
+  - type: textarea
+    id: log
+    attributes:
+      label: Link to a log (optional)
+      description: "[How to record a log](https://github.com/coasting-nc/LMUFFB#recording-a-log-to-report-a-problem)"
